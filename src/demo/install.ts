@@ -414,6 +414,9 @@ export const demoAdapter: AxiosAdapter = (config) => {
     "/bmc/access": "access",
     // Written, not captured: a real board's keys name its owners.
     "/bmc/access/ssh-keys": "ssh_keys",
+    // Written, not captured: no released daemon serves this yet. Defaults
+    // match the collector API: off, port 514, UDP.
+    "/bmc/syslog": "syslog",
     "/bmc/network/address/limits": "address_limits",
     "/bmc/network/address": "address",
   };

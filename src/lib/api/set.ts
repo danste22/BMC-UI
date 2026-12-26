@@ -21,6 +21,7 @@ import { SSH_KEYS_PATH, type SshKeyAdded } from "./sshKeys.ts";
 import { sendStateChange } from "./stateChange.ts";
 import { REPAIR_HEADERS, repairBody } from "./storageView";
 import { classifyApply } from "./switchApply.ts";
+import { SYSLOG_PATH, type SyslogSettings } from "./syslog.ts";
 import { unstageRequest } from "./unstage.ts";
 
 // Every mutation's failure is toasted once, by the query client's
@@ -378,6 +379,24 @@ export function useSetHostnameMutation() {
       // The header shows the name too, and it reads it from `about`.
       await queryClient.invalidateQueries({ queryKey: ["aboutTabData"] });
     },
+  });
+}
+
+/**
+ * Replace the collector settings. Disable keeps the last host, port and
+ * protocol, so those fields stay in the body.
+ */
+export function useSetSyslogMutation() {
+  const api = useAxiosWithAuth();
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    meta: { errorTitle: "settings.syslogTitle" },
+    mutationKey: ["setSyslog"],
+    mutationFn: async (body: SyslogSettings) => {
+      await api.put(SYSLOG_PATH, body);
+    },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["syslog"] }),
   });
 }
 

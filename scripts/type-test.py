@@ -64,7 +64,7 @@ ROUTES = [
 
 
 # Typed boxes expected in one run. See the docstring before lowering it.
-MIN_INPUTS = 54
+MIN_INPUTS = 56
 
 # What to open, per route, to reach boxes that are not on the page at first.
 # Each step is (name, actions); an action is ("click", testid), ("css", selector),

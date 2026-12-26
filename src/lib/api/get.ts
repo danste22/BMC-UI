@@ -36,6 +36,7 @@ import {
 import type { components } from "./schema";
 import { SSH_KEYS_PATH, sshKeyListing } from "./sshKeys.ts";
 import { parseStorage } from "./storageView";
+import { SYSLOG_PATH, syslogSettings } from "./syslog.ts";
 
 export type { DaemonTime };
 export { epochMillis } from "./pendingChange.ts";
@@ -1517,6 +1518,31 @@ export function useAccessQuery() {
  * endpoint: a 404, or 200 with its page of HTML. Any other refusal is an
  * error, and the card shows the daemon's words.
  */
+/**
+ * The remote collector (path form `GET /bmc/syslog`). `null` is a daemon
+ * without the endpoint: a 404, or 200 with its page of HTML. Any other
+ * refusal is an error, and the card hides itself.
+ */
+export function useSyslogQuery() {
+  const api = useAxiosWithAuth();
+
+  return useQuery({
+    queryKey: ["syslog"],
+    queryFn: async () => {
+      try {
+        const { data } = await api.get<unknown>(SYSLOG_PATH);
+        return syslogSettings(data);
+      } catch (error) {
+        if (axios.isAxiosError(error) && error.response?.status === 404) {
+          return null;
+        }
+        throw error;
+      }
+    },
+    retry: false,
+  });
+}
+
 export function useSshKeysQuery() {
   const api = useAxiosWithAuth();
 

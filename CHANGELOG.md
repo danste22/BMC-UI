@@ -10,6 +10,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- A Collector card on Maintenance. It turns remote logging on or off, and
+  sets the host, the port, and UDP or TCP. The card says the accepted
+  limits: the lines are plaintext, a name typed at a failed login is in
+  that log, and UDP can lose boot lines. On a daemon without
+  `GET /api/bmc/syslog` the card is hidden.
+
 ## [v4.17.0] — 2026-12-29
 
 ### Added
