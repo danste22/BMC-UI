@@ -10,6 +10,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [v4.14.0] — 2026-12-26
+
 ### Added
 
 - Local firmware uploads calculate and fill in the SHA-256 checksum in the
@@ -22,6 +24,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   off, and see when it last worked and why it failed. While it is on, you
   cannot upload or remove a certificate. It needs bmcd v2.57.0 or
   newer; on an older one nothing of it shows.
+
+### Dependencies
+
+- `@noble/hashes` 2.5.1, new
 
 ## [v4.13.0] — 2026-12-25
 
