@@ -1,43 +1,20 @@
 /**
  * Automatic certificates (ACME), kept free of React so `npm test` can run it.
  *
- * `/bmc/tls/acme` is newer than the daemon named in `bmcd-release.txt`, so the
- * types are written here by hand, from the daemon's `TlsAcme` schema. When the
- * pin moves to a release that has it, take them from `./schema` instead.
+ * The one import is of types, from the daemon's own API document; it is erased.
  *
  * The daemon alone decides what a valid setting is. The checks here only catch
  * what is better not sent at all.
  */
 
-export interface TlsAcme {
-  enabled: boolean;
-  directory_url: string | null;
-  ca_bundle: string | null;
-  /** As set. Empty: the board's host name. */
-  names: string[];
-  /** Which EAB key is stored. The key itself is never sent back. */
-  eab_key_id: string | null;
-  last_success: string | null;
-  last_attempt: string | null;
-  last_error: string | null;
-  next_attempt: string | null;
-  waiting_for_clock: boolean;
-  /** One more for each change or renewal asked for since the daemon started. */
-  requested: number;
-  /** The highest request whose attempt has ended. */
-  finished: number;
-  /** An attempt is under way, asked for or the daemon's own. */
-  running: boolean;
-}
+import type { components, operations } from "./schema";
 
-export interface AcmeSettings {
-  directory_url: string;
-  ca_bundle: string;
-  names: string[];
-  /** Left out keeps the stored key, `null` removes it. */
-  eab?: { key_id: string; hmac_key: string } | null;
-  replace_installed: boolean;
-}
+/** The state, as the daemon sends it. */
+export type TlsAcme = components["schemas"]["TlsAcme"];
+
+/** What the daemon takes. `eab` left out keeps the stored key, `null` removes it. */
+export type AcmeSettings =
+  operations["putTlsAcme"]["requestBody"]["content"]["application/json"];
 
 export const ACME_PATH = "/bmc/tls/acme";
 

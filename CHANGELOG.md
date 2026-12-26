@@ -20,8 +20,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   The board gets its certificate from your own certificate authority and renews
   it by itself. You can turn it on, change the settings, renew now and turn it
   off, and see when it last worked and why it failed. While it is on, you
-  cannot upload or remove a certificate. It needs a bmcd that has
-  `/api/bmc/tls/acme`; on an older one nothing of it shows.
+  cannot upload or remove a certificate. It needs bmcd v2.57.0 or
+  newer; on an older one nothing of it shows.
 
 ## [v4.13.0] — 2026-12-25
 

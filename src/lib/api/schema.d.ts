@@ -941,6 +941,54 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/bmc/tls/acme": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Automatic renewal from a private CA (ACME)
+     * @description The settings, without the secrets, and what happened: the last success and attempt, the last error and the next attempt.
+     */
+    get: operations["getTlsAcme"];
+    /**
+     * Switch ACME on, or change its settings
+     * @description The board asks the CA for a certificate for its own key, proves it holds the names over http-01 on port 80, and renews at two thirds of the lifetime. The settings are stored and the first attempt starts in the background: read the state for its result. 409 when `redirect_http` is false (port 80 is closed), or when an installed certificate is being served and `replace_installed` is not true.
+     */
+    put: operations["putTlsAcme"];
+    post?: never;
+    /**
+     * Switch ACME off
+     * @description Forgets the account and the secrets. The current certificate stays; remove it with `DELETE /api/bmc/tls/certificate`.
+     */
+    delete: operations["deleteTlsAcme"];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/bmc/tls/acme/renew": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Ask the CA for a certificate now
+     * @description Does not wait for the result: the answer's `requested` is the number to wait for, as after PUT. 409 while ACME is off.
+     */
+    post: operations["renewTlsAcme"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/bmc/tls/certificate": {
     parameters: {
       query?: never;
@@ -950,18 +998,18 @@ export interface paths {
     };
     /**
      * The certificate this board serves
-     * @description Subject, issuer, validity, fingerprint, key type, the names it asserts, and whether the board issued it (`self-signed`) or somebody installed it (`installed`). Nothing here is secret: all of it is sent to every client during the handshake.
+     * @description Subject, issuer, validity, fingerprint, key type, the names it asserts, and whether the board issued it (`self-signed`), somebody installed it (`installed`) or ACME did (`acme`). Nothing here is secret: all of it is sent to every client during the handshake.
      */
     get: operations["getTlsCertificate"];
     /**
      * Install your own certificate and key
-     * @description For a board that should serve a certificate from your own CA. Every check runs before anything is written: the key must belong to the certificate, the certificate must be valid now, it must permit server authentication, and it must name this board -- a certificate naming none of the board's names is one no browser would accept, so it is refused with the reason rather than installed. Takes effect on the next connection; no restart, and the session sending this survives.
+     * @description For a board that should serve a certificate from your own CA. Every check runs before anything is written: the key must belong to the certificate, the certificate must be valid now, it must permit server authentication, and it must name this board -- a certificate naming none of the board's names is one no browser would accept, so it is refused with the reason rather than installed. Takes effect on the next connection; no restart, and the session sending this survives. 409 while ACME is on: turn ACME off first.
      */
     put: operations["putTlsCertificate"];
     post?: never;
     /**
      * Remove an installed certificate
-     * @description Removes the installed pair and has the board issue its own, so it is never left without a certificate. Refused when the board is already serving its own. Takes effect on the next connection.
+     * @description Removes the installed pair and has the board issue its own, so it is never left without a certificate. Refused when the board is already serving its own, and with 409 while ACME is on. Takes effect on the next connection.
      */
     delete: operations["deleteTlsCertificate"];
     options?: never;
@@ -2031,6 +2079,31 @@ export interface components {
        */
       trips: components["schemas"]["Trip"][];
     };
+    /** @description ACME settings without secrets, and state. See GET /api/bmc/tls/acme. To know how a PUT or a renew ended: keep `requested` of its answer, then read until `finished` is at least that number; `last_error` is then null for success, unless `enabled` is false: ACME was turned off first. If `requested` is lower than your number, the daemon was restarted. While the clock is not synchronised the request stays unfinished, with `waiting_for_clock` true. */
+    TlsAcme: {
+      ca_bundle: string | null;
+      directory_url: string | null;
+      /** @description Which EAB key is stored. */
+      eab_key_id: string | null;
+      enabled: boolean;
+      /** @description The highest `requested` whose attempt has ended, with success or failure. */
+      finished: number;
+      /** Format: date-time */
+      last_attempt: string | null;
+      last_error: string | null;
+      /** Format: date-time */
+      last_success: string | null;
+      /** @description As set. Empty: the board's host name. */
+      names: string[];
+      /** Format: date-time */
+      next_attempt: string | null;
+      /** @description Goes up by one with every PUT and every accepted renew since the daemon started. */
+      requested: number;
+      /** @description An attempt is under way. */
+      running: boolean;
+      /** @description Nothing is asked of the CA until the clock is synchronised. */
+      waiting_for_clock: boolean;
+    };
     /** @description The certificate this listener serves. See GET /api/bmc/tls/certificate. */
     TlsCertificate: {
       /** @description Intermediates sent with the leaf. */
@@ -2045,10 +2118,10 @@ export interface components {
       not_after: string;
       not_before: string;
       /**
-       * @description Whether the board issued it. The board renews only its own.
+       * @description Who issued it for the board. The board renews its own and ACME's.
        * @enum {string}
        */
-      source: "self-signed" | "installed";
+      source: "self-signed" | "installed" | "acme";
       subject: string;
     };
     /** @description One trip point: a temperature and what crossing it means. */
@@ -4509,6 +4582,157 @@ export interface operations {
         };
         content: {
           "application/problem+json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  getTlsAcme: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Settings and state. */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["TlsAcme"];
+        };
+      };
+      /** @description A refusal. The body is {"response":[{"result":"…"}]}. */
+      default: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": {
+            response?: {
+              result?: string;
+            }[];
+          };
+        };
+      };
+    };
+  };
+  putTlsAcme: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": {
+          /** @description PEM. The only roots the CA's own HTTPS certificate is checked against. */
+          ca_bundle: string;
+          /** @description The https URL of the CA's ACME directory. */
+          directory_url: string;
+          /** @description External Account Binding, when the CA asks for it. Absent keeps the stored key for the same directory, null removes it. */
+          eab?: {
+            /** @description Base64url, as the CA prints it. Never returned or logged. */
+            hmac_key: string;
+            key_id: string;
+          } | null;
+          /** @description DNS names or IP addresses. Empty or absent: the board's host name. */
+          names?: string[];
+          /** @description Let ACME replace a certificate that you installed. */
+          replace_installed?: boolean;
+        };
+      };
+    };
+    responses: {
+      /** @description Stored; the first attempt has been asked for. */
+      202: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["TlsAcme"];
+        };
+      };
+      /** @description A refusal. The body is {"response":[{"result":"…"}]}. */
+      default: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": {
+            response?: {
+              result?: string;
+            }[];
+          };
+        };
+      };
+    };
+  };
+  deleteTlsAcme: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Off. */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["TlsAcme"];
+        };
+      };
+      /** @description A refusal. The body is {"response":[{"result":"…"}]}. */
+      default: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": {
+            response?: {
+              result?: string;
+            }[];
+          };
+        };
+      };
+    };
+  };
+  renewTlsAcme: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Asked for. */
+      202: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["TlsAcme"];
+        };
+      };
+      /** @description A refusal. The body is {"response":[{"result":"…"}]}. */
+      default: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": {
+            response?: {
+              result?: string;
+            }[];
+          };
         };
       };
     };
