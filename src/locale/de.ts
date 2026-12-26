@@ -564,6 +564,84 @@ const translations = {
     ownCaNote:
       "Ein Browser, der Ihrer eigenen Zertifizierungsstelle vertraut, braucht keine Ausnahme, und die serielle Konsole funktioniert.",
     ownCaGuide: "So geht es",
+    sourceAcme:
+      "Das Board hat dieses Zertifikat von Ihrer Zertifizierungsstelle (CA) und erneuert es selbst.",
+    sourceAcmeOff:
+      "Dieses Zertifikat stammt von Ihrer CA. Die automatischen Zertifikate sind jetzt aus, also erneuert es niemand. Schalten Sie sie wieder ein oder entfernen Sie es.",
+    sourceReplaced:
+      "Die automatischen Zertifikate ersetzen dieses hochgeladene Zertifikat durch eines von Ihrer CA.",
+    sourceWaiting:
+      "Das Board nutzt sein eigenes Zertifikat, bis Ihre CA eines schickt.",
+    locked:
+      "Die automatischen Zertifikate sind an, darum können Sie hier kein Zertifikat hochladen oder entfernen. Schalten Sie sie zuerst aus.",
+  },
+  acme: {
+    title: "Automatische Zertifikate (ACME)",
+    intro:
+      "Das Board kann sein Zertifikat von Ihrer eigenen Zertifizierungsstelle (CA) holen und selbst erneuern.",
+    port80: "Die CA muss dieses Board auf Port 80 erreichen.",
+    on: "An",
+    setUp: "Automatische Zertifikate einschalten (ACME)",
+    directory: "Adresse der CA",
+    names: "Namen",
+    hostName: "Der Hostname des Boards",
+    lastSuccess: "Letzter Erfolg",
+    lastAttempt: "Letzter Versuch",
+    nextAttempt: "Nächster Versuch",
+    never: "Keiner",
+    asking: "Die CA wird jetzt gefragt…",
+    unplanned: "Noch keine Zeit geplant",
+    afterClock: "Sobald die Uhr gestellt ist",
+    clock:
+      "Warten auf die Uhr. Das Board fragt die CA erst, wenn seine Uhr gestellt ist.",
+    lastError: "Letzter Fehler",
+    readFailed:
+      "Das Board hat den Zustand nicht geliefert. Wenn sich das Zertifikat gerade geändert hat, laden Sie diese Seite neu.",
+    turnOn: "Einschalten",
+    change: "Einstellungen ändern",
+    renew: "Jetzt erneuern",
+    turnOff: "Ausschalten",
+    turnOffTitle: "Automatische Zertifikate ausschalten?",
+    turnOffConfirm:
+      "Das jetzige Zertifikat bleibt in Gebrauch, aber das Board erneuert es nicht mehr. Das Board vergisst sein Konto bei der CA und den EAB-Schlüssel.",
+    onTitle: "Automatische Zertifikate einschalten",
+    editTitle: "Einstellungen der automatischen Zertifikate",
+    urlField: "Verzeichnisadresse der CA",
+    caField: "Stammzertifikat der CA (PEM-Text)",
+    caFile: "Datei wählen",
+    fileFailed: "Die Datei konnte nicht gelesen werden.",
+    namesField: "Namen für das Zertifikat",
+    namesHint:
+      "DNS-Namen oder IP-Adressen, einer je Zeile. Leer lassen für den Hostnamen des Boards.",
+    eabLegend: "External Account Binding (EAB), nur wenn Ihre CA es verlangt",
+    eabKeep: "Gespeicherten Schlüssel behalten (Schlüssel-ID {{id}})",
+    eabReplace: "Neuen Schlüssel eingeben",
+    eabRemove: "Gespeicherten Schlüssel entfernen",
+    keyId: "Schlüssel-ID",
+    hmacKey: "HMAC-Schlüssel",
+    hmacHint:
+      "Nach dem Speichern zeigt das Board diesen Schlüssel nie wieder an.",
+    replace:
+      "Ja, das auf dieses Board hochgeladene Zertifikat darf ersetzt werden.",
+    browserNote:
+      "Ein Browser, der Ihrer CA nicht vertraut, zeigt nach dem Wechsel eine Warnung. Fügen Sie zuerst das Stammzertifikat der CA im Browser hinzu.",
+    save: "Änderungen speichern",
+    problems: {
+      url: "Geben Sie die Verzeichnisadresse Ihrer CA ein.",
+      ca: "Fügen Sie das Stammzertifikat Ihrer CA ein.",
+      privateKey:
+        "Das war ein privater Schlüssel. Er wurde nicht gesendet, und das Feld wurde geleert. Fügen Sie nur das Zertifikat ein.",
+      eabHalf: "Geben Sie die Schlüssel-ID und den HMAC-Schlüssel ein.",
+      eabMoved:
+        "Der gespeicherte Schlüssel gehört zur alten CA-Adresse. Geben Sie einen neuen ein oder entfernen Sie ihn.",
+      replace:
+        "Setzen Sie den Haken, um das hochgeladene Zertifikat zu ersetzen.",
+    },
+    turnedOn: "Die automatischen Zertifikate sind an.",
+    saved: "Einstellungen gespeichert.",
+    saveFailed: "Die Einstellungen wurden nicht gespeichert",
+    renewFailed: "Die Erneuerung wurde nicht gestartet",
+    offFailed: "Die automatischen Zertifikate wurden nicht ausgeschaltet",
   },
   sshKeys: {
     title: "SSH-Schlüssel",

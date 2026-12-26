@@ -74,6 +74,81 @@ const translations = {
     ownCaNote:
       "A browser that trusts your own certificate authority needs no exception, and the serial console works.",
     ownCaGuide: "How to do it",
+    sourceAcme:
+      "The board got this certificate from your certificate authority (CA), and renews it by itself.",
+    sourceAcmeOff:
+      "This certificate came from your CA. Automatic certificates are off now, so nobody renews it. Turn them on again, or remove it.",
+    sourceReplaced:
+      "Automatic certificates will replace this uploaded certificate with one from your CA.",
+    sourceWaiting:
+      "The board uses its own certificate until your CA sends one.",
+    locked:
+      "Automatic certificates are on, so you cannot upload or remove a certificate here. Turn them off first.",
+  },
+  acme: {
+    title: "Automatic certificates (ACME)",
+    intro:
+      "The board can get its certificate from your own certificate authority (CA) and renew it by itself.",
+    port80: "The CA must reach this board on port 80.",
+    on: "On",
+    setUp: "Turn on automatic certificates (ACME)",
+    directory: "CA address",
+    names: "Names",
+    hostName: "The host name of the board",
+    lastSuccess: "Last success",
+    lastAttempt: "Last attempt",
+    nextAttempt: "Next attempt",
+    never: "None",
+    asking: "Asking the CA now…",
+    unplanned: "No time planned yet",
+    afterClock: "After the clock is set",
+    clock:
+      "Waiting for the clock. The board asks the CA only after its clock is set.",
+    lastError: "Last error",
+    readFailed:
+      "The board did not give the state. If the certificate has just changed, reload this page.",
+    turnOn: "Turn on",
+    change: "Change settings",
+    renew: "Renew now",
+    turnOff: "Turn off",
+    turnOffTitle: "Turn off automatic certificates?",
+    turnOffConfirm:
+      "The current certificate stays in use, but the board does not renew it any more. The board forgets its CA account and the EAB key.",
+    onTitle: "Turn on automatic certificates",
+    editTitle: "Settings of automatic certificates",
+    urlField: "CA directory address",
+    caField: "Root certificate of the CA (PEM text)",
+    caFile: "Choose a file",
+    fileFailed: "The file could not be read.",
+    namesField: "Names for the certificate",
+    namesHint:
+      "DNS names or IP addresses, one per line. Leave empty to use the host name of the board.",
+    eabLegend: "External account binding (EAB), only if your CA asks for it",
+    eabKeep: "Keep the stored key (key ID {{id}})",
+    eabReplace: "Enter a new key",
+    eabRemove: "Remove the stored key",
+    keyId: "Key ID",
+    hmacKey: "HMAC key",
+    hmacHint: "The board never shows this key again after you save it.",
+    replace: "Yes, replace the certificate that was uploaded to this board.",
+    browserNote:
+      "A browser that does not trust your CA shows a warning after the change. Add the root certificate of the CA to the browser first.",
+    save: "Save changes",
+    problems: {
+      url: "Enter the directory address of your CA.",
+      ca: "Add the root certificate of your CA.",
+      privateKey:
+        "That was a private key. It was not sent, and the box was cleared. Add the certificate only.",
+      eabHalf: "Enter both the key ID and the HMAC key.",
+      eabMoved:
+        "The stored key belongs to the old CA address. Enter a new key, or remove it.",
+      replace: "Tick the box to replace the uploaded certificate.",
+    },
+    turnedOn: "Automatic certificates are on.",
+    saved: "Settings saved.",
+    saveFailed: "The settings were not saved",
+    renewFailed: "The renewal was not started",
+    offFailed: "Automatic certificates were not turned off",
   },
   factoryPassword: {
     title: "This board is still using the password it shipped with",

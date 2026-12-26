@@ -2,6 +2,7 @@ import { Upload } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
+import AcmeSection from "@/components/AcmeSection";
 import ConfirmationModal from "@/components/ConfirmationModal";
 import TrustedProxy from "@/components/TrustedProxy";
 import { Button } from "@/components/ui/button";
@@ -17,7 +18,7 @@ import {
 } from "@/components/ui/sheet";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
-import { useTlsCertificateQuery } from "@/lib/api/get";
+import { useTlsAcmeQuery, useTlsCertificateQuery } from "@/lib/api/get";
 import {
   useInstallCertificateMutation,
   useResetCertificateMutation,
@@ -44,6 +45,7 @@ export default function CertificateCard() {
   const { t } = useTranslation();
   const { toast } = useToast();
   const certificate = useTlsCertificateQuery();
+  const acme = useTlsAcmeQuery();
   const install = useInstallCertificateMutation();
   const reset = useResetCertificateMutation();
 
@@ -57,7 +59,22 @@ export default function CertificateCard() {
   if (certificate.isError || !certificate.data) return null;
 
   const state = certificate.data;
-  const installed = state.source === "installed";
+  // `acme` is newer than the daemon whose types these are.
+  const source: string = state.source ?? "";
+  const installed = source === "installed";
+  // While ACME is on the board refuses both an upload and a removal.
+  const acmeOn = acme.data?.enabled === true;
+  const sourceNote = acmeOn
+    ? source === "acme"
+      ? "certificate.sourceAcme"
+      : installed
+        ? "certificate.sourceReplaced"
+        : "certificate.sourceWaiting"
+    : source === "acme"
+      ? "certificate.sourceAcmeOff"
+      : installed
+        ? "certificate.sourceInstalled"
+        : "certificate.sourceSelfSigned";
 
   // The two mistakes worth catching before the round-trip. The daemon
   // validates properly and refuses before writing anything; this is about
@@ -100,12 +117,13 @@ export default function CertificateCard() {
             card stays about what the board serves and when it expires.
             Resetting needs no form, so it stays out here. */}
           <div className="flex flex-wrap gap-2">
-            {installed && (
+            {(installed || source === "acme") && (
               <Button
                 type="button"
                 variant="outline"
                 size="sm"
-                disabled={reset.isPending}
+                disabled={reset.isPending || acmeOn}
+                aria-describedby={acmeOn ? "certificate-locked" : undefined}
                 onClick={() => setResetting(true)}
               >
                 {t("certificate.reset")}
@@ -115,6 +133,8 @@ export default function CertificateCard() {
               type="button"
               variant="outline"
               size="sm"
+              disabled={acmeOn}
+              aria-describedby={acmeOn ? "certificate-locked" : undefined}
               onClick={() => setInstalling(true)}
               data-testid="certificate-install"
             >
@@ -123,6 +143,11 @@ export default function CertificateCard() {
             </Button>
           </div>
         </div>
+        {acmeOn && (
+          <p id="certificate-locked" className="text-sm text-muted-foreground">
+            {t("certificate.locked")}
+          </p>
+        )}
         <div className="text-sm">
           <div>{state.subject}</div>
           <div className="text-muted-foreground">
@@ -151,11 +176,7 @@ export default function CertificateCard() {
           </div>
         </div>
 
-        <div className="text-sm">
-          {installed
-            ? t("certificate.sourceInstalled")
-            : t("certificate.sourceSelfSigned")}
-        </div>
+        <div className="text-sm">{t(sourceNote)}</div>
 
         <p className="text-sm">
           {t("certificate.ownCaNote")}{" "}
@@ -238,6 +259,8 @@ export default function CertificateCard() {
           title={t("certificate.reset")}
           message={t("certificate.resetConfirm")}
         />
+        <AcmeSection installed={installed} />
+
         {/* The certificate the board accepts, under the one it presents. */}
         <Separator />
         <TrustedProxy />

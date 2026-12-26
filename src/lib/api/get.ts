@@ -6,6 +6,7 @@ import {
 import axios from "axios";
 
 import { useAxiosWithAuth } from "./_core";
+import { ACME_PATH, acmePollMs, acmeState } from "./acme.ts";
 import { daemonReason } from "./bmcdMessage.ts";
 import { nodesOnReboot, type RebootNodes } from "./boardRevision";
 import { sdCardPresent } from "./firmwarePage";
@@ -1510,6 +1511,32 @@ export function useSshKeysQuery() {
       }
     },
     retry: false,
+  });
+}
+
+/**
+ * Automatic certificates: the settings and how the last attempt went. `null`
+ * from a daemon that has no such endpoint. Read again while ACME is on; see
+ * `acmePollMs`.
+ */
+export function useTlsAcmeQuery() {
+  const api = useAxiosWithAuth();
+
+  return useQuery({
+    queryKey: ["tlsAcme"],
+    queryFn: async () => {
+      try {
+        const { data } = await api.get<unknown>(ACME_PATH);
+        return acmeState(data);
+      } catch (error) {
+        if (axios.isAxiosError(error) && error.response?.status === 404) {
+          return null;
+        }
+        throw error;
+      }
+    },
+    retry: false,
+    refetchInterval: (query) => acmePollMs(query.state.data),
   });
 }
 

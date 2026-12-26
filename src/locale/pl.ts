@@ -564,6 +564,81 @@ const translations = {
     ownCaNote:
       "Przeglądarka, która ufa Twojemu urzędowi certyfikacji, nie potrzebuje wyjątku, a konsola szeregowa działa.",
     ownCaGuide: "Jak to zrobić",
+    sourceAcme:
+      "Płytka dostała ten certyfikat z Twojego urzędu certyfikacji (CA) i sama go odnawia.",
+    sourceAcmeOff:
+      "Ten certyfikat pochodzi z Twojego CA. Automatyczne certyfikaty są teraz wyłączone, więc nikt go nie odnawia. Włącz je ponownie albo usuń certyfikat.",
+    sourceReplaced:
+      "Automatyczne certyfikaty zastąpią ten przesłany certyfikat certyfikatem z Twojego CA.",
+    sourceWaiting:
+      "Płytka używa własnego certyfikatu, dopóki Twoje CA nie przyśle nowego.",
+    locked:
+      "Automatyczne certyfikaty są włączone, więc nie można tu przesłać ani usunąć certyfikatu. Najpierw je wyłącz.",
+  },
+  acme: {
+    title: "Automatyczne certyfikaty (ACME)",
+    intro:
+      "Płytka może pobierać certyfikat z Twojego własnego urzędu certyfikacji (CA) i sama go odnawiać.",
+    port80: "CA musi mieć dostęp do tej płytki na porcie 80.",
+    on: "Włączone",
+    setUp: "Włącz automatyczne certyfikaty (ACME)",
+    directory: "Adres CA",
+    names: "Nazwy",
+    hostName: "Nazwa hosta płytki",
+    lastSuccess: "Ostatni sukces",
+    lastAttempt: "Ostatnia próba",
+    nextAttempt: "Następna próba",
+    never: "Brak",
+    asking: "Trwa pytanie do CA…",
+    unplanned: "Termin jeszcze nie jest zaplanowany",
+    afterClock: "Po ustawieniu zegara",
+    clock:
+      "Czekanie na zegar. Płytka pyta CA dopiero po ustawieniu swojego zegara.",
+    lastError: "Ostatni błąd",
+    readFailed:
+      "Płytka nie podała stanu. Jeśli certyfikat właśnie się zmienił, odśwież tę stronę.",
+    turnOn: "Włącz",
+    change: "Zmień ustawienia",
+    renew: "Odnów teraz",
+    turnOff: "Wyłącz",
+    turnOffTitle: "Wyłączyć automatyczne certyfikaty?",
+    turnOffConfirm:
+      "Obecny certyfikat pozostaje w użyciu, ale płytka nie będzie go już odnawiać. Płytka zapomni swoje konto w CA i klucz EAB.",
+    onTitle: "Włącz automatyczne certyfikaty",
+    editTitle: "Ustawienia automatycznych certyfikatów",
+    urlField: "Adres katalogu CA",
+    caField: "Certyfikat główny CA (tekst PEM)",
+    caFile: "Wybierz plik",
+    fileFailed: "Nie udało się odczytać pliku.",
+    namesField: "Nazwy w certyfikacie",
+    namesHint:
+      "Nazwy DNS lub adresy IP, po jednej w wierszu. Puste pole oznacza nazwę hosta płytki.",
+    eabLegend: "External Account Binding (EAB), tylko jeśli CA tego wymaga",
+    eabKeep: "Zachowaj zapisany klucz (ID klucza {{id}})",
+    eabReplace: "Wpisz nowy klucz",
+    eabRemove: "Usuń zapisany klucz",
+    keyId: "ID klucza",
+    hmacKey: "Klucz HMAC",
+    hmacHint: "Po zapisaniu płytka nigdy więcej nie pokaże tego klucza.",
+    replace: "Tak, zastąp certyfikat przesłany na tę płytkę.",
+    browserNote:
+      "Przeglądarka, która nie ufa Twojemu CA, pokaże po zmianie ostrzeżenie. Najpierw dodaj certyfikat główny CA do przeglądarki.",
+    save: "Zapisz zmiany",
+    problems: {
+      url: "Wpisz adres katalogu swojego CA.",
+      ca: "Dodaj certyfikat główny swojego CA.",
+      privateKey:
+        "To był klucz prywatny. Nie został wysłany, a pole wyczyszczono. Dodaj tylko certyfikat.",
+      eabHalf: "Wpisz ID klucza i klucz HMAC.",
+      eabMoved:
+        "Zapisany klucz należy do poprzedniego adresu CA. Wpisz nowy albo go usuń.",
+      replace: "Zaznacz pole, aby zastąpić przesłany certyfikat.",
+    },
+    turnedOn: "Automatyczne certyfikaty są włączone.",
+    saved: "Ustawienia zapisane.",
+    saveFailed: "Ustawienia nie zostały zapisane",
+    renewFailed: "Odnawianie nie zostało rozpoczęte",
+    offFailed: "Automatyczne certyfikaty nie zostały wyłączone",
   },
   sshKeys: {
     title: "Klucze SSH",

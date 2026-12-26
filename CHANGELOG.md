@@ -16,6 +16,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   browser. You can paste an expected checksum to verify the file before
   uploading it. By BolverBlitz ([@BolverBlitz](https://github.com/BolverBlitz),
   [#95](https://github.com/excavador-turing/BMC-UI/pull/95)). Thank you.
+- Automatic certificates (ACME) in the certificate card on the Security page.
+  The board gets its certificate from your own certificate authority and renews
+  it by itself. You can turn it on, change the settings, renew now and turn it
+  off, and see when it last worked and why it failed. While it is on, you
+  cannot upload or remove a certificate. It needs bmcd v2.57.0 or
+  newer; on an older one nothing of it shows.
 
 ## [v4.13.0] — 2026-12-25
 

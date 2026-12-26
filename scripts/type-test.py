@@ -64,7 +64,7 @@ ROUTES = [
 
 
 # Typed boxes expected in one run. See the docstring before lowering it.
-MIN_INPUTS = 45
+MIN_INPUTS = 50
 
 # What to open, per route, to reach boxes that are not on the page at first.
 # Each step is (name, actions); an action is ("click", testid), ("css", selector),
@@ -99,6 +99,7 @@ STEPS: dict[str, list[tuple[str, list[tuple[str, str]]]]] = {
     "security": [
         ("certificate sheet", [("click", "certificate-install")]),
         ("SSH key sheet", [("click", "ssh-key-add")]),
+        ("automatic certificate sheet", [("click", "acme-edit")]),
     ],
     "firmware-upgrade": [
         ("upload dialog", [("click", "firmware-upload")]),

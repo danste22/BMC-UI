@@ -570,6 +570,81 @@ const translations = {
     ownCaNote:
       "Un navegador que confía en su propia autoridad de certificación no necesita ninguna excepción, y la consola serie funciona.",
     ownCaGuide: "Cómo hacerlo",
+    sourceAcme:
+      "La placa obtuvo este certificado de su autoridad de certificación (CA) y lo renueva sola.",
+    sourceAcmeOff:
+      "Este certificado vino de su CA. Los certificados automáticos están apagados, así que nadie lo renueva. Enciéndalos de nuevo o quítelo.",
+    sourceReplaced:
+      "Los certificados automáticos sustituirán este certificado subido por uno de su CA.",
+    sourceWaiting:
+      "La placa usa su propio certificado hasta que su CA envíe uno.",
+    locked:
+      "Los certificados automáticos están encendidos, así que aquí no puede subir ni quitar un certificado. Apáguelos primero.",
+  },
+  acme: {
+    title: "Certificados automáticos (ACME)",
+    intro:
+      "La placa puede obtener su certificado de su propia autoridad de certificación (CA) y renovarlo sola.",
+    port80: "La CA tiene que llegar a esta placa por el puerto 80.",
+    on: "Encendido",
+    setUp: "Encender certificados automáticos (ACME)",
+    directory: "Dirección de la CA",
+    names: "Nombres",
+    hostName: "El nombre de host de la placa",
+    lastSuccess: "Último éxito",
+    lastAttempt: "Último intento",
+    nextAttempt: "Próximo intento",
+    never: "Ninguno",
+    asking: "Preguntando a la CA ahora…",
+    unplanned: "Todavía sin hora prevista",
+    afterClock: "Cuando el reloj esté en hora",
+    clock:
+      "Esperando al reloj. La placa pregunta a la CA solo cuando su reloj está en hora.",
+    lastError: "Último error",
+    readFailed:
+      "La placa no dio el estado. Si el certificado acaba de cambiar, recargue esta página.",
+    turnOn: "Encender",
+    change: "Cambiar ajustes",
+    renew: "Renovar ahora",
+    turnOff: "Apagar",
+    turnOffTitle: "¿Apagar los certificados automáticos?",
+    turnOffConfirm:
+      "El certificado actual sigue en uso, pero la placa ya no lo renueva. La placa olvida su cuenta en la CA y la clave EAB.",
+    onTitle: "Encender los certificados automáticos",
+    editTitle: "Ajustes de los certificados automáticos",
+    urlField: "Dirección del directorio de la CA",
+    caField: "Certificado raíz de la CA (texto PEM)",
+    caFile: "Elegir un archivo",
+    fileFailed: "No se pudo leer el archivo.",
+    namesField: "Nombres para el certificado",
+    namesHint:
+      "Nombres DNS o direcciones IP, uno por línea. Déjelo vacío para usar el nombre de host de la placa.",
+    eabLegend: "External Account Binding (EAB), solo si su CA lo pide",
+    eabKeep: "Conservar la clave guardada (ID de clave {{id}})",
+    eabReplace: "Introducir una clave nueva",
+    eabRemove: "Quitar la clave guardada",
+    keyId: "ID de clave",
+    hmacKey: "Clave HMAC",
+    hmacHint: "La placa no vuelve a mostrar esta clave después de guardarla.",
+    replace: "Sí, sustituir el certificado que se subió a esta placa.",
+    browserNote:
+      "Un navegador que no confía en su CA muestra un aviso después del cambio. Añada antes el certificado raíz de la CA al navegador.",
+    save: "Guardar cambios",
+    problems: {
+      url: "Escriba la dirección del directorio de su CA.",
+      ca: "Añada el certificado raíz de su CA.",
+      privateKey:
+        "Eso era una clave privada. No se envió y se vació el campo. Añada solo el certificado.",
+      eabHalf: "Escriba el ID de clave y la clave HMAC.",
+      eabMoved:
+        "La clave guardada es de la dirección anterior de la CA. Introduzca una nueva o quítela.",
+      replace: "Marque la casilla para sustituir el certificado subido.",
+    },
+    turnedOn: "Los certificados automáticos están encendidos.",
+    saved: "Ajustes guardados.",
+    saveFailed: "No se guardaron los ajustes",
+    renewFailed: "No se inició la renovación",
+    offFailed: "No se apagaron los certificados automáticos",
   },
   sshKeys: {
     title: "Claves SSH",

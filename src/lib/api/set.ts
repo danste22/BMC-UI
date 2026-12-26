@@ -1,8 +1,10 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import type { AxiosInstance } from "axios";
 
 import { useApiBase } from "@/hooks/useApiBase";
 
 import { useAxiosWithAuth } from "./_core";
+import { ACME_PATH, type AcmeSettings, acmeState } from "./acme.ts";
 import type { FirmwareSources, SwitchDocument } from "./get";
 import { type APIResponse, legacyResult, legacySet } from "./legacy.ts";
 import {
@@ -572,6 +574,63 @@ export function useResetCertificateMutation() {
     onSuccess: () =>
       queryClient.invalidateQueries({ queryKey: ["tlsCertificate"] }),
   });
+}
+
+/**
+ * The three changes of automatic certificates. Each answers with the new
+ * state. What the board refuses stays on the page where it was asked, so only
+ * no answer at all is a toast. The certificate is read again with the state:
+ * who owns it changes with these.
+ */
+function useAcmeChange<TVariables>(
+  errorTitle: string,
+  send: (api: AxiosInstance, variables: TVariables) => Promise<unknown>
+) {
+  const api = useAxiosWithAuth();
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    meta: {
+      errorTitle,
+      shownInPlace: (error: unknown) => !isUnanswered(error),
+    },
+    // The variables hold the EAB key: forgotten as soon as nothing shows them.
+    gcTime: 0,
+    mutationFn: (variables: TVariables) => send(api, variables),
+    onSuccess: (data) => {
+      const state = acmeState(data);
+      if (state) queryClient.setQueryData(["tlsAcme"], state);
+    },
+    onSettled: () =>
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: ["tlsAcme"] }),
+        queryClient.invalidateQueries({ queryKey: ["tlsCertificate"] }),
+      ]),
+  });
+}
+
+/** Turn ACME on, or change its settings. A first attempt starts at once. */
+export function useSetAcmeMutation() {
+  return useAcmeChange(
+    "acme.saveFailed",
+    async (api, settings: AcmeSettings) =>
+      (await api.put<unknown>(ACME_PATH, settings)).data
+  );
+}
+
+export function useRenewAcmeMutation() {
+  return useAcmeChange(
+    "acme.renewFailed",
+    async (api) => (await api.post<unknown>(`${ACME_PATH}/renew`)).data
+  );
+}
+
+/** Turn ACME off. The certificate in use stays. */
+export function useDisableAcmeMutation() {
+  return useAcmeChange(
+    "acme.offFailed",
+    async (api) => (await api.delete<unknown>(ACME_PATH)).data
+  );
 }
 
 /**

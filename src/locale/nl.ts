@@ -553,6 +553,81 @@ const translations = {
     ownCaNote:
       "Een browser die uw eigen certificaatautoriteit vertrouwt, heeft geen uitzondering nodig, en de seriële console werkt.",
     ownCaGuide: "Zo doet u dat",
+    sourceAcme:
+      "Het board heeft dit certificaat van uw certificaatautoriteit (CA) en vernieuwt het zelf.",
+    sourceAcmeOff:
+      "Dit certificaat kwam van uw CA. Automatische certificaten staan nu uit, dus niemand vernieuwt het. Zet ze weer aan of verwijder het.",
+    sourceReplaced:
+      "Automatische certificaten vervangen dit geüploade certificaat door een certificaat van uw CA.",
+    sourceWaiting:
+      "Het board gebruikt zijn eigen certificaat tot uw CA er een stuurt.",
+    locked:
+      "Automatische certificaten staan aan, dus u kunt hier geen certificaat uploaden of verwijderen. Zet ze eerst uit.",
+  },
+  acme: {
+    title: "Automatische certificaten (ACME)",
+    intro:
+      "Het board kan zijn certificaat van uw eigen certificaatautoriteit (CA) halen en zelf vernieuwen.",
+    port80: "De CA moet dit board op poort 80 kunnen bereiken.",
+    on: "Aan",
+    setUp: "Automatische certificaten aanzetten (ACME)",
+    directory: "Adres van de CA",
+    names: "Namen",
+    hostName: "De hostnaam van het board",
+    lastSuccess: "Laatste keer gelukt",
+    lastAttempt: "Laatste poging",
+    nextAttempt: "Volgende poging",
+    never: "Geen",
+    asking: "De CA wordt nu gevraagd…",
+    unplanned: "Nog geen tijd gepland",
+    afterClock: "Nadat de klok goed staat",
+    clock:
+      "Wachten op de klok. Het board vraagt de CA pas als zijn klok goed staat.",
+    lastError: "Laatste fout",
+    readFailed:
+      "Het board gaf de status niet. Als het certificaat net is veranderd, laad deze pagina opnieuw.",
+    turnOn: "Aanzetten",
+    change: "Instellingen wijzigen",
+    renew: "Nu vernieuwen",
+    turnOff: "Uitzetten",
+    turnOffTitle: "Automatische certificaten uitzetten?",
+    turnOffConfirm:
+      "Het huidige certificaat blijft in gebruik, maar het board vernieuwt het niet meer. Het board vergeet zijn account bij de CA en de EAB-sleutel.",
+    onTitle: "Automatische certificaten aanzetten",
+    editTitle: "Instellingen van automatische certificaten",
+    urlField: "Directory-adres van de CA",
+    caField: "Rootcertificaat van de CA (PEM-tekst)",
+    caFile: "Bestand kiezen",
+    fileFailed: "Het bestand kon niet worden gelezen.",
+    namesField: "Namen voor het certificaat",
+    namesHint:
+      "DNS-namen of IP-adressen, één per regel. Laat leeg om de hostnaam van het board te gebruiken.",
+    eabLegend: "External Account Binding (EAB), alleen als uw CA erom vraagt",
+    eabKeep: "Opgeslagen sleutel houden (sleutel-ID {{id}})",
+    eabReplace: "Nieuwe sleutel invoeren",
+    eabRemove: "Opgeslagen sleutel verwijderen",
+    keyId: "Sleutel-ID",
+    hmacKey: "HMAC-sleutel",
+    hmacHint: "Na het opslaan toont het board deze sleutel nooit meer.",
+    replace: "Ja, vervang het certificaat dat naar dit board is geüpload.",
+    browserNote:
+      "Een browser die uw CA niet vertrouwt, waarschuwt na de wijziging. Voeg eerst het rootcertificaat van de CA toe aan de browser.",
+    save: "Wijzigingen opslaan",
+    problems: {
+      url: "Vul het directory-adres van uw CA in.",
+      ca: "Voeg het rootcertificaat van uw CA toe.",
+      privateKey:
+        "Dat was een privésleutel. Die is niet verzonden en het veld is leeggemaakt. Voeg alleen het certificaat toe.",
+      eabHalf: "Vul de sleutel-ID en de HMAC-sleutel in.",
+      eabMoved:
+        "De opgeslagen sleutel hoort bij het oude adres van de CA. Voer een nieuwe in of verwijder hem.",
+      replace: "Vink het vakje aan om het geüploade certificaat te vervangen.",
+    },
+    turnedOn: "Automatische certificaten staan aan.",
+    saved: "Instellingen opgeslagen.",
+    saveFailed: "De instellingen zijn niet opgeslagen",
+    renewFailed: "De vernieuwing is niet gestart",
+    offFailed: "Automatische certificaten zijn niet uitgezet",
   },
   sshKeys: {
     title: "SSH-sleutels",

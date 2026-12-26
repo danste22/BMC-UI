@@ -1,0 +1,15 @@
+{
+  "enabled": false,
+  "directory_url": null,
+  "ca_bundle": null,
+  "names": [],
+  "eab_key_id": null,
+  "last_success": null,
+  "last_attempt": null,
+  "last_error": null,
+  "next_attempt": null,
+  "waiting_for_clock": false,
+  "requested": 0,
+  "finished": 0,
+  "running": false
+}
