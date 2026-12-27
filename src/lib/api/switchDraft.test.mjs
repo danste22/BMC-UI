@@ -136,3 +136,44 @@ test("a half-typed VLAN on bond0 is flagged and blocks the document", () => {
   assert.deepEqual([...unparsed(draft)], ["bond0.tagged"]);
   assert.equal(documentFrom(draft), null);
 });
+
+test("clearing the last speed override sends an explicit empty map", () => {
+  const draft = draftFrom({ ...flat, link_speeds: { node1: 100 } });
+  draft.linkSpeeds = {};
+  assert.deepEqual(documentFrom(draft), { ...flat, link_speeds: {} });
+  assert.equal("link_speeds" in documentFrom(draftFrom(flat)), false);
+});
+
+test("LACP preserves matching PHY settings on both uplinks", () => {
+  const links = { ge0: 100, ge1: 100 };
+  const draft = draftFrom({ ...trunk, link_speeds: links });
+  const result = documentFrom(withLag(draft));
+  assert.deepEqual(result, {
+    ...trunkLag,
+    link_speeds: links,
+  });
+  assert.deepEqual(documentFrom(draftFrom(result)), result);
+});
+
+test("active backup moves uplink VLANs to bond0 and preserves PHY settings", () => {
+  const links = { ge0: 100, ge1: 1000 };
+  const draft = draftFrom({ ...trunk, link_speeds: links });
+  const result = documentFrom(withLag(draft, "active-backup"));
+  assert.deepEqual(result, {
+    ...trunkLag,
+    second_uplink: "active-backup",
+    link_speeds: links,
+  });
+  assert.deepEqual(documentFrom(draftFrom(result)), result);
+});
+
+test("changing bond modes keeps the trunk and its rollback intact", () => {
+  const lag = draftFrom(trunkLag);
+  const backup = withLag(lag, "active-backup");
+  assert.deepEqual(documentFrom(backup), {
+    ...trunkLag,
+    second_uplink: "active-backup",
+  });
+  assert.deepEqual(documentFrom(withLag(backup)), trunkLag);
+  assert.deepEqual(documentFrom(withoutLag(backup)), trunk);
+});

@@ -286,6 +286,83 @@ const translations = {
     defaultRoute: "trasa domyślna",
     noAddress: "brak adresu",
   },
+  metrics: {
+    portSettings: "Porty / VLAN",
+    linkSpeedFor: "Prędkość łącza dla {{port}}",
+    autoSpeed: "Automatyczna",
+    traffic: "Ruch sieciowy",
+    errors: "Błędy i odrzucenia",
+    macs: "Tabela MAC",
+    vlans: "VLAN-y",
+    ingress: "Odbiór",
+    egress: "Wysyłanie",
+    packets: "Pakiety",
+    bytes: "Ilość danych",
+    rxErrors: "Błędy RX",
+    txErrors: "Błędy TX",
+    crc: "Błędy CRC",
+    rxDrops: "Odrzucenia RX",
+    txDrops: "Odrzucenia TX",
+    collisions: "Kolizje",
+    changes: "Zmiany łącza",
+    port: "Port",
+    all: "Wszystkie porty",
+    search: "Szukaj adresu MAC",
+    empty: "Brak pasujących wpisów",
+    loading: "Ładowanie statystyk …",
+    unavailable: "Statystyki niedostępne. Spróbuj ponownie.",
+    idle: "Brak łącza",
+    rate: "Mbit/s",
+    flowScale:
+      "Grubość linii pokazuje sumę pobierania i wysyłania na porcie. Przełącznik sumuje ruch przychodzący na wszystkich portach, również między węzłami.",
+    flow: "Przepływ danych",
+    perspective:
+      "RX = pobieranie, TX = wysyłanie. Dla węzłów z perspektywy węzła, dla portów GE z perspektywy przełącznika.",
+    counters:
+      "Z perspektywy przełącznika · Liczniki całkowite dla portu. Błędy CRC są zawarte w błędach RX. Odrzucenia są liczone osobno.",
+    learned:
+      "Nauczone adresy unicast. Wpisy mogą zniknąć po okresie bezczynności.",
+    bond: "Uplink",
+    independent: "Niezależne porty",
+    backup: "Active Backup",
+    activePort: "Aktywny port",
+    refresh: "Odśwież",
+    totals: "Łącznie",
+    latest: "Ostatni pomiar",
+    link: "Łącze",
+    filter: "Filtruj według portu",
+    history: "Historia",
+    noData: "Brak danych",
+    node: "Węzeł",
+    qos: "QoS i limity",
+    uploadLimit: "Wysyłanie (Mbit/s)",
+    downloadLimit: "Pobieranie (Mbit/s)",
+    qosDirections:
+      "Wysyłanie oznacza ruch do przełącznika, a pobieranie ruch z przełącznika. Pobieranie na węźle to wysyłanie na GE0 lub GE1 i odwrotnie.",
+    refreshFailed:
+      "Odświeżanie nie powiodło się. Widoczne są ostatnie znane wartości.",
+    macsTruncated:
+      "Tabela i wyszukiwanie obejmują tylko pierwsze 512 poznanych adresów.",
+    qosChanged:
+      "Ustawienia QoS zmieniły się podczas edycji. Sprawdź bieżące limity przed zastosowaniem zmian.",
+    qosDiscard: "Odrzuć wersję roboczą i wczytaj bieżące limity",
+    qosExpired:
+      "Test QoS wygasł lub został zastąpiony. Sprawdź bieżące limity.",
+    qosConflict:
+      "Inna zmiana sieci oczekuje na zatwierdzenie lub test się zmienił. Sprawdź stan i spróbuj ponownie.",
+    priority: "Priorytet",
+    qosUnsupported: "Limity QoS nie są jeszcze obsługiwane.",
+    qosUnavailable: "Dane QoS niedostępne.",
+    qosPending: "Test QoS trwa ({{seconds}}s).",
+    unlimited: "Bez limitu",
+    qosHint: "Priorytet 7 jest najwyższy.",
+    qosPauseWarning:
+      "Jeśli węzeł stale wysyła dane powyżej limitu, ramki pauzy z przełącznika mogą zablokować łącze. Dotyczy to zwłaszcza ciągłego ruchu UDP. TCP zwykle dostosowuje szybkość wysyłania. Jeśli łącze staje się niestabilne, usuń limit lub wyłącz ramki pauzy na danym węźle za pomocą poniższego polecenia.",
+    qosLowUplinkWarning:
+      "Limit poniżej 10 Mbit/s na GE0 lub GE1 może odciąć zdalny dostęp do BMC. Zero oznacza brak limitu.",
+    qosLowUplinkAccept:
+      "Rozumiem ryzyko i chcę przetestować ten niski limit łącza.",
+  },
   switchConfig: {
     title: "Przełącznik",
     badgeFilteringOn: "Filtrowanie VLAN wł.",
@@ -320,17 +397,19 @@ const translations = {
     thisBoard: "ta płyta",
     lacpUplink: "Uplink LACP",
     bondSlave: "slave bonda",
+    backupHint:
+      "Podczas uruchamiania preferowany jest ge0. Przełącznik przekazuje ruch przez jeden port. Po przełączeniu ge1 pozostaje aktywny do awarii jego łącza.",
     bondSlaveHint:
-      "Przy LACP ge0 i ge1 nie niosą własnych VLAN-ów; VLAN-y uplinku należą na bond0.",
+      "Przypisz sieci VLAN do bond0. Porty ge0 i ge1 nie mają własnych sieci VLAN.",
     lacpShort: "Uplink LACP (bond0)",
     lacp: "Łączy ge0 i ge1 w jedno łącze 802.3ad. Przełącznik po drugiej stronie musi mieć LACP na obu portach. Wyłączone: dwa niezależne uplinki.",
     handWritten:
-      "Plik sieciowy płyty (/etc/network/interfaces) został napisany ręcznie, a LACP wymaga w nim bond0, aby po restarcie można było podnieść bond. Potwierdzona zmiana LACP zastępuje cały plik i zachowuje kopię jako /etc/network/interfaces.hand-written.<czas>. Albo zostaw LACP wyłączone i zachowaj swój plik.",
+      "Plik sieciowy płyty (/etc/network/interfaces) został napisany ręcznie, a {{mode}} wymaga w nim bond0, aby po restarcie można było podnieść bond. Potwierdzona zmiana {{mode}} zastępuje cały plik i zachowuje kopię jako /etc/network/interfaces.hand-written.<czas>. Albo zostaw {{mode}} wyłączone i zachowaj swój plik.",
     replaceHandWritten: "Zastąp mój ręcznie napisany plik sieciowy",
     bondExists:
       "bond0 już istnieje na tej płycie, a płyta go nie utworzyła (ręcznie napisany plik sieciowy lub wcześniejsze uruchomienie). Ponowne utworzenie by się nie powiodło, więc nic nie zmieniono. Usuń bond0 albo zarządzaj nim dalej ręcznie i użyj niezależnych uplinków.",
     spanningTreeLag:
-      "Spanning tree jest wyłączone przy LACP: bond to jeden logiczny uplink.",
+      "Spanning Tree jest wyłączone, ponieważ bond0 jest jednym łączem logicznym.",
     apply: "Zastosuj",
     applyWarning:
       "To zmienia przełącznik, przez który jesteś połączony. Zmiana zostanie zastosowana, ale NIE zachowana: jeśli ta strona nie dosięgnie płyty w ciągu około {{seconds}} sekund, płyta sama przywróci poprzednią konfigurację. Wtedy nic nie jest zepsute — odśwież i spróbuj ponownie.",

@@ -495,6 +495,82 @@ const translations = {
     defaultRoute: "default route",
     noAddress: "no address",
   },
+  metrics: {
+    portSettings: "Ports / VLANs",
+    linkSpeedFor: "Link speed for {{port}}",
+    autoSpeed: "Automatic",
+    traffic: "Traffic",
+    errors: "Errors & drops",
+    macs: "MAC table",
+    vlans: "VLANs",
+    ingress: "Ingress",
+    egress: "Egress",
+    packets: "Packets",
+    bytes: "Data volume",
+    rxErrors: "RX errors",
+    txErrors: "TX errors",
+    crc: "CRC errors",
+    rxDrops: "RX drops",
+    txDrops: "TX drops",
+    collisions: "Collisions",
+    changes: "Link changes",
+    port: "Port",
+    all: "All ports",
+    search: "Search MAC address",
+    empty: "No matching entries",
+    loading: "Loading metrics …",
+    unavailable: "Metrics unavailable. Try again.",
+    idle: "No link",
+    rate: "Mbit/s",
+    flowScale:
+      "Line width shows download + upload per port. The switch sums incoming traffic across all ports, including node-to-node transfers.",
+    flow: "Data flow",
+    perspective:
+      "RX = download, TX = upload. Nodes use the node perspective, GE ports the switch perspective.",
+    counters:
+      "Switch perspective · Total counters per port. CRC errors are included in RX errors. Drops are counted separately.",
+    learned:
+      "Learned unicast addresses. Entries may disappear after inactivity.",
+    bond: "Uplink",
+    independent: "Independent ports",
+    backup: "Active Backup",
+    activePort: "Active port",
+    refresh: "Refresh",
+    totals: "Totals",
+    latest: "Latest",
+    link: "Link",
+    filter: "Filter by port",
+    history: "History",
+    noData: "No data",
+    node: "Node",
+    qos: "QoS & limits",
+    uploadLimit: "Upload (Mbit/s)",
+    downloadLimit: "Download (Mbit/s)",
+    qosDirections:
+      "Upload goes into the switch and download goes out. A node download is an upload on GE0 or GE1, and vice versa.",
+    refreshFailed: "Refresh failed. Showing the last known values.",
+    macsTruncated:
+      "Only the first 512 learned addresses are shown. Search covers these entries only.",
+    qosChanged:
+      "The QoS policy changed while you were editing. Review the current limits before applying your changes.",
+    qosDiscard: "Discard draft and load current limits",
+    qosExpired:
+      "This QoS trial expired or was replaced. Check the current limits.",
+    qosConflict:
+      "Another network change is pending or the trial changed. Check its status and try again.",
+    priority: "Priority",
+    qosUnsupported: "QoS port limits are not supported by this firmware yet.",
+    qosUnavailable: "QoS data is unavailable.",
+    qosPending: "QoS test is pending ({{seconds}}s).",
+    unlimited: "Unlimited",
+    qosHint: "Priority 7 is highest.",
+    qosPauseWarning:
+      "If a node keeps sending above the limit, pause frames from the switch can stall the link. Sustained UDP traffic is especially vulnerable. TCP usually adjusts its sending rate. If the link becomes unstable, remove the limit or disable pause frames on the affected node with this command.",
+    qosLowUplinkWarning:
+      "A limit below 10 Mbit/s on GE0 or GE1 can cut off remote access to the BMC. Zero means unlimited.",
+    qosLowUplinkAccept:
+      "I understand the risk and want to test this low uplink limit.",
+  },
   switchConfig: {
     title: "Switch",
     badgeFilteringOn: "VLAN filtering on",
@@ -518,13 +594,15 @@ const translations = {
     thisBoard: "this board",
     lacpUplink: "LACP uplink",
     bondSlave: "bond slave",
+    backupHint:
+      "ge0 is preferred at startup. The switch forwards on one port at a time. After failover, ge1 stays active until its link fails.",
     bondSlaveHint:
-      "With LACP, ge0 and ge1 are bond slaves and carry no VLANs of their own; put the uplink VLANs on bond0.",
+      "Put uplink VLANs on bond0. Its members ge0 and ge1 carry no VLANs of their own.",
     startFrom: "Start from",
     lacpShort: "LACP uplink (bond0)",
     lacp: "Bundle ge0 and ge1 into one 802.3ad link. The switch at the other end needs LACP on both ports. Off: two independent uplinks.",
     handWritten:
-      "This board's network file (/etc/network/interfaces) was written by hand, and LACP needs bond0 declared in it so that a reboot can bring the bond up. A confirmed LACP change replaces the whole file and keeps a copy as /etc/network/interfaces.hand-written.<time>. Or leave LACP off and keep your file.",
+      "This board's network file (/etc/network/interfaces) was written by hand, and {{mode}} needs bond0 declared in it so that a reboot can bring the bond up. A confirmed {{mode}} change replaces the whole file and keeps a copy as /etc/network/interfaces.hand-written.<time>. Or leave {{mode}} off and keep your file.",
     replaceHandWritten: "Replace my hand-written network file",
     bondExists:
       "bond0 already exists on this board, and the board did not create it (a hand-written network file, or an earlier run). Creating it again would fail, so nothing was changed. Remove bond0, or keep managing it by hand and use independent uplinks.",
@@ -533,7 +611,7 @@ const translations = {
     spanningTree:
       "Spanning tree, so two uplinks into the same network cannot form a loop",
     spanningTreeLag:
-      "Spanning tree is off while LACP is on: the bond is one logical uplink.",
+      "Spanning tree is off because bond0 is a single logical uplink.",
     names: "Names for these VLANs",
     vlanNumber: "VLAN {{vid}}",
     unnamed: "unnamed",

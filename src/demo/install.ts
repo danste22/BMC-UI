@@ -355,6 +355,9 @@ export const demoAdapter: AxiosAdapter = (config) => {
   const reads: Record<string, string> = {
     "/bmc/network/switch": "switch",
     "/bmc/network/switch/presets": "switch_presets",
+    "/bmc/network/switch/metrics": "switch_metrics",
+    "/bmc/network/switch/macs": "switch_macs",
+    "/bmc/network/switch/qos": "switch_qos",
     "/bmc/tls/certificate": "tls_certificate",
     // Off, so that the demo offers the form.
     "/bmc/tls/acme": "tls_acme",

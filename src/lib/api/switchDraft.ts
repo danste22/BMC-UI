@@ -31,8 +31,8 @@ export function portOrder(lag: boolean): string[] {
   return lag ? [...PHYSICAL_PORTS, BOND_PORT] : [...PHYSICAL_PORTS];
 }
 
-export function isLag(uplink: SecondUplink): boolean {
-  return uplink === "lag";
+export function isLag(uplink: SecondUplink | undefined): boolean {
+  return uplink === "lag" || uplink === "active-backup";
 }
 
 /** ge0 and ge1 under LACP: members of bond0, carrying no VLANs of their own. */
@@ -59,6 +59,7 @@ export interface Draft {
   second_uplink: SecondUplink;
   ports: Record<string, PortDraft>;
   names: Record<string, string>;
+  linkSpeeds?: SwitchDocument["link_speeds"];
 }
 
 function emptyPort(): PortDraft {
@@ -82,6 +83,7 @@ export function draftFrom(document: SwitchDocument): Draft {
     second_uplink,
     ports,
     names: { ...(document.names ?? {}) },
+    linkSpeeds: document.link_speeds,
   };
 }
 
@@ -89,10 +91,14 @@ export function draftFrom(document: SwitchDocument): Draft {
  * Move the uplink VLANs onto bond0; ge0/ge1 become empty slaves. STP off,
  * because the board refuses LACP with spanning-tree redundancy.
  */
-export function withLag(draft: Draft): Draft {
+export function withLag(
+  draft: Draft,
+  mode: "lag" | "active-backup" = "lag"
+): Draft {
+  if (isLag(draft.second_uplink)) return { ...draft, second_uplink: mode };
   return {
     ...draft,
-    second_uplink: "lag",
+    second_uplink: mode,
     stp: false,
     ports: {
       ...draft.ports,
@@ -136,8 +142,8 @@ export function supportsLag(
   running: SwitchDocument | null | undefined,
   presets: readonly { document: SwitchDocument }[] | null | undefined
 ): boolean {
-  if (running?.second_uplink === "lag") return true;
-  return (presets ?? []).some((p) => p.document.second_uplink === "lag");
+  if (isLag(running?.second_uplink)) return true;
+  return (presets ?? []).some((p) => isLag(p.document.second_uplink));
 }
 
 /** A VLAN number as typed. `null` is "that is not a number". */
@@ -203,6 +209,11 @@ export function documentFrom(draft: Draft): SwitchDocument | null {
     second_uplink: draft.second_uplink,
     ports,
     names,
+    // Omission preserves settings for legacy clients. An explicit empty
+    // map clears the last speed override when the user selects Auto.
+    ...(draft.linkSpeeds !== undefined
+      ? { link_speeds: draft.linkSpeeds }
+      : {}),
   };
 }
 

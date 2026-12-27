@@ -1043,7 +1043,7 @@ export type SwitchPortConfig = Schemas["PortConfig"];
  * redundant). `lag` puts the uplink on bond0 and leaves ge0/ge1 as empty
  * slaves.
  */
-export type SecondUplink = Schemas["SecondUplink"];
+export type SecondUplink = Schemas["SecondUplink"] | "active-backup";
 
 /**
  * The whole switch, as one object. See the daemon's switch_document.
@@ -1054,6 +1054,8 @@ export type SecondUplink = Schemas["SecondUplink"];
  * them in on a document it reads, which is not what an older board does on the
  * way out).
  */
+export type LinkSpeed = 10 | 100 | 1000;
+
 export type SwitchDocument = Omit<
   Schemas["SwitchDocument"],
   "second_uplink" | "names"
@@ -1071,6 +1073,7 @@ export type SwitchDocument = Omit<
    * key, and the table simply shows numbers.
    */
   names?: Record<string, string>;
+  link_speeds?: Record<string, LinkSpeed>;
 };
 
 export interface SwitchPending {
@@ -1096,6 +1099,7 @@ export interface SwitchState {
     document: SwitchDocument;
   } | null;
   default_window_s: number;
+  link_speed_settings?: boolean;
 }
 
 export interface SwitchPreset {
@@ -1173,11 +1177,19 @@ export function useSwitchQuery() {
         { timeout: POLL_TIMEOUT_MS }
       );
     },
-    // A pending change has a deadline, and a card that shows a countdown must
-    // notice when the board reverts on its own. Polling stops the moment the
-    // query errors, which is the same board-went-away case the connection
-    // banner handles.
-    refetchInterval: (query) => (query.state.error ? false : 2000),
+    refetchInterval: (query) => {
+      const error = query.state.error;
+      if (!error) return 2000;
+      // Changing the uplink PHY can briefly drop the management connection.
+      // Keep reading through that interruption so a trial can be confirmed.
+      if (
+        axios.isAxiosError(error) &&
+        (!error.response || [502, 503, 504].includes(error.response.status))
+      ) {
+        return 2000;
+      }
+      return false;
+    },
     retry: false,
   });
 }
