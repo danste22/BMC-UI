@@ -246,7 +246,7 @@ export const FlashProvider: React.FC<FlashProviderProps> = ({ children }) => {
         } else if (firmwareStatus.data?.Transferring) {
           handleTransferProgress(firmwareStatus.data);
         } else if (firmwareStatus.data?.Done) {
-          // A parked image stops on the card (SQU-134): nothing is staged, so
+          // A parked image stops on the card: nothing is staged, so
           // no reboot is offered. It is now a candidate in the version list
           // like any other, and installing it is a separate, deliberate
           // choice made there. A board with no card installs directly

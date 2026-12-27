@@ -7,8 +7,8 @@ interface TabViewProps {
    *
    * Every tab stacked full-width cards down a 1280 px-wide screen, so pages
    * made of three or four short cards scrolled while half the window stayed
-   * empty. Measured on bmc-2: Network 1149 px, Access 1670 px, both against
-   * 744 px of usable height.
+   * empty. Measured on one of our boards: Network 1149 px, Access 1670 px,
+   * both against 744 px of usable height.
    *
    * Only at `xl`, where a column beside the sidebar is still wide enough
    * for a form. Below that it stacks exactly as before — two columns at

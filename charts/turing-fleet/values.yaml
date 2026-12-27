@@ -19,7 +19,7 @@ replicaCount: 2
 boards: []
 #  - id: bmc-1
 #    name: bmc-1 (board A)
-#    note: hive-1..4
+#    note: node-1..4
 
 # The bmcd releases this bundle is known to work against. A board outside the
 # range gets a banner rather than a broken page: talking to boards on
@@ -53,7 +53,7 @@ securityContext:
   readOnlyRootFilesystem: true
   capabilities: {drop: ["ALL"]}
 
-# SQU-185: the exposure plane lives on the control plane and is spread across
+# The exposure plane lives on the control plane and is spread across
 # the trio, never on workers. A worker is the first thing shed for power, and
 # the interface you use to bring hardware back must not be the thing that went
 # away with it.

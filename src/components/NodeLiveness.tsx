@@ -33,7 +33,7 @@ import { isReading } from "@/lib/format";
  * weeks after whatever armed it -- produces something indistinguishable from
  * dead hardware: silent on the serial console, off the network, and the board
  * still reporting its rail on. Twenty minutes went into exactly that on
- * 2026-09-12 (SQU-213).
+ * 2026-09-12.
  *
  * The USB selector below already shows `Flash` on that node's card, which is
  * why this is worth being precise about: a SELECT says what you may set, not

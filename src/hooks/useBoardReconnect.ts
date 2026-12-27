@@ -133,8 +133,8 @@ export function useBoardReconnect(): {
         // banner over a perfectly healthy board, and worse: the probe then
         // succeeded, the page reloaded, the query threw again, and the page
         // reloaded again, every few seconds, on every board older than the
-        // interface. Seen on bmc-2 under headless Chrome an hour after it
-        // shipped.
+        // interface. Seen on one of our boards under headless Chrome an hour
+        // after it shipped.
         //
         // axios marks its own errors, and sets `response` whenever the board
         // answered at all. No response on an axios error means the request

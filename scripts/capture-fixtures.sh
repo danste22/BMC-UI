@@ -10,7 +10,7 @@
 # -- temperatures, fan steps, uptimes, slot versions, NAND wear -- is real and
 # stays real.
 #
-#   ./scripts/capture-fixtures.sh 192.168.77.20
+#   ./scripts/capture-fixtures.sh 192.0.2.20
 #
 # Run it from a host that can reach the board. It needs curl and ssh access,
 # because /api/bmc wants credentials from anywhere but the board's own
