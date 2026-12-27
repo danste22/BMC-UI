@@ -32,14 +32,16 @@ import {
   isSettled,
   type JoinedKey,
   joinKeys,
-  lastKeyBoards,
   notDone,
   type Outcome,
   passwordStep,
+  planRemoval,
   readBoard,
-  removeStep,
+  type RemovalPlan,
+  removalSteps,
   type Run,
   runOnBoards,
+  selectedBoards,
   type Step,
 } from "@/lib/api/fleetAccess";
 import { passwordRules } from "@/lib/api/passwordChange";
@@ -66,13 +68,27 @@ export default function AccessPage({ boards }: { boards: FleetBoard[] }) {
     () => new Map(boards.map((board) => [board.id, boardApi(board)]))
   );
   const [reads, setReads] = useState<Record<string, BoardRead>>({});
-  const [selected, setSelected] = useState(() => boards.map((b) => b.id));
+  // Beside the old values: a board that is read again keeps showing them.
+  const [reading, setReading] = useState<ReadonlySet<string>>(
+    () => new Set(apis.keys())
+  );
+  const selected = selectedBoards(
+    useSyncExternalStore(store.subscribe, store.selection),
+    boards.map((b) => b.id)
+  );
   const runs = useSyncExternalStore(store.subscribe, store.runs);
   const [passwords, setPasswords] = useState(NO_PASSWORDS);
   const key = useKeyText();
-  const [removing, setRemoving] = useState<JoinedKey | null>(null);
+  // Kept while the dialog closes, so that its words do not vanish first.
+  const [removing, setRemoving] = useState<{
+    plan: RemovalPlan;
+    comments: string[];
+    opener: Element | null;
+  } | null>(null);
   const [confirming, setConfirming] = useState(false);
   const busy = useSyncExternalStore(gate.subscribe, gate.busy);
+  // Where the keyboard was when the last run was asked for.
+  const lostFocus = useRef<Element | null>(null);
   // Only the latest read of a board counts.
   const latest = useRef(new Map<string, number>());
 
@@ -88,9 +104,11 @@ export default function AccessPage({ boards }: { boards: FleetBoard[] }) {
       if (!api) return;
       const ticket = (latest.current.get(id) ?? 0) + 1;
       latest.current.set(id, ticket);
+      setReading((ids) => new Set(ids).add(id));
       void readBoard(api).then((result) => {
         if (latest.current.get(id) === ticket) {
           setReads((all) => ({ ...all, [id]: result }));
+          setReading((ids) => new Set([...ids].filter((i) => i !== id)));
         }
       });
     },
@@ -112,42 +130,57 @@ export default function AccessPage({ boards }: { boards: FleetBoard[] }) {
 
   /** With no board selected there is no board left to do. */
   const select = (ids: string[]) => {
-    setSelected(ids);
+    store.select(ids);
     if (ids.length === 0) setPasswords(NO_PASSWORDS);
   };
 
   const run = async (
     action: Action,
-    stepFor: (id: string) => Step,
-    fingerprint?: string
+    steps: [string, Step][],
+    fingerprint?: string,
+    /** Where the keyboard was when the run was asked for. */
+    origin: Element | null = keyboardPlace(document.activeElement)
   ) => {
-    // Boards in the order of the page, whatever order they were ticked in.
-    const ids = boards.map((b) => b.id).filter((id) => selected.includes(id));
-    if (ids.length === 0 || !gate.begin()) return;
+    if (steps.length === 0 || !gate.begin()) return;
+    const ids = steps.map(([id]) => id);
     store.start(action, ids, fingerprint);
     try {
-      const results = await runOnBoards(
-        ids.map((id) => [id, stepFor(id)]),
-        (id, outcome) => {
-          store.report(action, id, outcome);
-          // What the board holds now; after no answer, what it may hold.
-          if (outcome.kind !== "skipped") read(id);
-        }
-      );
+      const results = await runOnBoards(steps, (id, outcome) => {
+        store.report(action, id, outcome);
+        // What the board holds now; after no answer, what it may hold.
+        if (outcome.kind !== "skipped") read(id);
+      });
       const left = notDone(ids, results);
-      if (left.length > 0) setSelected(left);
+      // Kept outside the page: a run that ends after it was left counts too.
+      if (left.length > 0) store.select(left);
       else if (action === "add") key.clear();
       else if (action === "password") setPasswords(NO_PASSWORDS);
     } finally {
+      lostFocus.current = origin;
       gate.end();
     }
   };
+
+  // Once the run is over and the boards are read again: the controls are then
+  // enabled, and what the run removed is gone.
+  const settled = !busy && reading.size === 0;
+  useEffect(() => {
+    if (!settled || !lostFocus.current) return;
+    const timer = setTimeout(() => {
+      giveFocusBack(lostFocus.current);
+      lostFocus.current = null;
+    }, 150);
+    return () => clearTimeout(timer);
+  }, [settled]);
 
   const add = (event: FormEvent) => {
     event.preventDefault();
     const line = key.checked();
     if (line === null) return;
-    void run("add", (id) => addStep(readOf(id), apis.get(id)!, line));
+    void run(
+      "add",
+      selected.map((id) => [id, addStep(readOf(id), apis.get(id)!, line)])
+    );
   };
 
   const rules = passwordRules(
@@ -159,7 +192,10 @@ export default function AccessPage({ boards }: { boards: FleetBoard[] }) {
     event.preventDefault();
     if (!rules.canChange) return;
     const both = { current: passwords.current, next: passwords.next };
-    void run("password", (id) => passwordStep(readOf(id), apis.get(id)!, both));
+    void run(
+      "password",
+      selected.map((id) => [id, passwordStep(readOf(id), apis.get(id)!, both)])
+    );
   };
 
   const keys = joinKeys(boards.map((b) => [b.id, readOf(b.id)]));
@@ -169,16 +205,8 @@ export default function AccessPage({ boards }: { boards: FleetBoard[] }) {
   const holders = (row: JoinedKey) =>
     selected.filter((id) => row.on.includes(id));
   const none = selected.length === 0;
-
-  const targets = removing ? holders(removing) : [];
-  const last = removing
-    ? lastKeyBoards(targets, reads, removing.fingerprint)
-    : [];
-  const unreadableLast = last.filter((id) => {
-    const state = readOf(id);
-    return state.state === "ready" && state.unreadable.length > 0;
-  });
-  const plainLast = last.filter((id) => !unreadableLast.includes(id));
+  const stillReading = selected.some((id) => reading.has(id));
+  const noneAnswered = boards.every((b) => readOf(b.id).state === "noAnswer");
 
   return (
     <div className="flex flex-col gap-4">
@@ -188,6 +216,11 @@ export default function AccessPage({ boards }: { boards: FleetBoard[] }) {
           <CardDescription>{t("fleetAccess.boardsHint")}</CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-3">
+          {noneAnswered && (
+            <p role="alert" className="text-sm text-warning">
+              {t("fleetAccess.noneAnswered")}
+            </p>
+          )}
           <ul className="flex flex-col gap-2">
             {boards.map((board) => {
               const state = readOf(board.id);
@@ -336,12 +369,23 @@ export default function AccessPage({ boards }: { boards: FleetBoard[] }) {
                       type="button"
                       size="sm"
                       variant="outline"
-                      disabled={busy || holders(row).length === 0}
+                      disabled={
+                        busy || stillReading || holders(row).length === 0
+                      }
                       aria-label={t("sshKeys.removeNamed", {
                         name: row.variants[0].comment || row.fingerprint,
                       })}
-                      onClick={() => {
-                        setRemoving(row);
+                      onClick={(event) => {
+                        setRemoving({
+                          opener: keyboardPlace(event.currentTarget),
+                          plan: planRemoval(
+                            selected,
+                            reads,
+                            reading,
+                            row.fingerprint
+                          ),
+                          comments: row.variants.map((v) => v.comment),
+                        });
                         setConfirming(true);
                       }}
                     >
@@ -441,11 +485,12 @@ export default function AccessPage({ boards }: { boards: FleetBoard[] }) {
         onConfirm={() => {
           setConfirming(false);
           if (!removing) return;
-          const { fingerprint } = removing;
+          const { plan, opener } = removing;
           void run(
             "remove",
-            (id) => removeStep(readOf(id), apis.get(id)!, fingerprint),
-            fingerprint
+            removalSteps(plan, (id) => apis.get(id)!),
+            plan.fingerprint,
+            opener
           );
         }}
         title={t("sshKeys.removeTitle")}
@@ -454,23 +499,29 @@ export default function AccessPage({ boards }: { boards: FleetBoard[] }) {
           removing && (
             <div className="flex flex-col gap-2">
               <p className="break-all">
-                {removing.variants
-                  .map((v) => v.comment || t("sshKeys.noComment"))
+                {removing.comments
+                  .map((comment) => comment || t("sshKeys.noComment"))
                   .join(", ")}
               </p>
               <p className="font-mono text-xs break-all">
-                {removing.fingerprint}
+                {removing.plan.fingerprint}
               </p>
-              <p>{t("fleetAccess.removeFrom", { boards: names(targets) })}</p>
-              {plainLast.length > 0 && (
+              <p>
+                {t("fleetAccess.removeFrom", {
+                  boards: names(removing.plan.remove),
+                })}
+              </p>
+              {removing.plan.lastKey.length > 0 && (
                 <p className="font-medium text-foreground">
-                  {t("fleetAccess.lastKeyOn", { boards: names(plainLast) })}
+                  {t("fleetAccess.lastKeyOn", {
+                    boards: names(removing.plan.lastKey),
+                  })}
                 </p>
               )}
-              {unreadableLast.length > 0 && (
+              {removing.plan.lastReadableKey.length > 0 && (
                 <p className="font-medium text-foreground">
                   {t("fleetAccess.lastReadableKeyOn", {
-                    boards: names(unreadableLast),
+                    boards: names(removing.plan.lastReadableKey),
                   })}
                 </p>
               )}
@@ -480,6 +531,29 @@ export default function AccessPage({ boards }: { boards: FleetBoard[] }) {
       />
     </div>
   );
+}
+
+/** The element, when the keyboard is in use on it; a click is left alone. */
+function keyboardPlace(element: Element | null) {
+  return element?.matches(":focus-visible") ? element : null;
+}
+
+/**
+ * A run disables the controls, and the browser then drops the keyboard's place
+ * to the top of the page. Put it back: where it was, or, when that is gone or
+ * disabled, in the same form, or on the first board.
+ */
+function giveFocusBack(origin: Element | null) {
+  if (document.activeElement !== document.body) return;
+  if (!origin || origin === document.body) return;
+  const usable = (e: Element | null | undefined): e is HTMLElement =>
+    e instanceof HTMLElement && e.isConnected && !e.matches(":disabled");
+  const target = [
+    origin,
+    origin.closest("form")?.querySelector("input, textarea"),
+    document.querySelector('[role="checkbox"]'),
+  ].find(usable);
+  target?.focus({ preventScroll: true });
 }
 
 /** Why the buttons beside this are disabled. */
@@ -514,7 +588,13 @@ function Results({
       case "already":
         return t("fleetAccess.result.already");
       case "absent":
-        return t("fleetAccess.result.absent");
+        return t(
+          outcome.atRead
+            ? "fleetAccess.result.absentAtRead"
+            : "fleetAccess.result.absent"
+        );
+      case "signedOut":
+        return t("fleetAccess.result.signedOut");
       case "noAnswer":
         return t("fleetAccess.result.noAnswer");
       case "skipped":
@@ -523,7 +603,7 @@ function Results({
         });
       case "refused": {
         const said = t("fleetAccess.result.refused", {
-          message: outcome.message ?? t("fleetAccess.reason.tooOld"),
+          message: outcome.message ?? t("fleetAccess.reason.oldOrSignedOut"),
         });
         return outcome.retryAt === undefined
           ? said

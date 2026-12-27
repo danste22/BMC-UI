@@ -1038,6 +1038,8 @@ const translations = {
       "Changes go to the selected boards. If some of them fail or are skipped, only those stay selected, so that a second try reaches only them.",
     selectOne: "Select at least one board.",
     notOnSelected: "No selected board has this key.",
+    noneAnswered:
+      "No board answered. Your sign-in may have ended: load this page again.",
     selectAll: "Select all",
     selectNone: "Select none",
     readAgain: "Read again",
@@ -1050,6 +1052,9 @@ const translations = {
       tooOld: "firmware too old for SSH keys",
       noAnswer: "no answer",
       failed: "could not be read:",
+      oldOrSignedOut:
+        "firmware too old for SSH keys, or your sign-in has ended",
+      signedOut: "your sign-in has ended: load this page again",
     },
     notCounted: "The keys of these boards are not in this list: {{boards}}.",
     onBoards: "On: {{boards}}",
@@ -1073,6 +1078,8 @@ const translations = {
       changed: "done: password changed",
       already: "the key was there already",
       absent: "the key was not there",
+      absentAtRead: "the key was not on this board when it was read",
+      signedOut: "your sign-in has ended: load this page again",
       noAnswer:
         "no answer. The change MAY have been made: check this board before you try again.",
       skipped: "skipped: {{reason}}",
@@ -1085,6 +1092,8 @@ const translations = {
       factory: "the board is still on its factory password",
       tooOld: "the firmware is too old",
       readFailed: "the board could not be read",
+      oldOrSignedOut: "the firmware is too old, or the sign-in has ended",
+      signedOut: "your sign-in has ended: load this page again",
     },
   },
 };

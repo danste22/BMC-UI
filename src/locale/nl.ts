@@ -786,6 +786,8 @@ const translations = {
       "Wijzigingen gaan naar de geselecteerde boards. Als er mislukken of worden overgeslagen, blijven alleen die geselecteerd, zodat een tweede poging alleen die bereikt.",
     selectOne: "Selecteer minstens één board.",
     notOnSelected: "Geen geselecteerd board heeft deze sleutel.",
+    noneAnswered:
+      "Geen board heeft geantwoord. Misschien is je aanmelding verlopen: laad deze pagina opnieuw.",
     selectAll: "Alles selecteren",
     selectNone: "Niets selecteren",
     readAgain: "Opnieuw lezen",
@@ -798,6 +800,9 @@ const translations = {
       tooOld: "firmware te oud voor SSH-sleutels",
       noAnswer: "geen antwoord",
       failed: "kon niet worden gelezen:",
+      oldOrSignedOut:
+        "firmware te oud voor SSH-sleutels, of je aanmelding is verlopen",
+      signedOut: "je aanmelding is verlopen: laad deze pagina opnieuw",
     },
     notCounted:
       "De sleutels van deze boards staan niet in de lijst: {{boards}}.",
@@ -822,6 +827,8 @@ const translations = {
       changed: "klaar: wachtwoord gewijzigd",
       already: "de sleutel was er al",
       absent: "de sleutel was er niet",
+      absentAtRead: "de sleutel stond niet op dit board toen het werd gelezen",
+      signedOut: "je aanmelding is verlopen: laad deze pagina opnieuw",
       noAnswer:
         "geen antwoord. De wijziging is MISSCHIEN doorgevoerd: controleer dit board voor je het opnieuw probeert.",
       skipped: "overgeslagen: {{reason}}",
@@ -834,6 +841,8 @@ const translations = {
       factory: "het board heeft nog het fabriekswachtwoord",
       tooOld: "de firmware is te oud",
       readFailed: "het board kon niet worden gelezen",
+      oldOrSignedOut: "de firmware is te oud, of de aanmelding is verlopen",
+      signedOut: "je aanmelding is verlopen: laad deze pagina opnieuw",
     },
   },
 } satisfies OptionalTranslations;

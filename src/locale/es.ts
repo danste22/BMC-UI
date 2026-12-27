@@ -802,6 +802,8 @@ const translations = {
       "Los cambios van a las placas seleccionadas. Si algunas fallan o se omiten, solo esas quedan seleccionadas, para que un segundo intento llegue solo a ellas.",
     selectOne: "Selecciona al menos una placa.",
     notOnSelected: "Ninguna placa seleccionada tiene esta clave.",
+    noneAnswered:
+      "Ninguna placa respondió. Puede que tu sesión haya terminado: vuelve a cargar esta página.",
     selectAll: "Seleccionar todas",
     selectNone: "No seleccionar ninguna",
     readAgain: "Leer de nuevo",
@@ -814,6 +816,9 @@ const translations = {
       tooOld: "firmware demasiado antiguo para claves SSH",
       noAnswer: "sin respuesta",
       failed: "no se pudo leer:",
+      oldOrSignedOut:
+        "firmware demasiado antiguo para claves SSH, o tu sesión ha terminado",
+      signedOut: "tu sesión ha terminado: vuelve a cargar esta página",
     },
     notCounted: "Las claves de estas placas no están en la lista: {{boards}}.",
     onBoards: "En: {{boards}}",
@@ -837,6 +842,8 @@ const translations = {
       changed: "hecho: contraseña cambiada",
       already: "la clave ya estaba",
       absent: "la clave no estaba",
+      absentAtRead: "la clave no estaba en esta placa cuando se leyó",
+      signedOut: "tu sesión ha terminado: vuelve a cargar esta página",
       noAnswer:
         "sin respuesta. PUEDE que el cambio se haya hecho: comprueba la placa antes de volver a intentarlo.",
       skipped: "omitida: {{reason}}",
@@ -849,6 +856,9 @@ const translations = {
       factory: "la placa aún tiene la contraseña de fábrica",
       tooOld: "el firmware es demasiado antiguo",
       readFailed: "no se pudo leer la placa",
+      oldOrSignedOut:
+        "el firmware es demasiado antiguo, o la sesión ha terminado",
+      signedOut: "tu sesión ha terminado: vuelve a cargar esta página",
     },
   },
 } satisfies OptionalTranslations;

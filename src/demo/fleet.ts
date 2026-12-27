@@ -97,7 +97,13 @@ export function demoFleetAccess(
     board.keys = board.keys.filter((k) => k.fingerprint !== body.fingerprint);
     return before === board.keys.length
       ? { status: 404, data: "No key with that fingerprint." }
-      : { status: 204, data: "" };
+      : {
+          status: 200,
+          data: {
+            keys: board.keys.length,
+            removed: before - board.keys.length,
+          },
+        };
   }
   return { status: 200, data: { keys: board.keys, unreadable_lines: [] } };
 }

@@ -3,17 +3,21 @@ import { test } from "node:test";
 
 import { parseHash, toHash } from "../../fleet/route.ts";
 import {
+  addKey,
   addStep,
   changePassword,
   createRunGate,
   createRunStore,
+  isSettled,
   joinKeys,
-  lastKeyBoards,
   notDone,
   passwordStep,
+  planRemoval,
   readBoard,
-  removeStep,
+  removalSteps,
+  removeKey,
   runOnBoards,
+  selectedBoards,
 } from "./fleetAccess.ts";
 import { passwordRules } from "./passwordChange.ts";
 
@@ -53,9 +57,13 @@ function board(answers = {}) {
     calls.push({ method, url, body });
     const answer = answers[`${method} ${url}`];
     if (answer instanceof Error) throw answer;
-    // The daemon answers 204 to a password change.
+    // The daemon answers 204 to a password change, and says of a removal how
+    // many lines it took away.
     return {
-      data: answer,
+      data:
+        answer === undefined && method === "delete"
+          ? { keys: 0, removed: 1 }
+          : answer,
       status: url === PASSWORD ? 204 : 200,
     };
   };
@@ -116,16 +124,19 @@ test("a board is read as ready, factory, too old or silent", async () => {
   });
 });
 
-test("old firmware: 404, or a page of HTML instead of JSON", async () => {
-  for (const answer of [refusal(404, "no"), "<!doctype html>"]) {
+test("old firmware by 404; a page of HTML may be the sign-in, too", async () => {
+  for (const [answer, state] of [
+    [refusal(404, "no"), "tooOld"],
+    ["<!doctype html>", "oldOrSignedOut"],
+  ]) {
     assert.deepEqual(
       await readBoard(
         board({ [`get ${ACCESS}`]: access(), [`get ${KEYS}`]: answer })
       ),
-      { state: "tooOld", account: "root" }
+      { state, account: "root" }
     );
     assert.deepEqual(await readBoard(board({ [`get ${ACCESS}`]: answer })), {
-      state: "tooOld",
+      state,
       account: null,
     });
   }
@@ -149,9 +160,10 @@ test("a factory board refuses keys, and takes a new password", async () => {
   assert.deepEqual(addStep(factory, api, "k"), {
     outcome: { kind: "skipped", reason: "factory" },
   });
-  assert.deepEqual(removeStep(factory, api, "A"), {
-    outcome: { kind: "skipped", reason: "factory" },
-  });
+  assert.deepEqual(
+    planRemoval(["board-a"], { "board-a": factory }, new Set(), "A").skipped,
+    [{ id: "board-a", reason: "factory" }]
+  );
   const step = passwordStep(factory, api, { current: "old", next: "new" });
   assert.deepEqual(await step.call(), { kind: "done" });
   assert.deepEqual(api.calls, [
@@ -333,20 +345,129 @@ test("the last key on one board only is that board's warning", async () => {
     "board-b": ready(sshKey("A")),
     "board-c": ready(sshKey("B")),
   };
-  const ids = Object.keys(reads);
-  assert.deepEqual(lastKeyBoards(ids, reads, "A"), ["board-b"]);
+  const plan = planRemoval(Object.keys(reads), reads, new Set(), "A");
+  assert.deepEqual(plan.remove, ["board-a", "board-b"]);
+  assert.deepEqual(plan.lastKey, ["board-b"]);
+  assert.deepEqual(plan.absent, ["board-c"]);
 
-  const without = board();
-  assert.deepEqual(removeStep(reads["board-c"], without, "A"), {
-    outcome: { kind: "absent" },
-  });
-  assert.equal(without.calls.length, 0);
+  const unread = { ...reads["board-b"], unreadable: [3] };
+  const other = planRemoval(["board-b"], { "board-b": unread }, new Set(), "A");
+  assert.deepEqual(other.lastReadableKey, ["board-b"]);
+  assert.deepEqual(other.lastKey, []);
 
   const gone = board({ [`delete ${KEYS}`]: refusal(404, "no such key") });
-  assert.deepEqual(await removeStep(reads["board-b"], gone, "A").call(), {
-    kind: "absent",
-  });
+  assert.deepEqual(await removeKey(gone, "A"), { kind: "absent" });
   assert.deepEqual(gone.calls[0].body, { fingerprint: "A" });
+});
+
+test("a board that becomes ready after the plan was made gets no DELETE", async () => {
+  const reads = {
+    "board-a": ready(sshKey("A"), sshKey("B")),
+    "board-b": { state: "loading" },
+    "board-c": ready(sshKey("A")),
+    "board-d": ready(sshKey("B")),
+  };
+  // board-c is being read again: what is shown of it may be old.
+  const plan = planRemoval(
+    Object.keys(reads),
+    reads,
+    new Set(["board-b", "board-c"]),
+    "A"
+  );
+  const frozen = structuredClone(plan);
+  reads["board-b"] = ready(sshKey("A"));
+  reads["board-d"] = ready(sshKey("A"));
+
+  const apis = Object.fromEntries(
+    Object.keys(reads).map((id) => [id, board()])
+  );
+  const results = await runOnBoards(
+    removalSteps(plan, (id) => apis[id]),
+    () => {}
+  );
+  assert.deepEqual(plan, frozen);
+  assert.deepEqual(results, {
+    "board-a": { kind: "done" },
+    "board-b": { kind: "skipped", reason: "loading" },
+    "board-c": { kind: "skipped", reason: "loading" },
+    // Not asked, so only what was read is known.
+    "board-d": { kind: "absent", atRead: true },
+  });
+  assert.deepEqual(
+    Object.values(apis).map((api) => api.calls.length),
+    [1, 0, 0, 0]
+  );
+});
+
+test("a removal is done only by the daemon's own answer", async () => {
+  const answering = (status, data) => ({
+    delete: async () => ({ status, data }),
+  });
+  assert.deepEqual(
+    await removeKey(answering(200, { keys: 1, removed: 1 }), "A"),
+    { kind: "done" }
+  );
+  assert.deepEqual(await removeKey(answering(200, "<!doctype html>"), "A"), {
+    kind: "refused",
+    message: null,
+  });
+  for (const [status, data] of [
+    [200, ""],
+    [200, {}],
+    [204, ""],
+    [202, { removed: 1 }],
+  ]) {
+    assert.deepEqual(await removeKey(answering(status, data), "A"), {
+      kind: "noAnswer",
+    });
+  }
+});
+
+test("a 401 is the sign-in having ended, when reading and when changing", async () => {
+  const ended = () => refusal(401, "Unauthorized");
+  assert.deepEqual(await readBoard(board({ [`get ${ACCESS}`]: ended() })), {
+    state: "signedOut",
+  });
+  assert.deepEqual(
+    await readBoard(
+      board({ [`get ${ACCESS}`]: access(), [`get ${KEYS}`]: ended() })
+    ),
+    { state: "signedOut" }
+  );
+  const api = board({
+    [`post ${KEYS}`]: ended(),
+    [`delete ${KEYS}`]: ended(),
+    [`post ${PASSWORD}`]: ended(),
+  });
+  for (const outcome of [
+    await addKey(api, "k"),
+    await removeKey(api, "A"),
+    await changePassword(api, {}),
+  ]) {
+    assert.deepEqual(outcome, { kind: "signedOut" });
+    assert.equal(isSettled(outcome), false);
+  }
+  const skip = { outcome: { kind: "skipped", reason: "signedOut" } };
+  const read = { state: "signedOut" };
+  assert.deepEqual(addStep(read, api, "k"), skip);
+  assert.deepEqual(passwordStep(read, api, {}), skip);
+});
+
+test("the selection is kept, and boards no longer configured drop out", async () => {
+  const store = createRunStore();
+  const all = ["board-a", "board-b", "board-c"];
+  // A new page, as after a reload: all of them.
+  assert.deepEqual(selectedBoards(store.selection(), all), all);
+  store.select(["board-b", "board-c"]);
+  assert.deepEqual(selectedBoards(store.selection(), all), [
+    "board-b",
+    "board-c",
+  ]);
+  assert.deepEqual(selectedBoards(store.selection(), ["board-a", "board-b"]), [
+    "board-b",
+  ]);
+  store.select([]);
+  assert.deepEqual(selectedBoards(store.selection(), all), []);
 });
 
 test("one run at a time", () => {

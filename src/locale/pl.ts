@@ -797,6 +797,8 @@ const translations = {
       "Zmiany trafiają do zaznaczonych płyt. Jeśli na niektórych się nie udadzą lub zostaną pominięte, zaznaczone zostają tylko one, aby druga próba dotyczyła tylko ich.",
     selectOne: "Zaznacz co najmniej jedną płytę.",
     notOnSelected: "Żadna zaznaczona płyta nie ma tego klucza.",
+    noneAnswered:
+      "Żadna płyta nie odpowiedziała. Być może logowanie wygasło: załaduj tę stronę ponownie.",
     selectAll: "Zaznacz wszystkie",
     selectNone: "Odznacz wszystkie",
     readAgain: "Odczytaj ponownie",
@@ -808,6 +810,9 @@ const translations = {
       tooOld: "oprogramowanie zbyt stare dla kluczy SSH",
       noAnswer: "brak odpowiedzi",
       failed: "nie udało się odczytać:",
+      oldOrSignedOut:
+        "oprogramowanie zbyt stare dla kluczy SSH lub logowanie wygasło",
+      signedOut: "logowanie wygasło: załaduj tę stronę ponownie",
     },
     notCounted: "Kluczy tych płyt nie ma na liście: {{boards}}.",
     onBoards: "Na: {{boards}}",
@@ -831,6 +836,8 @@ const translations = {
       changed: "gotowe: hasło zmienione",
       already: "klucz już tam był",
       absent: "klucza tam nie było",
+      absentAtRead: "klucza nie było na tej płycie, gdy ją odczytano",
+      signedOut: "logowanie wygasło: załaduj tę stronę ponownie",
       noAnswer:
         "brak odpowiedzi. Zmiana MOGŁA zostać wykonana: sprawdź tę płytę przed kolejną próbą.",
       skipped: "pominięto: {{reason}}",
@@ -843,6 +850,8 @@ const translations = {
       factory: "płyta nadal ma hasło fabryczne",
       tooOld: "oprogramowanie jest zbyt stare",
       readFailed: "nie udało się odczytać płyty",
+      oldOrSignedOut: "oprogramowanie jest zbyt stare lub logowanie wygasło",
+      signedOut: "logowanie wygasło: załaduj tę stronę ponownie",
     },
   },
 } satisfies OptionalTranslations;

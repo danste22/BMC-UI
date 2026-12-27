@@ -805,6 +805,8 @@ const translations = {
       "Änderungen gehen an die ausgewählten Boards. Schlagen einige fehl oder werden übersprungen, bleiben nur diese ausgewählt, damit ein zweiter Versuch nur sie erreicht.",
     selectOne: "Wähle mindestens ein Board aus.",
     notOnSelected: "Kein ausgewähltes Board hat diesen Schlüssel.",
+    noneAnswered:
+      "Kein Board hat geantwortet. Vielleicht ist deine Anmeldung abgelaufen: Lade diese Seite neu.",
     selectAll: "Alle auswählen",
     selectNone: "Keines auswählen",
     readAgain: "Neu einlesen",
@@ -816,6 +818,9 @@ const translations = {
       tooOld: "Firmware zu alt für SSH-Schlüssel",
       noAnswer: "keine Antwort",
       failed: "nicht lesbar:",
+      oldOrSignedOut:
+        "Firmware zu alt für SSH-Schlüssel, oder deine Anmeldung ist abgelaufen",
+      signedOut: "deine Anmeldung ist abgelaufen: Lade diese Seite neu",
     },
     notCounted:
       "Die Schlüssel dieser Boards stehen nicht in der Liste: {{boards}}.",
@@ -840,6 +845,9 @@ const translations = {
       changed: "erledigt: Passwort geändert",
       already: "der Schlüssel war schon da",
       absent: "der Schlüssel war nicht da",
+      absentAtRead:
+        "der Schlüssel war nicht auf diesem Board, als es gelesen wurde",
+      signedOut: "deine Anmeldung ist abgelaufen: Lade diese Seite neu",
       noAnswer:
         "keine Antwort. Die Änderung wurde MÖGLICHERWEISE vorgenommen: Prüfe das Board vor einem neuen Versuch.",
       skipped: "übersprungen: {{reason}}",
@@ -852,6 +860,9 @@ const translations = {
       factory: "das Board hat noch das Werkspasswort",
       tooOld: "die Firmware ist zu alt",
       readFailed: "das Board konnte nicht gelesen werden",
+      oldOrSignedOut:
+        "die Firmware ist zu alt, oder die Anmeldung ist abgelaufen",
+      signedOut: "deine Anmeldung ist abgelaufen: Lade diese Seite neu",
     },
   },
 } satisfies OptionalTranslations;
