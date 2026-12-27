@@ -792,6 +792,65 @@ const translations = {
   settings: {
     timeOffset: "desfase {{value}} {{unit}}",
   },
+  // SSH keys and the password on several boards at once.
+  fleetAccess: {
+    title: "Claves y contraseña",
+    intro:
+      "Claves SSH y contraseña en varias placas a la vez. Cada placa responde por sí misma.",
+    boards: "Placas",
+    boardsHint:
+      "Los cambios van a las placas seleccionadas. Si algunas fallan o se omiten, solo esas quedan seleccionadas, para que un segundo intento llegue solo a ellas.",
+    selectOne: "Selecciona al menos una placa.",
+    notOnSelected: "Ninguna placa seleccionada tiene esta clave.",
+    selectAll: "Seleccionar todas",
+    selectNone: "No seleccionar ninguna",
+    readAgain: "Leer de nuevo",
+    running: "Trabajando en las placas…",
+    state: {
+      loading: "leyendo…",
+      ready: "lista",
+      factory:
+        "aún con la contraseña de fábrica: solo se puede cambiar la contraseña",
+      tooOld: "firmware demasiado antiguo para claves SSH",
+      noAnswer: "sin respuesta",
+      failed: "no se pudo leer:",
+    },
+    notCounted: "Las claves de estas placas no están en la lista: {{boards}}.",
+    onBoards: "En: {{boards}}",
+    missingOn: "Falta en: {{boards}}",
+    differs: "Las placas no tienen la misma línea para esta clave.",
+    addKey: "Añadir a las placas seleccionadas",
+    passwordIntro:
+      "Para la cuenta root de cada placa seleccionada. Es la contraseña de la página web y de SSH en cada placa. Tras intentos erróneos, una placa puede rechazarte durante un tiempo.",
+    addResults: "Añadir la clave",
+    removeResults: "Eliminar la clave {{fingerprint}}",
+    passwordResults: "Cambiar la contraseña",
+    removeFrom: "Se elimina de: {{boards}}.",
+    lastKeyOn:
+      "Es la última clave en: {{boards}}. Después, el acceso por SSH allí requerirá la contraseña.",
+    lastReadableKeyOn:
+      "Es la última clave legible en: {{boards}}. A menos que una línea ilegible contenga allí una clave que funcione, el acceso por SSH requerirá la contraseña.",
+    result: {
+      waiting: "esperando…",
+      added: "hecho: clave añadida",
+      removed: "hecho: clave eliminada",
+      changed: "hecho: contraseña cambiada",
+      already: "la clave ya estaba",
+      absent: "la clave no estaba",
+      noAnswer:
+        "sin respuesta. PUEDE que el cambio se haya hecho: comprueba la placa antes de volver a intentarlo.",
+      skipped: "omitida: {{reason}}",
+      refused: "rechazado: {{message}}",
+      retryAt: "Vuelve a intentarlo después de las {{time}}.",
+    },
+    reason: {
+      loading: "la placa aún se estaba leyendo",
+      noAnswer: "la placa no respondió al leerla",
+      factory: "la placa aún tiene la contraseña de fábrica",
+      tooOld: "el firmware es demasiado antiguo",
+      readFailed: "no se pudo leer la placa",
+    },
+  },
 } satisfies OptionalTranslations;
 
 export default translations;

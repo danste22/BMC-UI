@@ -787,6 +787,64 @@ const translations = {
   settings: {
     timeOffset: "odchylenie {{value}} {{unit}}",
   },
+  // SSH keys and the password on several boards at once.
+  fleetAccess: {
+    title: "Klucze i hasło",
+    intro:
+      "Klucze SSH i hasło na wielu płytach naraz. Każda płyta odpowiada za siebie.",
+    boards: "Płyty",
+    boardsHint:
+      "Zmiany trafiają do zaznaczonych płyt. Jeśli na niektórych się nie udadzą lub zostaną pominięte, zaznaczone zostają tylko one, aby druga próba dotyczyła tylko ich.",
+    selectOne: "Zaznacz co najmniej jedną płytę.",
+    notOnSelected: "Żadna zaznaczona płyta nie ma tego klucza.",
+    selectAll: "Zaznacz wszystkie",
+    selectNone: "Odznacz wszystkie",
+    readAgain: "Odczytaj ponownie",
+    running: "Trwa praca na płytach…",
+    state: {
+      loading: "odczyt…",
+      ready: "gotowa",
+      factory: "nadal z hasłem fabrycznym: można zmienić tylko hasło",
+      tooOld: "oprogramowanie zbyt stare dla kluczy SSH",
+      noAnswer: "brak odpowiedzi",
+      failed: "nie udało się odczytać:",
+    },
+    notCounted: "Kluczy tych płyt nie ma na liście: {{boards}}.",
+    onBoards: "Na: {{boards}}",
+    missingOn: "Brakuje na: {{boards}}",
+    differs: "Płyty nie mają tej samej linii dla tego klucza.",
+    addKey: "Dodaj do zaznaczonych płyt",
+    passwordIntro:
+      "Dla konta root każdej zaznaczonej płyty. To hasło strony WWW i SSH na każdej płycie. Po błędnych próbach płyta może przez jakiś czas odmawiać.",
+    addResults: "Dodawanie klucza",
+    removeResults: "Usuwanie klucza {{fingerprint}}",
+    passwordResults: "Zmiana hasła",
+    removeFrom: "Zostanie usunięty z: {{boards}}.",
+    lastKeyOn:
+      "To ostatni klucz na: {{boards}}. Potem logowanie tam przez SSH będzie wymagać hasła.",
+    lastReadableKeyOn:
+      "To ostatni możliwy do odczytania klucz na: {{boards}}. O ile nieczytelna linia nie zawiera tam działającego klucza, logowanie przez SSH będzie wymagać hasła.",
+    result: {
+      waiting: "oczekiwanie…",
+      added: "gotowe: klucz dodany",
+      removed: "gotowe: klucz usunięty",
+      changed: "gotowe: hasło zmienione",
+      already: "klucz już tam był",
+      absent: "klucza tam nie było",
+      noAnswer:
+        "brak odpowiedzi. Zmiana MOGŁA zostać wykonana: sprawdź tę płytę przed kolejną próbą.",
+      skipped: "pominięto: {{reason}}",
+      refused: "odrzucono: {{message}}",
+      retryAt: "Spróbuj ponownie po {{time}}.",
+    },
+    reason: {
+      loading: "płyta była jeszcze odczytywana",
+      noAnswer: "płyta nie odpowiedziała przy odczycie",
+      factory: "płyta nadal ma hasło fabryczne",
+      tooOld: "oprogramowanie jest zbyt stare",
+      readFailed: "nie udało się odczytać płyty",
+    },
+  },
 } satisfies OptionalTranslations;
 
 export default translations;

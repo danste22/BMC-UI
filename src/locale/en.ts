@@ -1028,6 +1028,65 @@ const translations = {
       "Readings may be incomplete; nothing here is a lie, but some of it may be absent.",
     ariaPowerNode: "Power node {{nodeId}} on {{board}}",
   },
+  // SSH keys and the password on several boards at once.
+  fleetAccess: {
+    title: "Keys and password",
+    intro:
+      "SSH keys and the password, on several boards at once. Every board answers for itself.",
+    boards: "Boards",
+    boardsHint:
+      "Changes go to the selected boards. If some of them fail or are skipped, only those stay selected, so that a second try reaches only them.",
+    selectOne: "Select at least one board.",
+    notOnSelected: "No selected board has this key.",
+    selectAll: "Select all",
+    selectNone: "Select none",
+    readAgain: "Read again",
+    running: "Working on the boards…",
+    state: {
+      loading: "reading…",
+      ready: "ready",
+      factory:
+        "still on its factory password: only the password can be changed",
+      tooOld: "firmware too old for SSH keys",
+      noAnswer: "no answer",
+      failed: "could not be read:",
+    },
+    notCounted: "The keys of these boards are not in this list: {{boards}}.",
+    onBoards: "On: {{boards}}",
+    missingOn: "Missing on: {{boards}}",
+    differs: "The boards do not hold the same line for this key.",
+    addKey: "Add to the selected boards",
+    passwordIntro:
+      "For the root account of each selected board. It is the password of the web page and of SSH on each board. Wrong tries can make a board refuse you for a while.",
+    addResults: "Adding the key",
+    removeResults: "Removing the key {{fingerprint}}",
+    passwordResults: "Changing the password",
+    removeFrom: "It is removed from: {{boards}}.",
+    lastKeyOn:
+      "This is the last key on: {{boards}}. After this, login over SSH there needs the password.",
+    lastReadableKeyOn:
+      "This is the last key that can be read on: {{boards}}. Unless an unreadable line there holds a key that works, login over SSH then needs the password.",
+    result: {
+      waiting: "waiting…",
+      added: "done: key added",
+      removed: "done: key removed",
+      changed: "done: password changed",
+      already: "the key was there already",
+      absent: "the key was not there",
+      noAnswer:
+        "no answer. The change MAY have been made: check this board before you try again.",
+      skipped: "skipped: {{reason}}",
+      refused: "refused: {{message}}",
+      retryAt: "Try again after {{time}}.",
+    },
+    reason: {
+      loading: "the board was still being read",
+      noAnswer: "the board did not answer when it was read",
+      factory: "the board is still on its factory password",
+      tooOld: "the firmware is too old",
+      readFailed: "the board could not be read",
+    },
+  },
 };
 
 export default translations;

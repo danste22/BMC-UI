@@ -795,6 +795,65 @@ const translations = {
   settings: {
     timeOffset: "Versatz {{value}} {{unit}}",
   },
+  // SSH keys and the password on several boards at once.
+  fleetAccess: {
+    title: "Schlüssel und Passwort",
+    intro:
+      "SSH-Schlüssel und Passwort für mehrere Boards auf einmal. Jedes Board antwortet für sich.",
+    boards: "Boards",
+    boardsHint:
+      "Änderungen gehen an die ausgewählten Boards. Schlagen einige fehl oder werden übersprungen, bleiben nur diese ausgewählt, damit ein zweiter Versuch nur sie erreicht.",
+    selectOne: "Wähle mindestens ein Board aus.",
+    notOnSelected: "Kein ausgewähltes Board hat diesen Schlüssel.",
+    selectAll: "Alle auswählen",
+    selectNone: "Keines auswählen",
+    readAgain: "Neu einlesen",
+    running: "Arbeite an den Boards…",
+    state: {
+      loading: "wird gelesen…",
+      ready: "bereit",
+      factory: "noch mit Werkspasswort: nur das Passwort lässt sich ändern",
+      tooOld: "Firmware zu alt für SSH-Schlüssel",
+      noAnswer: "keine Antwort",
+      failed: "nicht lesbar:",
+    },
+    notCounted:
+      "Die Schlüssel dieser Boards stehen nicht in der Liste: {{boards}}.",
+    onBoards: "Auf: {{boards}}",
+    missingOn: "Fehlt auf: {{boards}}",
+    differs: "Die Boards haben für diesen Schlüssel nicht dieselbe Zeile.",
+    addKey: "Zu den ausgewählten Boards hinzufügen",
+    passwordIntro:
+      "Für das Konto root jedes ausgewählten Boards. Es ist das Passwort der Weboberfläche und von SSH auf jedem Board. Nach Fehlversuchen kann ein Board eine Weile ablehnen.",
+    addResults: "Schlüssel hinzufügen",
+    removeResults: "Schlüssel {{fingerprint}} entfernen",
+    passwordResults: "Passwort ändern",
+    removeFrom: "Er wird entfernt von: {{boards}}.",
+    lastKeyOn:
+      "Dies ist der letzte Schlüssel auf: {{boards}}. Danach braucht die SSH-Anmeldung dort das Passwort.",
+    lastReadableKeyOn:
+      "Dies ist der letzte lesbare Schlüssel auf: {{boards}}. Sofern dort keine unlesbare Zeile einen funktionierenden Schlüssel enthält, braucht die SSH-Anmeldung dann das Passwort.",
+    result: {
+      waiting: "wartet…",
+      added: "erledigt: Schlüssel hinzugefügt",
+      removed: "erledigt: Schlüssel entfernt",
+      changed: "erledigt: Passwort geändert",
+      already: "der Schlüssel war schon da",
+      absent: "der Schlüssel war nicht da",
+      noAnswer:
+        "keine Antwort. Die Änderung wurde MÖGLICHERWEISE vorgenommen: Prüfe das Board vor einem neuen Versuch.",
+      skipped: "übersprungen: {{reason}}",
+      refused: "abgelehnt: {{message}}",
+      retryAt: "Versuche es nach {{time}} erneut.",
+    },
+    reason: {
+      loading: "das Board wurde noch gelesen",
+      noAnswer: "das Board hat beim Lesen nicht geantwortet",
+      factory: "das Board hat noch das Werkspasswort",
+      tooOld: "die Firmware ist zu alt",
+      readFailed: "das Board konnte nicht gelesen werden",
+    },
+  },
 } satisfies OptionalTranslations;
 
 export default translations;

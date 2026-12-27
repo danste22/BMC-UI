@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 
 import Logo from "@/assets/logo-light.svg?react";
 import SiteFooter from "@/components/SiteFooter";
@@ -6,14 +7,17 @@ import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { UserNav } from "@/components/user-nav";
 
+import AccessPage from "./AccessPage";
 import { BoardCard } from "./BoardCard";
 import { BoardScope } from "./BoardScope";
 import { BoardTabs } from "./BoardTabs";
 import { EMPTY_CONFIG, type FleetConfig, loadConfig } from "./config";
-import { OVERVIEW } from "./route";
+import { ACCESS_PAGE, OVERVIEW } from "./route";
 
 /** The switcher's own value for "no board": not a name a board can have. */
 const OVERVIEW_TAB = "\u0000overview";
+/** Its value on a page of the fleet, where no entry is marked. */
+const NO_TAB = "\u0000none";
 import { useFleetRoute } from "./useFleetRoute";
 
 /**
@@ -36,6 +40,8 @@ export function Fleet() {
   const [error, setError] = useState<string | null>(null);
   const [loaded, setLoaded] = useState(false);
   const [route, go] = useFleetRoute();
+  const { t } = useTranslation();
+  const access = route.page === "access";
 
   useEffect(() => {
     let live = true;
@@ -93,7 +99,11 @@ export function Fleet() {
         <header className="mb-4 flex flex-wrap items-start justify-between gap-3">
           <div>
             <h1 className="text-xl font-medium tracking-tight sm:text-2xl">
-              {selected ? (selected.name ?? selected.id) : "Every board"}
+              {selected
+                ? (selected.name ?? selected.id)
+                : access
+                  ? t("fleetAccess.title")
+                  : "Every board"}
             </h1>
             {/* The subtitle is orientation, not instruction, and on a phone it
               is three lines of it above the boards. Kept where there is room
@@ -102,11 +112,13 @@ export function Fleet() {
               {selected
                 ? (selected.note ??
                   "Everything this board's own interface can do.")
-                : "Every board this cluster can reach. Each one answers for itself; a board that is down costs you its card and nothing else."}
+                : access
+                  ? t("fleetAccess.intro")
+                  : "Every board this cluster can reach. Each one answers for itself; a board that is down costs you its card and nothing else."}
             </p>
           </div>
 
-          {selected ? (
+          {selected || access ? (
             <Button
               size="sm"
               variant="outline"
@@ -115,6 +127,16 @@ export function Fleet() {
               }}
             >
               ← All boards
+            </Button>
+          ) : config.boards.length > 0 ? (
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={() => {
+                go(ACCESS_PAGE);
+              }}
+            >
+              {t("fleetAccess.title")}
             </Button>
           ) : null}
         </header>
@@ -131,7 +153,7 @@ export function Fleet() {
           when a board is added. */}
         {config.boards.length > 1 ? (
           <Tabs
-            value={selected?.id ?? OVERVIEW_TAB}
+            value={selected?.id ?? (access ? NO_TAB : OVERVIEW_TAB)}
             onValueChange={(next: string) => {
               go(
                 next === OVERVIEW_TAB
@@ -182,6 +204,8 @@ export function Fleet() {
           <BoardScope key={selected.id} board={selected}>
             <BoardTabs board={selected} route={route} go={go} />
           </BoardScope>
+        ) : access ? (
+          config.boards.length > 0 && <AccessPage boards={config.boards} />
         ) : (
           <div className="grid items-start gap-4 lg:grid-cols-2">
             {config.boards.map((board) => (
