@@ -10,8 +10,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
-## [v4.14.0] — 2026-12-26
-
 ### Added
 
 - **The Switch tab shows a minute of traffic per port**, error counters and
@@ -22,7 +20,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   graph keeps earlier readings when a port disconnects and reconnects.
   Limits below 10 Mbit/s on GE0 or GE1 require an explicit acknowledgement.
   The page warns about pause frames and sustained UDP traffic under large rate
-  mismatches.
+  mismatches. By BolverBlitz ([@BolverBlitz](https://github.com/BolverBlitz),
+  [#94](https://github.com/excavador-turing/BMC-UI/pull/94)). Thank you.
+- The Switch page keeps the open tab in its address, so a refresh or a bookmark
+  comes back to the same tab.
+
+## [v4.14.0] — 2026-12-26
+
+### Added
+
 - Local firmware uploads calculate and fill in the SHA-256 checksum in the
   browser. You can paste an expected checksum to verify the file before
   uploading it. By BolverBlitz ([@BolverBlitz](https://github.com/BolverBlitz),
