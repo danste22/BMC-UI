@@ -10,6 +10,23 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- **SSH keys and the password on every board at once.** The fleet page has a
+  new page, "Keys and password". Choose the boards, then add a key, remove a key
+  or change the password on all of them. Every board gives its own result, and
+  the boards that are not done stay selected for a second try. A warning names
+  the boards that would lose their last key. For the idea
+  [#29](https://github.com/excavador-turing/BMC-Firmware/discussions/29); thank
+  you to danste22 ([@danste22](https://github.com/danste22)), who made it a part
+  of the plan for hardening
+  ([#173](https://github.com/excavador-turing/BMC-Firmware/discussions/173)).
+
+### Security
+
+- Another website can no longer show the fleet page in a frame. The page of a
+  single board had this protection already.
+
 ## [v4.15.0] — 2026-12-27
 
 ### Added
