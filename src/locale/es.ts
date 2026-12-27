@@ -338,10 +338,12 @@ const translations = {
     noData: "Sin datos",
     node: "Nodo",
     qos: "QoS y límites",
-    uploadLimit: "Subida (Mbit/s)",
-    downloadLimit: "Bajada (Mbit/s)",
+    intoSwitch: "Hacia el switch (Mbit/s)",
+    outOfSwitch: "Desde el switch (Mbit/s)",
     qosDirections:
-      "La subida entra al switch y la bajada sale de él. Una bajada en el nodo es una subida en GE0 o GE1 y viceversa.",
+      "Hacia el switch va lo que envía un nodo y lo que llega de tu red por GE0 y GE1. Desde el switch es el sentido contrario.",
+    trialElsewhere: "Un cambio en «{{tab}}» espera confirmación.",
+    showTrial: "Mostrar",
     refreshFailed:
       "No se pudo actualizar. Se muestran los últimos valores disponibles.",
     macsTruncated:

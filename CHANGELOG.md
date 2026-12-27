@@ -24,6 +24,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   [#94](https://github.com/excavador-turing/BMC-UI/pull/94)). Thank you.
 - The Switch page keeps the open tab in its address, so a refresh or a bookmark
   comes back to the same tab.
+- While a change waits to be confirmed, the other tabs of the Switch page say so
+  and lead to it.
+- The two limit columns are called "Into the switch" and "Out of the switch".
+  "Upload" and "Download" meant the opposite in the traffic view on GE0 and GE1.
 
 ## [v4.14.0] — 2026-12-26
 

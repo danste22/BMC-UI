@@ -132,11 +132,15 @@ export function SwitchQos() {
         <div className="rounded-lg border border-amber-300 p-3 text-sm">
           {t("metrics.qosPending", { seconds: data.seconds })}
           <div className="mt-2 flex gap-2">
-            <Button disabled={busy} onClick={() => void send("revert")}>
-              {t("switchConfig.revertNow")}
-            </Button>
             <Button disabled={busy} onClick={() => void send("confirm")}>
               {t("switchConfig.confirm")}
+            </Button>
+            <Button
+              variant="outline"
+              disabled={busy}
+              onClick={() => void send("revert")}
+            >
+              {t("switchConfig.revertNow")}
             </Button>
           </div>
         </div>

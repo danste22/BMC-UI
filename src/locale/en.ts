@@ -544,10 +544,12 @@ const translations = {
     noData: "No data",
     node: "Node",
     qos: "QoS & limits",
-    uploadLimit: "Upload (Mbit/s)",
-    downloadLimit: "Download (Mbit/s)",
+    intoSwitch: "Into the switch (Mbit/s)",
+    outOfSwitch: "Out of the switch (Mbit/s)",
     qosDirections:
-      "Upload goes into the switch and download goes out. A node download is an upload on GE0 or GE1, and vice versa.",
+      "Into the switch is what a node sends, and what arrives from your network on GE0 and GE1. Out of the switch is the other way round.",
+    trialElsewhere: "A change on “{{tab}}” is waiting to be confirmed.",
+    showTrial: "Show it",
     refreshFailed: "Refresh failed. Showing the last known values.",
     macsTruncated:
       "Only the first 512 learned addresses are shown. Search covers these entries only.",

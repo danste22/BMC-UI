@@ -14,11 +14,12 @@ export interface QosDraft {
 
 const LOW_UPLINK_RATE_KBIT = 10_000;
 
-// QoS follows the wire on every port. A GE upload and a node download
-// are the two ends of the same transfer. Do not apply the traffic view's swap.
+// The limits follow the wire: "into the switch" is what a port receives. What
+// comes in on a GE port and what goes out to a node
+// are the two ends of one transfer. Do not apply the traffic view's swap.
 export const qosDirections = [
-  { field: "ingress", label: "metrics.uploadLimit" },
-  { field: "egress", label: "metrics.downloadLimit" },
+  { field: "ingress", label: "metrics.intoSwitch" },
+  { field: "egress", label: "metrics.outOfSwitch" },
 ] as const;
 
 export function samePolicy(

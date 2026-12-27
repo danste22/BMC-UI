@@ -326,10 +326,12 @@ const translations = {
     noData: "Geen gegevens",
     node: "Node",
     qos: "QoS en limieten",
-    uploadLimit: "Upload (Mbit/s)",
-    downloadLimit: "Download (Mbit/s)",
+    intoSwitch: "De switch in (Mbit/s)",
+    outOfSwitch: "De switch uit (Mbit/s)",
     qosDirections:
-      "Upload gaat naar de switch, download komt van de switch. Een download op een node is een upload op GE0 of GE1 en omgekeerd.",
+      "De switch in gaat wat een node verstuurt en wat op GE0 en GE1 uit je netwerk binnenkomt. De switch uit is de andere richting.",
+    trialElsewhere: "Een wijziging op “{{tab}}” wacht op bevestiging.",
+    showTrial: "Tonen",
     refreshFailed:
       "Vernieuwen mislukt. De laatst bekende waarden blijven zichtbaar.",
     macsTruncated:
