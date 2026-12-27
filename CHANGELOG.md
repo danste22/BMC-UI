@@ -19,6 +19,25 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   stays on the form. A bmcd that still answers 403 is unchanged. Any other
   401 still ends the session.
 
+### Added
+
+- **The Switch tab shows a minute of traffic per port**, error counters and
+  learned MAC addresses by VLAN. It also offers port speed settings and,
+  on supported firmware, a timed trial for per-port rate limits and
+  priorities. Boards with hardware active-backup support also offer
+  failover between ge0 and ge1 and show which uplink is active. The traffic
+  graph keeps earlier readings when a port disconnects and reconnects.
+  Limits below 10 Mbit/s on GE0 or GE1 require an explicit acknowledgement.
+  The page warns about pause frames and sustained UDP traffic under large rate
+  mismatches. By BolverBlitz ([@BolverBlitz](https://github.com/BolverBlitz),
+  [#94](https://github.com/excavador-turing/BMC-UI/pull/94)). Thank you.
+- The Switch page keeps the open tab in its address, so a refresh or a bookmark
+  comes back to the same tab.
+- While a change waits to be confirmed, the other tabs of the Switch page say so
+  and lead to it.
+- The two limit columns are called "Into the switch" and "Out of the switch".
+  "Upload" and "Download" meant the opposite in the traffic view on GE0 and GE1.
+
 ## [v4.14.0] — 2026-12-26
 
 ### Added

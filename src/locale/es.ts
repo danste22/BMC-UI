@@ -289,6 +289,85 @@ const translations = {
     defaultRoute: "ruta predeterminada",
     noAddress: "sin dirección",
   },
+  metrics: {
+    portSettings: "Puertos / VLAN",
+    linkSpeedFor: "Velocidad del enlace de {{port}}",
+    autoSpeed: "Automática",
+    traffic: "Tráfico",
+    errors: "Errores y pérdidas",
+    macs: "Tabla MAC",
+    vlans: "VLAN",
+    ingress: "Entrada",
+    egress: "Salida",
+    packets: "Paquetes",
+    bytes: "Volumen de datos",
+    rxErrors: "Errores RX",
+    txErrors: "Errores TX",
+    crc: "Errores CRC",
+    rxDrops: "Pérdidas RX",
+    txDrops: "Pérdidas TX",
+    collisions: "Colisiones",
+    changes: "Cambios de enlace",
+    port: "Puerto",
+    all: "Todos los puertos",
+    search: "Buscar dirección MAC",
+    empty: "No hay entradas coincidentes",
+    loading: "Cargando métricas …",
+    unavailable: "Métricas no disponibles. Inténtalo de nuevo.",
+    idle: "Sin enlace",
+    rate: "Mbit/s",
+    flowScale:
+      "El ancho de línea indica la descarga y subida por puerto. El switch suma el tráfico entrante de todos los puertos, incluidas las transferencias entre nodos.",
+    flow: "Flujo de datos",
+    perspective:
+      "RX = descarga, TX = subida. Perspectiva del nodo para los nodos y del switch para los puertos GE.",
+    counters:
+      "Desde el switch · Contadores totales por puerto. Los errores CRC están incluidos en los errores RX. Las pérdidas se cuentan por separado.",
+    learned:
+      "Direcciones unicast aprendidas. Las entradas pueden desaparecer tras un periodo de inactividad.",
+    bond: "Uplink",
+    independent: "Puertos independientes",
+    backup: "Active Backup",
+    activePort: "Puerto activo",
+    refresh: "Actualizar",
+    totals: "Totales",
+    latest: "Última medición",
+    link: "Enlace",
+    filter: "Filtrar por puerto",
+    history: "Historial",
+    noData: "Sin datos",
+    node: "Nodo",
+    qos: "QoS y límites",
+    intoSwitch: "Hacia el switch (Mbit/s)",
+    outOfSwitch: "Desde el switch (Mbit/s)",
+    qosDirections:
+      "Hacia el switch va lo que envía un nodo y lo que llega de tu red por GE0 y GE1. Desde el switch es el sentido contrario.",
+    trialElsewhere: "Un cambio en «{{tab}}» espera confirmación.",
+    showTrial: "Mostrar",
+    refreshFailed:
+      "No se pudo actualizar. Se muestran los últimos valores disponibles.",
+    macsTruncated:
+      "La tabla y la búsqueda se limitan a las primeras 512 direcciones aprendidas.",
+    qosChanged:
+      "La configuración de QoS cambió durante la edición. Comprueba los límites actuales antes de aplicar los cambios.",
+    qosDiscard: "Descartar el borrador y cargar los límites actuales",
+    qosExpired:
+      "La prueba de QoS caducó o fue reemplazada. Comprueba los límites actuales.",
+    qosConflict:
+      "Hay otro cambio de red pendiente o la prueba cambió. Comprueba el estado y vuelve a intentarlo.",
+    priority: "Prioridad",
+    qosUnsupported: "Esta firmware aún no admite límites QoS.",
+    qosUnavailable: "QoS no disponible.",
+    qosPending: "Prueba QoS pendiente ({{seconds}}s).",
+    unlimited: "Sin límite",
+    qosHint: "7 es la prioridad máxima.",
+    qosPauseWarning:
+      "Si un nodo sigue enviando por encima del límite, las tramas de pausa del switch pueden bloquear el enlace. Esto afecta sobre todo al tráfico UDP sostenido. TCP suele ajustar su velocidad de envío. Si el enlace se vuelve inestable, quite el límite o desactive las tramas de pausa en el nodo afectado con este comando.",
+    qosLowUplinkWarning:
+      "Un límite inferior a 10 Mbit/s en GE0 o GE1 puede impedir el acceso remoto al BMC. Cero significa sin límite.",
+    qosLowUplinkAccept:
+      "Entiendo el riesgo y quiero probar este límite bajo del enlace.",
+  },
   switchConfig: {
     badgeFilteringOn: "Filtrado VLAN activado",
     badgeFilteringOff: "Filtrado VLAN desactivado",
@@ -323,17 +402,19 @@ const translations = {
     thisBoard: "esta placa",
     lacpUplink: "Uplink LACP",
     bondSlave: "esclavo del bond",
+    backupHint:
+      "Al arrancar se prefiere ge0. El switch reenvía por un solo puerto. Tras la conmutación, ge1 sigue activo hasta que falle su enlace.",
     bondSlaveHint:
-      "Con LACP, ge0 y ge1 no llevan VLANs propias; ponga las del uplink en bond0.",
+      "Asigne las VLAN del enlace a bond0. Sus miembros ge0 y ge1 no tienen VLAN propias.",
     lacpShort: "Uplink LACP (bond0)",
     lacp: "Agrupa ge0 y ge1 en un enlace 802.3ad. El switch del otro extremo necesita LACP en ambos puertos. Desactivado: dos uplinks independientes.",
     handWritten:
-      "El archivo de red de la placa (/etc/network/interfaces) se escribió a mano, y LACP necesita bond0 declarado en él para que un reinicio pueda levantar el bond. Un cambio LACP confirmado reemplaza el archivo completo y guarda una copia como /etc/network/interfaces.hand-written.<hora>. O deje LACP desactivado y conserve su archivo.",
+      "El archivo de red de la placa (/etc/network/interfaces) se escribió a mano, y {{mode}} necesita bond0 declarado en él para que un reinicio pueda levantar el bond. Un cambio {{mode}} confirmado reemplaza el archivo completo y guarda una copia como /etc/network/interfaces.hand-written.<hora>. O deje {{mode}} desactivado y conserve su archivo.",
     replaceHandWritten: "Reemplazar mi archivo de red escrito a mano",
     bondExists:
       "bond0 ya existe en esta placa y la placa no lo creó (un archivo de red escrito a mano o una ejecución anterior). Crearlo de nuevo fallaría, así que no se cambió nada. Elimine bond0, o siga gestionándolo a mano y use uplinks independientes.",
     spanningTreeLag:
-      "Spanning tree está desactivado mientras LACP está activo: el bond es un uplink lógico.",
+      "Spanning Tree está desactivado porque bond0 es un único enlace lógico.",
     apply: "Aplicar",
     applyWarning:
       "Esto cambia el conmutador por el que está conectado. El cambio se aplica pero NO se conserva: si esta página no alcanza la placa en unos {{seconds}} segundos, la placa restaura por sí misma la configuración anterior. Si ocurre, no se ha roto nada — recargue e inténtelo otra vez.",

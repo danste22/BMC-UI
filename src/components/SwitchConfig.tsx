@@ -154,7 +154,15 @@ function TrafficCell({ port }: { port: SwitchPort | undefined }) {
 }
 
 /** The port's name, with the BMC, bond, or LACP slave marked. */
-function PortName({ name, lag }: { name: string; lag: boolean }) {
+function PortName({
+  name,
+  lag,
+  backup,
+}: {
+  name: string;
+  lag: boolean;
+  backup: boolean;
+}) {
   const { t } = useTranslation();
   const { data: nodeInfo } = useNodeInfoQuery();
   // node1..node4 carry the node's own name (Power Control, Edit) when it has
@@ -172,7 +180,7 @@ function PortName({ name, lag }: { name: string; lag: boolean }) {
     name === BMC_PORT
       ? t("switchConfig.thisBoard")
       : name === BOND_PORT
-        ? t("switchConfig.lacpUplink")
+        ? t(backup ? "metrics.backup" : "switchConfig.lacpUplink")
         : isSlave(lag, name)
           ? t("switchConfig.bondSlave")
           : null;
@@ -210,6 +218,7 @@ function VlanBadge({ vid, name }: { vid: string; name?: string }) {
 
 interface SwitchTableProps {
   ports: SwitchPort[] | undefined;
+  linkSpeedSettings?: boolean;
   /**
    * The VLAN layout. Absent on a daemon with no switch configuration: the
    * table is then link and traffic only, which is the older feature and the
@@ -237,6 +246,7 @@ interface SwitchTableProps {
  */
 function SwitchTable({
   ports,
+  linkSpeedSettings,
   draft,
   onChange,
   warningsFor,
@@ -319,7 +329,11 @@ function SwitchTable({
           return (
             <TableRow key={name}>
               <TableCell className="align-top">
-                <PortName name={name} lag={lag} />
+                <PortName
+                  name={name}
+                  lag={lag}
+                  backup={draft?.second_uplink === "active-backup"}
+                />
                 {vlan && !onChange && (
                   <div
                     className={cn(
@@ -344,6 +358,39 @@ function SwitchTable({
                 ) : (
                   <div className="flex flex-col gap-0.5">
                     <LinkCell port={port} />
+                    {linkSpeedSettings &&
+                      draft &&
+                      port?.present &&
+                      (onChange ? (
+                        <select
+                          className="w-fit rounded-md border bg-background px-1 text-xs"
+                          aria-label={t("metrics.linkSpeedFor", { port: name })}
+                          value={draft.linkSpeeds?.[name] ?? "auto"}
+                          onChange={(event) => {
+                            const value = event.target.value;
+                            const linkSpeeds = { ...draft.linkSpeeds };
+                            if (value === "auto") delete linkSpeeds[name];
+                            else
+                              linkSpeeds[name] = Number(value) as
+                                10 | 100 | 1000;
+                            onChange({ ...draft, linkSpeeds });
+                          }}
+                        >
+                          <option value="auto">{t("metrics.autoSpeed")}</option>
+                          {[10, 100, 1000].map((speed) => (
+                            <option key={speed} value={speed}>
+                              {speed} {t("metrics.rate")}
+                            </option>
+                          ))}
+                        </select>
+                      ) : (
+                        draft.linkSpeeds?.[name] !== undefined && (
+                          <span className="text-xs text-muted-foreground">
+                            {t("metrics.linkSpeedFor", { port: name })}:{" "}
+                            {draft.linkSpeeds[name]} {t("metrics.rate")}
+                          </span>
+                        )
+                      ))}
                     {/* Traffic folds under the link on narrow screens, so
                       five columns never scroll sideways. */}
                     <span className="text-xs md:hidden">
@@ -571,7 +618,7 @@ export default function SwitchConfig() {
   // by hand, and nothing is sent until the box is ticked.
   const awaitingConsent =
     refused === "hand_written" &&
-    proposed?.second_uplink === "lag" &&
+    isLag(proposed?.second_uplink) &&
     !replaceHandWritten;
 
   const canApply =
@@ -600,18 +647,23 @@ export default function SwitchConfig() {
   // `supportsLag`. A board running it already is shown the control too, so
   // that it can be turned off.
   const lagAvailable = supportsLag(running, presets.data?.presets);
+  const backupAvailable =
+    running?.second_uplink === "active-backup" ||
+    presets.data?.presets.some(
+      (item) => item.document.second_uplink === "active-backup"
+    );
 
   const send = (): boolean => {
     if (!proposed) return false;
     // The daemon flattens the proposal, so `window_s` rides alongside the
     // document's own fields -- proved against bmc-2 before this was written.
-    // The consent travels only with LACP: it is the one change that needs the
-    // board's network file rewritten. An out-of-range window is skipped, the
+    // Both bond modes require consent to replace the
+    // board's hand-written network file. An out-of-range window is skipped, the
     // same rule as Apply, and the typed value is not clamped into range.
     const body = applyBodyToSend(
       proposed,
       window_s,
-      replaceHandWritten && proposed.second_uplink === "lag",
+      replaceHandWritten && isLag(proposed.second_uplink),
       limits
     );
     if (body === null) return false;
@@ -773,7 +825,11 @@ export default function SwitchConfig() {
                   </Badge>
                   {isLag(draft.second_uplink) && (
                     <Badge variant="secondary">
-                      {t("switchConfig.badgeLagOn")}
+                      {t(
+                        draft?.second_uplink === "active-backup"
+                          ? "metrics.backup"
+                          : "switchConfig.badgeLagOn"
+                      )}
                     </Badge>
                   )}
                 </>
@@ -813,7 +869,12 @@ export default function SwitchConfig() {
                   );
                   if (!chosen) return;
                   setPreset(chosen.name);
-                  setEdited(draftFrom(chosen.document));
+                  setRefused(null);
+                  setReplaceHandWritten(false);
+                  setEdited({
+                    ...draftFrom(chosen.document),
+                    linkSpeeds: draft.linkSpeeds,
+                  });
                 }}
               >
                 <SelectTrigger
@@ -834,23 +895,67 @@ export default function SwitchConfig() {
               </Select>
 
               <div className="flex flex-col gap-3">
-                {/* Independent vs LACP. The board expands presets; this only
+                {/* Independent uplinks or a bond. The board expands presets; this only
                     moves the uplink face between ge0/ge1 and bond0. */}
-                {lagAvailable && (
-                  <Toggle
-                    id="switch-lacp"
-                    label={t("switchConfig.lacpShort")}
-                    description={t("switchConfig.lacp")}
-                    checked={isLag(draft.second_uplink)}
-                    onChange={(checked) => {
-                      setPreset(null);
-                      if (!checked) {
+                {backupAvailable ? (
+                  <Field>
+                    <FieldLabel htmlFor="switch-uplink-mode">
+                      {t("metrics.bond")}
+                    </FieldLabel>
+                    <select
+                      id="switch-uplink-mode"
+                      className="w-fit rounded-md border bg-background p-2 text-sm"
+                      value={
+                        isLag(draft.second_uplink)
+                          ? draft.second_uplink
+                          : "independent"
+                      }
+                      onChange={(event) => {
+                        const mode = event.target.value;
+                        setPreset(null);
                         setRefused(null);
                         setReplaceHandWritten(false);
-                      }
-                      setEdited(checked ? withLag(draft) : withoutLag(draft));
-                    }}
-                  />
+                        if (mode === "independent")
+                          setEdited(withoutLag(draft));
+                        else if (mode === "lag" || mode === "active-backup")
+                          setEdited(withLag(draft, mode));
+                      }}
+                    >
+                      <option value="independent">
+                        {t("metrics.independent")}
+                      </option>
+                      <option value="lag">LACP</option>
+                      <option value="active-backup">
+                        {t("metrics.backup")}
+                      </option>
+                    </select>
+                    {isLag(draft.second_uplink) && (
+                      <p className="text-sm text-muted-foreground">
+                        {t(
+                          draft.second_uplink === "active-backup"
+                            ? "switchConfig.backupHint"
+                            : "switchConfig.lacp"
+                        )}
+                      </p>
+                    )}
+                  </Field>
+                ) : (
+                  lagAvailable && (
+                    <Toggle
+                      id="switch-lacp"
+                      label={t("switchConfig.lacpShort")}
+                      description={t("switchConfig.lacp")}
+                      checked={isLag(draft.second_uplink)}
+                      onChange={(checked) => {
+                        setPreset(null);
+                        if (!checked) {
+                          setRefused(null);
+                          setReplaceHandWritten(false);
+                        }
+                        setEdited(checked ? withLag(draft) : withoutLag(draft));
+                      }}
+                    />
+                  )
                 )}
                 <Toggle
                   id="switch-filtering"
@@ -879,6 +984,7 @@ export default function SwitchConfig() {
 
           <SwitchTable
             ports={ports}
+            linkSpeedSettings={state.data?.link_speed_settings}
             draft={draft ?? undefined}
             onChange={editing && configurable ? setEdited : undefined}
             warningsFor={editing && configurable ? warningsFor : () => []}
@@ -926,7 +1032,14 @@ export default function SwitchConfig() {
                 <Alert variant="warning" data-testid="switch-hand-written">
                   <TriangleAlert />
                   <AlertDescription className="flex flex-col gap-3">
-                    <p>{t("switchConfig.handWritten")}</p>
+                    <p>
+                      {t("switchConfig.handWritten", {
+                        mode:
+                          draft.second_uplink === "active-backup"
+                            ? t("metrics.backup")
+                            : "LACP",
+                      })}
+                    </p>
                     <Field orientation="horizontal" className="items-center">
                       <Checkbox
                         id="switch-replace-hand-written"

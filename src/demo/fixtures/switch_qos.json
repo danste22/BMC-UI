@@ -1,0 +1,1 @@
+{"supported":true,"pending":false,"seconds":0,"id":"","ports":[{"name":"node1","ingress":0,"egress":0,"priority":0},{"name":"node2","ingress":0,"egress":0,"priority":0},{"name":"node3","ingress":0,"egress":0,"priority":0},{"name":"node4","ingress":0,"egress":0,"priority":0},{"name":"ge0","ingress":0,"egress":0,"priority":0},{"name":"ge1","ingress":0,"egress":0,"priority":0}]}

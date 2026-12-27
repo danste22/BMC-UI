@@ -286,6 +286,87 @@ const translations = {
     defaultRoute: "Standardroute",
     noAddress: "keine Adresse",
   },
+  metrics: {
+    portSettings: "Ports / VLANs",
+    linkSpeedFor: "Link-Geschwindigkeit für {{port}}",
+    autoSpeed: "Automatisch",
+    traffic: "Datenverkehr",
+    errors: "Fehler & Drops",
+    macs: "MAC-Tabelle",
+    vlans: "VLANs",
+    ingress: "Empfang",
+    egress: "Versand",
+    packets: "Pakete",
+    bytes: "Datenmenge",
+    rxErrors: "RX-Fehler",
+    txErrors: "TX-Fehler",
+    crc: "CRC-Fehler",
+    rxDrops: "RX-Drops",
+    txDrops: "TX-Drops",
+    collisions: "Kollisionen",
+    changes: "Linkwechsel",
+    port: "Port",
+    all: "Alle Ports",
+    search: "MAC-Adresse suchen",
+    empty: "Keine passenden Einträge",
+    loading: "Messwerte werden geladen …",
+    unavailable: "Messwerte nicht verfügbar. Erneut versuchen.",
+    idle: "Kein Link",
+    rate: "Mbit/s",
+    flowScale:
+      "Download + Upload unter 64 kbit/s werden grau angezeigt. Der Switch summiert alle Port-Eingänge, auch bei Transfers zwischen Nodes.",
+    flow: "Datenfluss",
+    perspective:
+      "RX = Download, TX = Upload. Nodes aus Node-Sicht, GE-Ports aus Switch-Sicht.",
+    counters:
+      "Aus Switch-Sicht · Gesamtzähler pro Port. CRC-Fehler sind in den RX-Fehlern enthalten. Drops werden separat gezählt.",
+    learned:
+      "Gelernte Unicast-Adressen. Einträge können nach Inaktivität verschwinden.",
+    bond: "Uplink",
+    independent: "Einzelports",
+    backup: "Active Backup",
+    activePort: "Aktiver Port",
+    refresh: "Aktualisieren",
+    totals: "Gesamt",
+    latest: "Letzte Messung",
+    link: "Link",
+    filter: "Nach Port filtern",
+    history: "Verlauf",
+    noData: "Keine Daten",
+    node: "Node",
+    qos: "QoS & Limits",
+    intoSwitch: "In den Switch (Mbit/s)",
+    outOfSwitch: "Aus dem Switch (Mbit/s)",
+    qosDirections:
+      "In den Switch geht, was ein Node sendet und was auf GE0 und GE1 aus deinem Netzwerk ankommt. Aus dem Switch ist die Gegenrichtung.",
+    trialElsewhere: "Eine Änderung unter „{{tab}}“ wartet auf Bestätigung.",
+    showTrial: "Anzeigen",
+    refreshFailed:
+      "Aktualisierung fehlgeschlagen. Die zuletzt abgerufenen Werte bleiben sichtbar.",
+    macsTruncated:
+      "Die Tabelle und die Suche sind auf die ersten 512 gelernten Adressen begrenzt.",
+    qosChanged:
+      "Die QoS-Einstellungen wurden während der Bearbeitung geändert. Prüfe die aktuellen Limits, bevor du Änderungen übernimmst.",
+    qosDiscard: "Entwurf verwerfen und aktuelle Limits laden",
+    qosExpired:
+      "Der QoS-Test ist abgelaufen oder wurde ersetzt. Prüfe die aktuellen Limits.",
+    qosConflict:
+      "Eine andere Netzwerkänderung steht aus oder der Test hat sich geändert. Prüfe den Status und versuche es erneut.",
+    priority: "Priorität",
+    qosUnsupported:
+      "QoS-Portlimits werden von dieser Firmware noch nicht unterstützt.",
+    qosUnavailable: "QoS-Daten sind nicht verfügbar.",
+    qosPending: "QoS-Test läuft noch ({{seconds}} s).",
+    unlimited: "Unbegrenzt",
+    qosHint:
+      "Bei Auslastung hat 7 Vorrang vor 0. Ohne Bestätigung werden Änderungen nach 120 Sekunden zurückgesetzt.",
+    qosPauseWarning:
+      "Wenn ein Node dauerhaft schneller sendet, als das Limit erlaubt, können Pause-Frames des Switches die Verbindung blockieren. Das betrifft vor allem UDP-Verkehr. TCP passt seine Senderate meist an. Bei Verbindungsproblemen das Limit aufheben oder Pause-Frames auf dem betroffenen Node mit folgendem Befehl deaktivieren.",
+    qosLowUplinkWarning:
+      "Ein Limit unter 10 Mbit/s auf GE0 oder GE1 kann den Fernzugriff auf das BMC unterbrechen. 0 bedeutet unbegrenzt.",
+    qosLowUplinkAccept:
+      "Ich verstehe das Risiko und möchte dieses niedrige Uplink-Limit testen.",
+  },
   switchConfig: {
     badgeFilteringOn: "VLAN-Filter an",
     badgeFilteringOff: "VLAN-Filter aus",
@@ -316,17 +397,19 @@ const translations = {
     thisBoard: "dieses Board",
     lacpUplink: "LACP-Uplink",
     bondSlave: "Bond-Slave",
+    backupHint:
+      "Beim Start wird ge0 bevorzugt. Der Switch leitet nur über einen Port weiter. Nach dem Wechsel bleibt ge1 aktiv, bis dessen Verbindung ausfällt.",
     bondSlaveHint:
-      "Mit LACP tragen ge0 und ge1 keine eigenen VLANs; die Uplink-VLANs gehören auf bond0.",
+      "Uplink-VLANs gehören auf bond0. Die Mitglieder ge0 und ge1 haben keine eigenen VLANs.",
     lacpShort: "LACP-Uplink (bond0)",
     lacp: "ge0 und ge1 zu einer 802.3ad-Verbindung bündeln. Die Gegenstelle braucht LACP auf beiden Ports. Aus: zwei unabhängige Uplinks.",
     handWritten:
-      "Die Netzwerkdatei des Boards (/etc/network/interfaces) wurde von Hand geschrieben, und LACP braucht bond0 darin, damit ein Neustart den Bond hochfahren kann. Eine bestätigte LACP-Änderung ersetzt die gesamte Datei und behält eine Kopie als /etc/network/interfaces.hand-written.<Zeit>. Oder LACP aus lassen und die eigene Datei behalten.",
+      "Die Netzwerkdatei des Boards (/etc/network/interfaces) wurde von Hand geschrieben, und {{mode}} braucht bond0 darin, damit ein Neustart den Bond hochfahren kann. Eine bestätigte {{mode}}-Änderung ersetzt die gesamte Datei und behält eine Kopie als /etc/network/interfaces.hand-written.<Zeit>. Oder {{mode}} aus lassen und die eigene Datei behalten.",
     replaceHandWritten: "Meine handgeschriebene Netzwerkdatei ersetzen",
     bondExists:
       "bond0 existiert auf diesem Board bereits, und das Board hat es nicht angelegt (eine handgeschriebene Netzwerkdatei oder ein früherer Lauf). Es erneut anzulegen würde scheitern, daher wurde nichts geändert. bond0 entfernen oder von Hand weiter verwalten und unabhängige Uplinks nutzen.",
     spanningTreeLag:
-      "Spanning Tree ist aus, solange LACP an ist: der Bond ist ein logischer Uplink.",
+      "Spanning Tree ist aus, weil bond0 ein einzelner logischer Uplink ist.",
     apply: "Anwenden",
     applyWarning:
       "Dies ändert den Switch, über den Sie verbunden sind. Die Änderung wird angewendet, aber NICHT behalten: Erreicht diese Seite das Board nicht innerhalb von etwa {{seconds}} Sekunden, stellt das Board die vorherige Konfiguration selbst wieder her. Dann ist nichts kaputt — neu laden und erneut versuchen.",
