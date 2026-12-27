@@ -656,6 +656,8 @@ const translations = {
     onTitle: "开启自动证书",
     editTitle: "自动证书设置",
     urlField: "CA 目录地址",
+    urlHint:
+      "开发板为它正在使用的密钥申请证书。开发板自己生成的密钥是 ECDSA P-384：只允许 RSA 的 CA 会拒绝它。",
     caField: "CA 根证书（PEM 文本）",
     caFile: "选择文件",
     fileFailed: "无法读取该文件。",

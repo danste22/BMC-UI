@@ -677,6 +677,8 @@ const translations = {
     onTitle: "Automatische certificaten aanzetten",
     editTitle: "Instellingen van automatische certificaten",
     urlField: "Directory-adres van de CA",
+    urlHint:
+      "Het board vraagt een certificaat aan voor de sleutel die het al gebruikt. De sleutel die het board zelf maakt, is ECDSA P-384: een CA die alleen RSA toestaat, weigert die.",
     caField: "Rootcertificaat van de CA (PEM-tekst)",
     caFile: "Bestand kiezen",
     fileFailed: "Het bestand kon niet worden gelezen.",

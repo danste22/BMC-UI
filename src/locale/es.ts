@@ -694,6 +694,8 @@ const translations = {
     onTitle: "Encender los certificados automáticos",
     editTitle: "Ajustes de los certificados automáticos",
     urlField: "Dirección del directorio de la CA",
+    urlHint:
+      "La placa pide un certificado para la clave que ya usa. La clave que la propia placa genera es ECDSA P-384: una CA que solo admite RSA la rechaza.",
     caField: "Certificado raíz de la CA (texto PEM)",
     caFile: "Elegir un archivo",
     fileFailed: "No se pudo leer el archivo.",

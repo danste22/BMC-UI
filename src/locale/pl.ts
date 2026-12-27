@@ -688,6 +688,8 @@ const translations = {
     onTitle: "Włącz automatyczne certyfikaty",
     editTitle: "Ustawienia automatycznych certyfikatów",
     urlField: "Adres katalogu CA",
+    urlHint:
+      "Płytka prosi o certyfikat dla klucza, którego już używa. Klucz, który płytka tworzy sama, to ECDSA P-384: CA, które dopuszcza tylko RSA, go odrzuci.",
     caField: "Certyfikat główny CA (tekst PEM)",
     caFile: "Wybierz plik",
     fileFailed: "Nie udało się odczytać pliku.",

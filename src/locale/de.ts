@@ -690,6 +690,8 @@ const translations = {
     onTitle: "Automatische Zertifikate einschalten",
     editTitle: "Einstellungen der automatischen Zertifikate",
     urlField: "Verzeichnisadresse der CA",
+    urlHint:
+      "Das Board fordert ein Zertifikat für den Schlüssel an, den es bereits verwendet. Der Schlüssel, den das Board selbst erzeugt, ist ECDSA P-384: Eine CA, die nur RSA zulässt, lehnt ihn ab.",
     caField: "Stammzertifikat der CA (PEM-Text)",
     caFile: "Datei wählen",
     fileFailed: "Die Datei konnte nicht gelesen werden.",

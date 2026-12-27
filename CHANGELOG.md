@@ -10,6 +10,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- The settings of automatic certificates (ACME) say which key the certificate is
+  asked for: the one the board already uses. The key the board makes itself is
+  ECDSA P-384, and a certificate authority that allows only RSA refuses it.
+  Idea by KellenRenshaw ([@KellenRenshaw](https://github.com/KellenRenshaw),
+  [#46](https://github.com/excavador-turing/BMC-Firmware/discussions/46)).
+  Thank you.
+
 ## [v4.15.0] — 2026-12-27
 
 ### Added

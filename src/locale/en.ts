@@ -117,6 +117,8 @@ const translations = {
     onTitle: "Turn on automatic certificates",
     editTitle: "Settings of automatic certificates",
     urlField: "CA directory address",
+    urlHint:
+      "The board asks for a certificate for the key it already uses. The key the board makes itself is ECDSA P-384: a CA that allows only RSA refuses it.",
     caField: "Root certificate of the CA (PEM text)",
     caFile: "Choose a file",
     fileFailed: "The file could not be read.",
