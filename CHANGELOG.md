@@ -19,6 +19,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   stays on the form. A bmcd that still answers 403 is unchanged. Any other
   401 still ends the session.
 
+## [v4.15.0] — 2026-12-27
+
 ### Added
 
 - **The Switch tab shows a minute of traffic per port**, error counters and
@@ -56,15 +58,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Dependencies
 
 - `@noble/hashes` 2.5.1, new
-
-### Fixed
-
-- **A refused sign-in stays on the login page.** A later bmcd answers 401 or
-  400 when `POST /bmc/authenticate` refuses the credentials or cannot read
-  the body. The interface treated any 401 as a dead session, reloaded the
-  login page, and hid "Invalid username or password". A refused login now
-  stays on the form. A bmcd that still answers 403 is unchanged. Any other
-  401 still ends the session.
 
 ## [v4.13.0] — 2026-12-25
 
