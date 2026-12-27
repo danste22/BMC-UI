@@ -335,10 +335,12 @@ const translations = {
     noData: "Brak danych",
     node: "Węzeł",
     qos: "QoS i limity",
-    uploadLimit: "Wysyłanie (Mbit/s)",
-    downloadLimit: "Pobieranie (Mbit/s)",
+    intoSwitch: "Do przełącznika (Mbit/s)",
+    outOfSwitch: "Z przełącznika (Mbit/s)",
     qosDirections:
-      "Wysyłanie oznacza ruch do przełącznika, a pobieranie ruch z przełącznika. Pobieranie na węźle to wysyłanie na GE0 lub GE1 i odwrotnie.",
+      "Do przełącznika trafia to, co wysyła węzeł, oraz to, co przychodzi z Twojej sieci przez GE0 i GE1. Z przełącznika to kierunek odwrotny.",
+    trialElsewhere: "Zmiana w „{{tab}}” czeka na potwierdzenie.",
+    showTrial: "Pokaż",
     refreshFailed:
       "Odświeżanie nie powiodło się. Widoczne są ostatnie znane wartości.",
     macsTruncated:

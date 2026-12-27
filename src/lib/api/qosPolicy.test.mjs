@@ -43,10 +43,10 @@ test("the explicit API override is sent only after acknowledgement", () => {
 
 test("a GE upload reaches a node download, and vice versa, without a second swap", () => {
   const upload = qosDirections.find(
-    (d) => d.label === "metrics.uploadLimit"
+    (d) => d.label === "metrics.intoSwitch"
   ).field;
   const download = qosDirections.find(
-    (d) => d.label === "metrics.downloadLimit"
+    (d) => d.label === "metrics.outOfSwitch"
   ).field;
   const rows = ["node1", "node2", "node3", "node4", "ge0", "ge1"].map((name) =>
     row(name)
