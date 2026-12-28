@@ -10,6 +10,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [v4.16.0] — 2026-12-28
+
 ### Added
 
 - **SSH keys and the password on every board at once.** The fleet page has a
