@@ -25,6 +25,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   [discussion 283](https://github.com/excavador-turing/BMC-Firmware/discussions/283)).
   Thank you.
 
+### Fixed
+
+- **A refused sign-in stays on the login page.** A later bmcd answers 401 or
+  400 when `POST /bmc/authenticate` refuses the credentials or cannot read
+  the body. The interface treated any 401 as a dead session, reloaded the
+  login page, and hid "Invalid username or password". A refused login now
+  stays on the form. A bmcd that still answers 403 is unchanged. Any other
+  401 still ends the session.
+  By danste22 ([@danste22](https://github.com/danste22),
+  [#101](https://github.com/excavador-turing/BMC-UI/pull/101)). Thank you.
+
 ## [v4.15.0] — 2026-12-27
 
 ### Added
