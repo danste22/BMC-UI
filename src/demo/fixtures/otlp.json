@@ -1,0 +1,14 @@
+{
+  "enabled": false,
+  "endpoint": null,
+  "ca_certificate": null,
+  "header_names": [],
+  "include_kernel": true,
+  "status": {
+    "queued": 0,
+    "sent": 0,
+    "dropped": 0,
+    "last_success": null,
+    "last_error": null
+  }
+}

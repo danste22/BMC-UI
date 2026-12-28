@@ -64,7 +64,7 @@ ROUTES = [
 
 
 # Typed boxes expected in one run. See the docstring before lowering it.
-MIN_INPUTS = 50
+MIN_INPUTS = 54
 
 # What to open, per route, to reach boxes that are not on the page at first.
 # Each step is (name, actions); an action is ("click", testid), ("css", selector),
@@ -96,6 +96,7 @@ STEPS: dict[str, list[tuple[str, list[tuple[str, str]]]]] = {
             [("click", "switch-edit"), ("css", 'label[for="switch-filtering"]')],
         ),
     ],
+    "settings": [("log export sheet", [("click", "otlp-edit")])],
     "security": [
         ("certificate sheet", [("click", "certificate-install")]),
         ("SSH key sheet", [("click", "ssh-key-add")]),

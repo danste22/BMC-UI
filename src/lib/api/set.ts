@@ -7,6 +7,7 @@ import { useAxiosWithAuth } from "./_core";
 import { ACME_PATH, type AcmeSettings, acmeState } from "./acme.ts";
 import type { FirmwareSources, SwitchDocument } from "./get";
 import { type APIResponse, legacyResult, legacySet } from "./legacy.ts";
+import { OTLP_PATH, type OtlpSettings, otlpState, otlpTest } from "./otlp.ts";
 import {
   completePasswordChange,
   passwordChangedNote,
@@ -623,6 +624,53 @@ export function useRenewAcmeMutation() {
     "acme.renewFailed",
     async (api) => (await api.post<unknown>(`${ACME_PATH}/renew`)).data
   );
+}
+
+/**
+ * Store the log export settings. A refusal stays in the form, so only no
+ * answer at all is a toast.
+ */
+export function useSetOtlpMutation() {
+  const api = useAxiosWithAuth();
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    meta: {
+      errorTitle: "otlp.saveFailed",
+      shownInPlace: (error: unknown) => !isUnanswered(error),
+    },
+    // The variables hold header values: forgotten as soon as nothing shows them.
+    gcTime: 0,
+    mutationKey: ["setOtlp"],
+    mutationFn: async (settings: OtlpSettings) =>
+      (await api.put<unknown>(OTLP_PATH, settings)).data,
+    onSuccess: (data) => {
+      const state = otlpState(data);
+      if (state) queryClient.setQueryData(["otlp"], state);
+    },
+    onSettled: () => queryClient.invalidateQueries({ queryKey: ["otlp"] }),
+  });
+}
+
+/** Send one test line with the stored settings; the board waits up to 10 s. */
+export function useTestOtlpMutation() {
+  const api = useAxiosWithAuth();
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    meta: {
+      errorTitle: "otlp.testFailed",
+      shownInPlace: (error: unknown) => !isUnanswered(error),
+    },
+    mutationKey: ["testOtlp"],
+    mutationFn: async () => {
+      const { data } = await api.post<unknown>(`${OTLP_PATH}/test`);
+      const outcome = otlpTest(data);
+      if (!outcome) throw new Error("unexpected answer");
+      return outcome;
+    },
+    onSettled: () => queryClient.invalidateQueries({ queryKey: ["otlp"] }),
+  });
 }
 
 /** Turn ACME off. The certificate in use stays. */

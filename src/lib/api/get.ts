@@ -20,6 +20,7 @@ import {
   legacyGet,
   requireDaemon,
 } from "./legacy.ts";
+import { OTLP_PATH, OTLP_POLL_MS, otlpState } from "./otlp.ts";
 import { type DaemonTime } from "./pendingChange.ts";
 import {
   POLL_TIMEOUT_MS,
@@ -1553,6 +1554,34 @@ export function useTlsAcmeQuery() {
     },
     retry: false,
     refetchInterval: (query) => acmePollMs(query.state.data),
+  });
+}
+
+/**
+ * Log export over OTLP/HTTP: the settings and what was sent. `null` from a
+ * daemon that has no such endpoint. Read again while export is on.
+ */
+export function useOtlpQuery() {
+  const api = useAxiosWithAuth();
+
+  return useQuery({
+    queryKey: ["otlp"],
+    queryFn: async () => {
+      try {
+        const { data } = await api.get<unknown>(OTLP_PATH, {
+          timeout: POLL_TIMEOUT_MS,
+        });
+        return otlpState(data);
+      } catch (error) {
+        if (axios.isAxiosError(error) && error.response?.status === 404) {
+          return null;
+        }
+        throw error;
+      }
+    },
+    retry: false,
+    refetchInterval: (query) =>
+      query.state.data?.enabled ? OTLP_POLL_MS : false,
   });
 }
 
