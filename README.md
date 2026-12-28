@@ -838,7 +838,11 @@ computed rather than guessed:
 | **mark any stamp that predates this BMC's boot** | **chosen.** Rebooting the BMC cuts power to every node — upstream's own reboot dialog says exactly that — so a stamp from before the current BMC boot describes a power cycle that has already happened and cannot be the one the module is running from |
 
 `type=health` reports the BMC's uptime, which is what makes that comparison
-available at all. A marked node keeps its duration, muted, with *stamp
+available at all. **Since then: the premise of that row is wrong and the marker
+is gone.** A BMC restart does not cut node power on a v2.5, and on a v2.4 with
+firmware v2.65.0 or newer it normally does not either; on every board the nodes
+lose their network for about half a minute while the on-board switch restarts.
+The rest of this section describes the marker as it was. A marked node keeps its duration, muted, with *stamp
 predates this BMC boot* in amber beside it, and a sentence under the list
 saying what that means. **It is worded as a comparison, not a diagnosis**:
 the page reports what it compared, not a conclusion about the module.

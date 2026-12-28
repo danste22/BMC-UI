@@ -98,8 +98,9 @@ export function Settings() {
         <Card>
           <CardHeader>
             <CardTitle>{t("info.bmc")}</CardTitle>
-            {/* The reboot cuts the BMC, not the compute modules. People assume
-              otherwise and hesitate over a button that is safe, so say it. */}
+            {/* What the restart does to the compute modules: their network
+              drops on every board, and their power differs by revision. Said
+              before the button is pressed. */}
             <CardDescription>{copy.note}</CardDescription>
           </CardHeader>
           <CardContent className="flex flex-col gap-4">

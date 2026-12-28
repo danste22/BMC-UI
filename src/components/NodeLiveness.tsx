@@ -132,12 +132,13 @@ export default function NodeLiveness({
  * power-cycled.
  *
  * There is deliberately no marker for that. The obvious test -- flag a value
- * older than the BMC's own boot -- is built on a premise this firmware makes
- * false: a BMC reboot does NOT power-cycle the modules. That is the whole
- * point of the preserve-boot-state patch, measured across four flashes with
- * every module's uptime climbing straight through. So a stamp surviving a BMC
- * reboot is the system working, and marking it fired on all four nodes after
- * every reboot -- confidently wrong, which is worse than silent.
+ * older than the BMC's own boot -- is built on a premise that does not hold: a
+ * BMC reboot need not power-cycle the modules (a v2.5 never does; see
+ * `lib/api/boardRevision.ts`). That is the whole point of the
+ * preserve-boot-state patch, measured across four flashes with every module's
+ * uptime climbing straight through. So a stamp surviving a BMC reboot is the
+ * system working, and marking it fired on all four nodes after every reboot --
+ * confidently wrong, which is worse than silent.
  *
  * Comparing siblings was rejected too: three modules rebooted this morning and
  * one up for a month is a normal cluster, and the long-running one is not the

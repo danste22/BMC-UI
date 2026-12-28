@@ -40,7 +40,7 @@ import {
  * The repair removes the settings volume that could not be mounted and
  * reboots. What is saved on it is permanently erased, and the modal says so
  * before it asks; it also says the board comes back on factory settings and,
- * on a v2.4 board, that the BMC reboot power-cycles the nodes.
+ * on a v2.4 board, what the BMC reboot does to the nodes' power.
  */
 export default function StorageBanner() {
   const { t } = useTranslation();

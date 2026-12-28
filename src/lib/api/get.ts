@@ -8,7 +8,11 @@ import axios from "axios";
 import { useAxiosWithAuth } from "./_core";
 import { ACME_PATH, acmePollMs, acmeState } from "./acme.ts";
 import { daemonReason } from "./bmcdMessage.ts";
-import { nodesOnReboot, type RebootNodes } from "./boardRevision";
+import {
+  nodesOnReboot,
+  rebootAnswerStaleTime,
+  type RebootNodes,
+} from "./boardRevision";
 import { sdCardPresent } from "./firmwarePage";
 import {
   type APIResponse,
@@ -1584,11 +1588,12 @@ export function useStorageQuery() {
 }
 
 /**
- * What a BMC reboot does to the nodes on this board, from the revision `about`
+ * What a BMC restart does to the nodes on this board, from the revision `about`
  * reports. Not the suspense query the Info page uses: a dialog that cannot
  * learn the revision (a daemon that will not say, a board still on its first
- * password) must fall back to `unknown`, which says both things, and not blank
- * the page it sits on. Asked once and kept; the revision does not change.
+ * password) must fall back to `unknown`, which holds for both boards, and not
+ * blank the page it sits on. A known revision is asked once and kept; see
+ * `rebootAnswerStaleTime`.
  */
 export function useRebootNodesQuery() {
   const api = useAxiosWithAuth();
@@ -1608,7 +1613,7 @@ export function useRebootNodesQuery() {
       }
     },
     retry: false,
-    staleTime: Infinity,
+    staleTime: (query) => rebootAnswerStaleTime(query.state.data),
     refetchOnWindowFocus: false,
   });
 }

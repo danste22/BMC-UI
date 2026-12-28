@@ -193,22 +193,23 @@ const translations = {
   },
   rebootNodes: {
     modalKeep:
-      "BMC uruchamia się ponownie. Moduły obliczeniowe działają dalej – znikają tylko ten interfejs, API i konsole, na około pół minuty.",
+      "BMC uruchamia się ponownie. Węzły działają dalej, ale na około pół minuty tracą sieć. Ta strona, API i konsole znikają na ten sam czas.",
     modal24:
-      "BMC uruchamia się ponownie. W Turing Pi 2 v2.4 restart BMC wyłącza i włącza też wszystkie cztery węzły; najpierw je wyłącz. Ten interfejs, API i konsole znikają na około pół minuty.",
+      "BMC uruchamia się ponownie. Węzły na około pół minuty tracą sieć, a ta strona, API i konsole znikają na ten sam czas. Z firmware v2.65.0 lub nowszym węzły zwykle zachowują zasilanie, ale w Turing Pi 2 v2.4 nie jest to pewne. Wyłącz je najpierw, jeśli utrata zasilania mogłaby zaszkodzić.",
     modalUnknown:
-      "BMC uruchamia się ponownie. W Turing Pi 2 v2.5 moduły obliczeniowe działają dalej, ale w v2.4 restart BMC wyłącza i włącza też wszystkie cztery węzły, więc najpierw je wyłącz. Ten interfejs, API i konsole znikają na około pół minuty.",
-    noteKeep: "Moduły obliczeniowe działają dalej podczas restartu BMC.",
+      "BMC uruchamia się ponownie. Węzły na około pół minuty tracą sieć, a ta strona, API i konsole znikają na ten sam czas. W Turing Pi 2 v2.5 węzły zachowują zasilanie. W v2.4 nie jest to pewne, więc wyłącz je najpierw, jeśli utrata zasilania mogłaby zaszkodzić.",
+    noteKeep:
+      "Podczas restartu BMC węzły działają dalej, ale na około pół minuty tracą sieć.",
     note24:
-      "W Turing Pi 2 v2.4 restart BMC wyłącza i włącza też wszystkie cztery węzły; najpierw je wyłącz.",
+      "Restart BMC odcina węzły od sieci na około pół minuty. Z firmware v2.65.0 lub nowszym zwykle zachowują zasilanie, ale w Turing Pi 2 v2.4 nie jest to pewne; wyłącz je najpierw, jeśli utrata zasilania mogłaby zaszkodzić.",
     noteUnknown:
-      "Restart BMC pozostawia moduły obliczeniowe włączone w Turing Pi 2 v2.5, ale w v2.4 wyłącza i włącza wszystkie cztery węzły.",
+      "Restart BMC odcina węzły od sieci na około pół minuty. W Turing Pi 2 v2.5 zachowują zasilanie; w v2.4 nie jest to pewne, więc wyłącz je najpierw, jeśli utrata zasilania mogłaby zaszkodzić.",
     upgradeKeep:
-      "BMC uruchomi się ponownie i wystartuje przygotowany obraz. Moduły obliczeniowe działają dalej. Jeśli nowy obraz nie wstanie poprawnie, płyta wróci do obecnego.",
+      "BMC uruchomi się ponownie i wystartuje przygotowany obraz. Węzły działają dalej, ale na około pół minuty tracą sieć. Jeśli nowy obraz nie wstanie poprawnie, płyta wróci do obecnego.",
     upgrade24:
-      "BMC uruchomi się ponownie i wystartuje przygotowany obraz. W Turing Pi 2 v2.4 restart BMC wyłącza i włącza też wszystkie cztery węzły; najpierw je wyłącz. Jeśli nowy obraz nie wstanie poprawnie, płyta wróci do obecnego.",
+      "BMC uruchomi się ponownie i wystartuje przygotowany obraz. Węzły na około pół minuty tracą sieć. Z firmware v2.65.0 lub nowszym zwykle zachowują zasilanie, ale w Turing Pi 2 v2.4 nie jest to pewne. Wyłącz je najpierw, jeśli utrata zasilania mogłaby zaszkodzić. Jeśli nowy obraz nie wstanie poprawnie, płyta wróci do obecnego.",
     upgradeUnknown:
-      "BMC uruchomi się ponownie i wystartuje przygotowany obraz. W Turing Pi 2 v2.5 moduły obliczeniowe działają dalej, ale w v2.4 restart BMC wyłącza i włącza też wszystkie cztery węzły, więc najpierw je wyłącz. Jeśli nowy obraz nie wstanie poprawnie, płyta wróci do obecnego.",
+      "BMC uruchomi się ponownie i wystartuje przygotowany obraz. Węzły na około pół minuty tracą sieć. W Turing Pi 2 v2.5 zachowują zasilanie. W v2.4 nie jest to pewne, więc wyłącz je najpierw, jeśli utrata zasilania mogłaby zaszkodzić. Jeśli nowy obraz nie wstanie poprawnie, płyta wróci do obecnego.",
   },
   storage: {
     unmounted:

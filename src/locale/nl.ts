@@ -185,22 +185,23 @@ const translations = {
   },
   rebootNodes: {
     modalKeep:
-      "De BMC herstart. De compute-modules blijven draaien; alleen deze interface, de API en de consoles zijn ongeveer een halve minuut weg.",
+      "De BMC herstart. De nodes blijven draaien, maar zijn ongeveer een halve minuut hun netwerk kwijt. Deze pagina, de API en de consoles zijn even lang weg.",
     modal24:
-      "De BMC herstart. Op een Turing Pi 2 v2.4 zet een BMC-herstart ook alle vier de nodes uit en weer aan; sluit ze eerst af. Deze interface, de API en de consoles zijn ongeveer een halve minuut weg.",
+      "De BMC herstart. De nodes zijn ongeveer een halve minuut hun netwerk kwijt, en deze pagina, de API en de consoles zijn even lang weg. Met firmware v2.65.0 of nieuwer houden de nodes normaal hun stroom, maar op een Turing Pi 2 v2.4 is dat niet zeker. Sluit ze eerst af als stroomverlies schade zou doen.",
     modalUnknown:
-      "De BMC herstart. Op een Turing Pi 2 v2.5 blijven de compute-modules draaien, maar op een v2.4 zet een BMC-herstart ook alle vier de nodes uit en weer aan, dus sluit ze eerst af. Deze interface, de API en de consoles zijn ongeveer een halve minuut weg.",
-    noteKeep: "Compute-modules blijven draaien tijdens een BMC-herstart.",
+      "De BMC herstart. De nodes zijn ongeveer een halve minuut hun netwerk kwijt, en deze pagina, de API en de consoles zijn even lang weg. Op een Turing Pi 2 v2.5 houden de nodes hun stroom. Op een v2.4 is dat niet zeker, dus sluit ze eerst af als stroomverlies schade zou doen.",
+    noteKeep:
+      "Tijdens een BMC-herstart blijven de nodes draaien, maar zijn ze ongeveer een halve minuut hun netwerk kwijt.",
     note24:
-      "Op een Turing Pi 2 v2.4 zet een BMC-herstart ook alle vier de nodes uit en weer aan; sluit ze eerst af.",
+      "Bij een BMC-herstart zijn de nodes ongeveer een halve minuut hun netwerk kwijt. Met firmware v2.65.0 of nieuwer houden ze normaal hun stroom, maar op een Turing Pi 2 v2.4 is dat niet zeker; sluit ze eerst af als stroomverlies schade zou doen.",
     noteUnknown:
-      "Een BMC-herstart laat de compute-modules op een Turing Pi 2 v2.5 draaien, maar zet op een v2.4 alle vier de nodes uit en weer aan.",
+      "Bij een BMC-herstart zijn de nodes ongeveer een halve minuut hun netwerk kwijt. Op een Turing Pi 2 v2.5 houden ze hun stroom; op een v2.4 is dat niet zeker, dus sluit ze eerst af als stroomverlies schade zou doen.",
     upgradeKeep:
-      "De BMC herstart en start het klaargezette image. De compute-modules blijven draaien. Komt het nieuwe image niet gezond op, dan start het board terug op het huidige.",
+      "De BMC herstart en start het klaargezette image. De nodes blijven draaien, maar zijn ongeveer een halve minuut hun netwerk kwijt. Komt het nieuwe image niet gezond op, dan start het board terug op het huidige.",
     upgrade24:
-      "De BMC herstart en start het klaargezette image. Op een Turing Pi 2 v2.4 zet een BMC-herstart ook alle vier de nodes uit en weer aan; sluit ze eerst af. Komt het nieuwe image niet gezond op, dan start het board terug op het huidige.",
+      "De BMC herstart en start het klaargezette image. De nodes zijn ongeveer een halve minuut hun netwerk kwijt. Met firmware v2.65.0 of nieuwer houden ze normaal hun stroom, maar op een Turing Pi 2 v2.4 is dat niet zeker. Sluit ze eerst af als stroomverlies schade zou doen. Komt het nieuwe image niet gezond op, dan start het board terug op het huidige.",
     upgradeUnknown:
-      "De BMC herstart en start het klaargezette image. Op een Turing Pi 2 v2.5 blijven de compute-modules draaien, maar op een v2.4 zet een BMC-herstart ook alle vier de nodes uit en weer aan, dus sluit ze eerst af. Komt het nieuwe image niet gezond op, dan start het board terug op het huidige.",
+      "De BMC herstart en start het klaargezette image. De nodes zijn ongeveer een halve minuut hun netwerk kwijt. Op een Turing Pi 2 v2.5 houden ze hun stroom. Op een v2.4 is dat niet zeker, dus sluit ze eerst af als stroomverlies schade zou doen. Komt het nieuwe image niet gezond op, dan start het board terug op het huidige.",
   },
   storage: {
     unmounted:
