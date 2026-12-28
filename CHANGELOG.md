@@ -10,6 +10,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [v4.16.1] — 2026-12-28
+
 ### Fixed
 
 - The newer tabs of the Switch page now show each node's own name (set under
