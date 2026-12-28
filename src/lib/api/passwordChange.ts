@@ -22,6 +22,26 @@
  * clear the form and say "password changed" while the gate stayed up.
  */
 
+/**
+ * The daemon's own rule, restated so the button is disabled rather than
+ * pressed and refused.
+ *
+ * Twelve CHARACTERS: a passphrase is not shorter for being written in an
+ * alphabet with wider codepoints, so count the way the daemon counts.
+ */
+const MIN_PASSWORD_LENGTH = 12;
+
+/** What the three fields of a password form allow. */
+export function passwordRules(current: string, next: string, again: string) {
+  const longEnough = [...next].length >= MIN_PASSWORD_LENGTH;
+  const matches = next !== "" && next === again;
+  return {
+    longEnough,
+    matches,
+    canChange: current !== "" && longEnough && matches && next !== current,
+  };
+}
+
 /** The access document the factory-password gate reads. */
 export const ACCESS_QUERY_KEY = ["access"] as const;
 

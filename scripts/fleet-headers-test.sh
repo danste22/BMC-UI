@@ -8,6 +8,7 @@
 #   /assets/*                : public, max-age=31536000, immutable -- once
 #   a missing /assets/*      : 404, never index.html
 #   config.json              : no-store
+#   every page               : not in a frame of another site
 #
 #     sh scripts/fleet-headers-test.sh
 set -eu
@@ -60,6 +61,18 @@ check /info                              200 'no-cache'
 check /assets/index-AbCdEfGh.js          200 'public, max-age=31536000, immutable'
 check /assets/gone-ZyXwVuTs.js           404 ''
 check /config.json                       200 'no-store'
+
+# No page may be shown in a frame of another site.
+for path in / /index.html /info; do
+  head=$(curl -s -D - -o /dev/null "http://127.0.0.1:$port$path" | tr -d '\r')
+  if printf '%s\n' "$head" | grep -qix "content-security-policy: frame-ancestors 'none'" &&
+    printf '%s\n' "$head" | grep -qix 'x-frame-options: DENY'; then
+    echo "ok   $path  not in a frame"
+  else
+    echo "FAIL $path  can be shown in a frame" >&2
+    fail=1
+  fi
+done
 
 # A 404 must not be index.html.
 body=$(curl -s "http://127.0.0.1:$port/assets/gone-ZyXwVuTs.js")

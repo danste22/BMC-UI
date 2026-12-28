@@ -25,8 +25,10 @@ import type {
 import axios from "axios";
 
 import type { AddressDocument, AddressState } from "@/lib/api/get";
+import type { SshKey } from "@/lib/api/sshKeys";
 
 import { DemoAddress, verdictFor } from "./address";
+import { DEMO_FLEET, demoFleetAccess } from "./fleet";
 
 const fixtures = import.meta.glob("./fixtures/*.json", {
   eager: true,
@@ -285,6 +287,14 @@ export const demoAdapter: AxiosAdapter = (config) => {
     string | number | undefined
   >;
 
+  if (import.meta.env.VITE_APP === "fleet") {
+    const answer = demoFleetAccess(config, {
+      access: fixture("access"),
+      keys: (fixture("ssh_keys") as { keys: SshKey[] }).keys,
+    });
+    if (answer) return reply(config, answer.status, answer.data);
+  }
+
   if (url.endsWith("/bmc/authenticate")) {
     return reply(config, 200, {
       id: "demo",
@@ -509,6 +519,13 @@ function installFetch(): void {
           : input.url,
       location.href
     );
+    // The fleet's demo has no chart to write its list of boards.
+    if (
+      import.meta.env.VITE_APP === "fleet" &&
+      u.pathname.endsWith("/config.json")
+    ) {
+      return Response.json(DEMO_FLEET);
+    }
     if (!u.pathname.includes("/api/bmc")) return real(input, init);
     const params: Record<string, string> = {};
     u.searchParams.forEach((v, k) => {
