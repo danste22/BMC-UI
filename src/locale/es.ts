@@ -322,7 +322,7 @@ const translations = {
     perspective:
       "RX = descarga, TX = subida. Perspectiva del nodo para los nodos y del switch para los puertos GE.",
     counters:
-      "Desde el switch · Contadores totales por puerto. Los errores CRC están incluidos en los errores RX. Las pérdidas se cuentan por separado.",
+      "Desde el switch · Contadores totales por puerto. Los errores CRC están incluidos en los errores RX. Las pérdidas se cuentan por separado. Si tu propio switch envía paquetes LLDP, las pérdidas RX de GE0 y GE1 suben en uno cada 30 segundos aproximadamente. No es un problema.",
     learned:
       "Direcciones unicast aprendidas. Las entradas pueden desaparecer tras un periodo de inactividad.",
     bond: "Uplink",
@@ -694,6 +694,8 @@ const translations = {
     onTitle: "Encender los certificados automáticos",
     editTitle: "Ajustes de los certificados automáticos",
     urlField: "Dirección del directorio de la CA",
+    urlHint:
+      "La placa pide un certificado para la clave que ya usa. La clave que la propia placa genera es ECDSA P-384: una CA que solo admite RSA la rechaza.",
     caField: "Certificado raíz de la CA (texto PEM)",
     caFile: "Elegir un archivo",
     fileFailed: "No se pudo leer el archivo.",

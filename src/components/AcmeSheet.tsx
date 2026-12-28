@@ -187,11 +187,19 @@ export default function AcmeSheet({
                 autoComplete="off"
                 value={directoryUrl}
                 {...invalid("acme-url")}
+                aria-describedby={
+                  problem === "url"
+                    ? "acme-url-hint acme-problem"
+                    : "acme-url-hint"
+                }
                 onChange={(e) => {
                   changed();
                   setDirectoryUrl(e.target.value);
                 }}
               />
+              <p id="acme-url-hint" className="text-xs text-muted-foreground">
+                {t("acme.urlHint")}
+              </p>
             </Field>
 
             <Field>

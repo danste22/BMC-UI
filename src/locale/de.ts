@@ -319,7 +319,7 @@ const translations = {
     perspective:
       "RX = Download, TX = Upload. Nodes aus Node-Sicht, GE-Ports aus Switch-Sicht.",
     counters:
-      "Aus Switch-Sicht · Gesamtzähler pro Port. CRC-Fehler sind in den RX-Fehlern enthalten. Drops werden separat gezählt.",
+      "Aus Switch-Sicht · Gesamtzähler pro Port. CRC-Fehler sind in den RX-Fehlern enthalten. Drops werden separat gezählt. Wenn dein eigener Switch LLDP-Pakete sendet, steigen die RX-Drops von GE0 und GE1 etwa alle 30 Sekunden um eins. Das ist harmlos.",
     learned:
       "Gelernte Unicast-Adressen. Einträge können nach Inaktivität verschwinden.",
     bond: "Uplink",
@@ -690,6 +690,8 @@ const translations = {
     onTitle: "Automatische Zertifikate einschalten",
     editTitle: "Einstellungen der automatischen Zertifikate",
     urlField: "Verzeichnisadresse der CA",
+    urlHint:
+      "Das Board fordert ein Zertifikat für den Schlüssel an, den es bereits verwendet. Der Schlüssel, den das Board selbst erzeugt, ist ECDSA P-384: Eine CA, die nur RSA zulässt, lehnt ihn ab.",
     caField: "Stammzertifikat der CA (PEM-Text)",
     caFile: "Datei wählen",
     fileFailed: "Die Datei konnte nicht gelesen werden.",

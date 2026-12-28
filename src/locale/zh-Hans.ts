@@ -314,7 +314,7 @@ const translations = {
     perspective:
       "RX 表示下载，TX 表示上传。节点以节点为视角，GE 端口以交换机为视角。",
     counters:
-      "交换机视角 · 每个端口的累计计数器。CRC 错误包含在接收错误中。丢包单独统计。",
+      "交换机视角 · 每个端口的累计计数器。CRC 错误包含在接收错误中。丢包单独统计。如果你自己的交换机发送 LLDP 报文，GE0 和 GE1 的接收丢包大约每 30 秒增加一个，这是无害的。",
     learned: "已学习的单播地址。条目可能在不活动后消失。",
     bond: "上行链路",
     independent: "独立端口",
@@ -656,6 +656,8 @@ const translations = {
     onTitle: "开启自动证书",
     editTitle: "自动证书设置",
     urlField: "CA 目录地址",
+    urlHint:
+      "开发板为它正在使用的密钥申请证书。开发板自己生成的密钥是 ECDSA P-384：只允许 RSA 的 CA 会拒绝它。",
     caField: "CA 根证书（PEM 文本）",
     caFile: "选择文件",
     fileFailed: "无法读取该文件。",

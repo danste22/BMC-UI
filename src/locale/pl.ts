@@ -319,7 +319,7 @@ const translations = {
     perspective:
       "RX = pobieranie, TX = wysyłanie. Dla węzłów z perspektywy węzła, dla portów GE z perspektywy przełącznika.",
     counters:
-      "Z perspektywy przełącznika · Liczniki całkowite dla portu. Błędy CRC są zawarte w błędach RX. Odrzucenia są liczone osobno.",
+      "Z perspektywy przełącznika · Liczniki całkowite dla portu. Błędy CRC są zawarte w błędach RX. Odrzucenia są liczone osobno. Jeśli Twój własny przełącznik wysyła pakiety LLDP, liczba odrzuceń RX na GE0 i GE1 rośnie o jeden mniej więcej co 30 sekund. To nieszkodliwe.",
     learned:
       "Nauczone adresy unicast. Wpisy mogą zniknąć po okresie bezczynności.",
     bond: "Uplink",
@@ -688,6 +688,8 @@ const translations = {
     onTitle: "Włącz automatyczne certyfikaty",
     editTitle: "Ustawienia automatycznych certyfikatów",
     urlField: "Adres katalogu CA",
+    urlHint:
+      "Płytka prosi o certyfikat dla klucza, którego już używa. Klucz, który płytka tworzy sama, to ECDSA P-384: CA, które dopuszcza tylko RSA, go odrzuci.",
     caField: "Certyfikat główny CA (tekst PEM)",
     caFile: "Wybierz plik",
     fileFailed: "Nie udało się odczytać pliku.",

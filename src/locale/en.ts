@@ -117,6 +117,8 @@ const translations = {
     onTitle: "Turn on automatic certificates",
     editTitle: "Settings of automatic certificates",
     urlField: "CA directory address",
+    urlHint:
+      "The board asks for a certificate for the key it already uses. The key the board makes itself is ECDSA P-384: a CA that allows only RSA refuses it.",
     caField: "Root certificate of the CA (PEM text)",
     caFile: "Choose a file",
     fileFailed: "The file could not be read.",
@@ -528,7 +530,7 @@ const translations = {
     perspective:
       "RX = download, TX = upload. Nodes use the node perspective, GE ports the switch perspective.",
     counters:
-      "Switch perspective · Total counters per port. CRC errors are included in RX errors. Drops are counted separately.",
+      "Switch perspective · Total counters per port. CRC errors are included in RX errors. Drops are counted separately. If your own switch sends LLDP packets, the RX drops of GE0 and GE1 go up by about one every 30 seconds. That is harmless.",
     learned:
       "Learned unicast addresses. Entries may disappear after inactivity.",
     bond: "Uplink",

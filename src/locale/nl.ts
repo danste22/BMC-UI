@@ -310,7 +310,7 @@ const translations = {
     perspective:
       "RX = download, TX = upload. Vanuit de node voor nodes en vanuit de switch voor GE-poorten.",
     counters:
-      "Vanuit de switch · Totale tellers per poort. CRC-fouten zijn opgenomen in RX-fouten. Drops worden apart geteld.",
+      "Vanuit de switch · Totale tellers per poort. CRC-fouten zijn opgenomen in RX-fouten. Drops worden apart geteld. Als je eigen switch LLDP-pakketten stuurt, lopen de RX-drops van GE0 en GE1 ongeveer elke 30 seconden met één op. Dat is onschuldig.",
     learned:
       "Geleerde unicast-adressen. Vermeldingen kunnen na inactiviteit verdwijnen.",
     bond: "Uplink",
@@ -677,6 +677,8 @@ const translations = {
     onTitle: "Automatische certificaten aanzetten",
     editTitle: "Instellingen van automatische certificaten",
     urlField: "Directory-adres van de CA",
+    urlHint:
+      "Het board vraagt een certificaat aan voor de sleutel die het al gebruikt. De sleutel die het board zelf maakt, is ECDSA P-384: een CA die alleen RSA toestaat, weigert die.",
     caField: "Rootcertificaat van de CA (PEM-tekst)",
     caFile: "Bestand kiezen",
     fileFailed: "Het bestand kon niet worden gelezen.",
