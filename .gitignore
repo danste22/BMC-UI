@@ -33,3 +33,6 @@ artifacts
 
 # shadcn agent tooling
 skills-lock.json
+
+# Python writes these beside scripts/*.py
+__pycache__/
