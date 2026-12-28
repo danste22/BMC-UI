@@ -193,22 +193,23 @@ const translations = {
   },
   rebootNodes: {
     modalKeep:
-      "Der BMC startet neu. Die Compute-Module laufen dabei weiter – nur diese Oberfläche, die API und die Konsolen sind für etwa eine halbe Minute weg.",
+      "Der BMC startet neu. Die Knoten laufen weiter, verlieren aber für etwa eine halbe Minute ihr Netzwerk. Diese Oberfläche, die API und die Konsolen sind ebenso lange weg.",
     modal24:
-      "Der BMC startet neu. Bei einem Turing Pi 2 v2.4 schaltet ein BMC-Neustart auch alle vier Knoten aus und wieder ein; fahren Sie sie vorher herunter. Diese Oberfläche, die API und die Konsolen sind für etwa eine halbe Minute weg.",
+      "Der BMC startet neu. Die Knoten verlieren für etwa eine halbe Minute ihr Netzwerk; diese Oberfläche, die API und die Konsolen sind ebenso lange weg. Mit Firmware v2.65.0 oder neuer behalten die Knoten normalerweise ihren Strom, sicher ist das bei einem Turing Pi 2 v2.4 aber nicht. Fahren Sie sie vorher herunter, wenn ein Stromausfall Schaden anrichten würde.",
     modalUnknown:
-      "Der BMC startet neu. Bei einem Turing Pi 2 v2.5 laufen die Compute-Module dabei weiter, bei einem v2.4 schaltet ein BMC-Neustart aber auch alle vier Knoten aus und wieder ein; fahren Sie sie daher vorher herunter. Diese Oberfläche, die API und die Konsolen sind für etwa eine halbe Minute weg.",
-    noteKeep: "Die Compute-Module laufen während eines BMC-Neustarts weiter.",
+      "Der BMC startet neu. Die Knoten verlieren für etwa eine halbe Minute ihr Netzwerk; diese Oberfläche, die API und die Konsolen sind ebenso lange weg. Bei einem Turing Pi 2 v2.5 behalten die Knoten ihren Strom. Bei einem v2.4 ist das nicht sicher; fahren Sie sie daher vorher herunter, wenn ein Stromausfall Schaden anrichten würde.",
+    noteKeep:
+      "Während eines BMC-Neustarts laufen die Knoten weiter, verlieren aber für etwa eine halbe Minute ihr Netzwerk.",
     note24:
-      "Bei einem Turing Pi 2 v2.4 schaltet ein BMC-Neustart auch alle vier Knoten aus und wieder ein; fahren Sie sie vorher herunter.",
+      "Bei einem BMC-Neustart verlieren die Knoten für etwa eine halbe Minute ihr Netzwerk. Mit Firmware v2.65.0 oder neuer behalten sie normalerweise ihren Strom, sicher ist das bei einem Turing Pi 2 v2.4 aber nicht; fahren Sie sie vorher herunter, wenn ein Stromausfall Schaden anrichten würde.",
     noteUnknown:
-      "Ein BMC-Neustart lässt die Compute-Module bei einem Turing Pi 2 v2.5 weiterlaufen, schaltet bei einem v2.4 aber alle vier Knoten aus und wieder ein.",
+      "Bei einem BMC-Neustart verlieren die Knoten für etwa eine halbe Minute ihr Netzwerk. Bei einem Turing Pi 2 v2.5 behalten sie ihren Strom; bei einem v2.4 ist das nicht sicher, fahren Sie sie daher vorher herunter, wenn ein Stromausfall Schaden anrichten würde.",
     upgradeKeep:
-      "Der BMC startet neu und bootet das bereitgestellte Image. Die Compute-Module laufen dabei weiter. Kommt das neue Image nicht sauber hoch, bootet das Board zurück auf das jetzige.",
+      "Der BMC startet neu und bootet das bereitgestellte Image. Die Knoten laufen weiter, verlieren aber für etwa eine halbe Minute ihr Netzwerk. Kommt das neue Image nicht sauber hoch, bootet das Board zurück auf das jetzige.",
     upgrade24:
-      "Der BMC startet neu und bootet das bereitgestellte Image. Bei einem Turing Pi 2 v2.4 schaltet ein BMC-Neustart auch alle vier Knoten aus und wieder ein; fahren Sie sie vorher herunter. Kommt das neue Image nicht sauber hoch, bootet das Board zurück auf das jetzige.",
+      "Der BMC startet neu und bootet das bereitgestellte Image. Die Knoten verlieren für etwa eine halbe Minute ihr Netzwerk. Mit Firmware v2.65.0 oder neuer behalten sie normalerweise ihren Strom, sicher ist das bei einem Turing Pi 2 v2.4 aber nicht. Fahren Sie sie vorher herunter, wenn ein Stromausfall Schaden anrichten würde. Kommt das neue Image nicht sauber hoch, bootet das Board zurück auf das jetzige.",
     upgradeUnknown:
-      "Der BMC startet neu und bootet das bereitgestellte Image. Bei einem Turing Pi 2 v2.5 laufen die Compute-Module weiter, bei einem v2.4 schaltet ein BMC-Neustart aber auch alle vier Knoten aus und wieder ein; fahren Sie sie daher vorher herunter. Kommt das neue Image nicht sauber hoch, bootet das Board zurück auf das jetzige.",
+      "Der BMC startet neu und bootet das bereitgestellte Image. Die Knoten verlieren für etwa eine halbe Minute ihr Netzwerk. Bei einem Turing Pi 2 v2.5 behalten sie ihren Strom. Bei einem v2.4 ist das nicht sicher; fahren Sie sie daher vorher herunter, wenn ein Stromausfall Schaden anrichten würde. Kommt das neue Image nicht sauber hoch, bootet das Board zurück auf das jetzige.",
   },
   storage: {
     unmounted:
@@ -227,10 +228,6 @@ const translations = {
       "Die auf diesem Volume gespeicherten Einstellungen – Netzwerkkonfiguration, Zertifikate, Knotennamen und Anwendungsdaten – werden unwiderruflich gelöscht und lassen sich nicht wiederherstellen. Sie werden jetzt nicht geladen, sind aber noch vorhanden, bis Sie das tun.",
     repairTryReboot:
       "Das Einbinden ist vielleicht nur dieses eine Mal fehlgeschlagen; versuchen Sie daher zuerst einen einfachen Neustart. Reparieren Sie nur, wenn die Meldung wiederkommt.",
-    repairNodes:
-      "Bei einem Turing Pi 2 v2.4 schaltet der BMC-Neustart auch alle vier Knoten aus und wieder ein; fahren Sie sie daher vorher herunter.",
-    repairNodesUnknown:
-      "Bei einem Turing Pi 2 v2.4 schaltet der BMC-Neustart auch alle vier Knoten aus und wieder ein; fahren Sie sie daher vorher herunter. Bei einem v2.5 laufen die Knoten weiter.",
     repairStarted:
       "Das Einstellungsvolume wird entfernt, und das Board startet neu.",
     repairFailed: "Der Einstellungsspeicher konnte nicht repariert werden",

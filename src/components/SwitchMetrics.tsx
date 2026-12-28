@@ -12,6 +12,7 @@ import {
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
+import NodeName from "@/components/NodeName";
 import {
   Dialog,
   DialogContent,
@@ -19,6 +20,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { usePortNodeName } from "@/hooks/usePortNodeName";
 import type { SwitchPort } from "@/lib/api/get";
 import {
   type Counters,
@@ -26,6 +28,7 @@ import {
   useMacTable,
   usePortMetrics,
 } from "@/lib/api/metrics";
+import { withNodeName } from "@/lib/nodeNames";
 import { packetCount, trendScale } from "@/lib/switchDisplay";
 import { cn } from "@/lib/utils";
 
@@ -62,17 +65,20 @@ function amount(n: number | null) {
 }
 function PortLabel({ port, links }: { port: string; links: SwitchPort[] }) {
   const { t } = useTranslation();
+  const nodeName = usePortNodeName()(port);
   const link = links.find((l) => l.name === port);
   return (
-    <div className="flex items-center gap-2 text-sm font-semibold">
+    <div className="flex min-w-0 items-center gap-2 text-sm font-semibold">
       <EthernetPort
         size={18}
-        className={
+        className={cn(
+          "shrink-0",
           link?.link ? "text-green-700 dark:text-lime-400" : "text-neutral-400"
-        }
+        )}
       />
-      <div>
+      <div className="min-w-0">
         {name(port)}
+        {nodeName && <NodeName name={nodeName} className="block" />}
         <div className="text-xs font-normal text-neutral-500 dark:text-neutral-400">
           {link?.link
             ? link.speed_mbps
@@ -254,9 +260,11 @@ function Branches({
 
 function Devices({ ports }: { ports: TrafficRow[] }) {
   const { t } = useTranslation();
+  const nodeNameOf = usePortNodeName();
   return (
     <div className="flex md:h-full md:flex-col">
       {ports.map(({ port, node, latest, up, load }) => {
+        const nodeName = nodeNameOf(port.name);
         const Icon = node ? Cpu : EthernetPort;
         return (
           <div
@@ -268,6 +276,14 @@ function Devices({ ports }: { ports: TrafficRow[] }) {
           >
             <Icon size={28} strokeWidth={1.6} />
             <b>{name(port.name)}</b>
+            {nodeName && (
+              // The dialog is dark in both themes, so the muted colour of the
+              // page would be too dim here.
+              <NodeName
+                name={nodeName}
+                className="w-full px-1 text-center text-zinc-400"
+              />
+            )}
             {up ? (
               <div className="flex flex-col items-center md:flex-row md:gap-2">
                 {([0, 1] as const).map((dir) => {
@@ -311,6 +327,10 @@ function DataFlow({ rows }: { rows: TrafficRow[] }) {
   );
   const uplinks = rows.filter((r) => !r.node);
   const nodes = rows.filter((r) => r.node);
+  const nodeNameOf = usePortNodeName();
+  // A name is one more line under each of the four nodes, and they need the
+  // height for it.
+  const named = nodes.some((r) => nodeNameOf(r.port.name));
   return (
     <Dialog>
       <DialogTrigger className="inline-flex items-center gap-2 rounded-lg border border-neutral-300 px-3 py-2 font-semibold text-neutral-800 hover:bg-neutral-100 dark:border-neutral-600 dark:text-neutral-100 dark:hover:bg-neutral-800">
@@ -322,7 +342,12 @@ function DataFlow({ rows }: { rows: TrafficRow[] }) {
           <Network size={20} />
           {t("metrics.flow")}
         </DialogTitle>
-        <div className="grid grid-cols-1 items-center border-y border-zinc-800 py-5 md:h-[480px] md:grid-cols-[9rem_1fr_10rem_1fr_9rem]">
+        <div
+          className={cn(
+            "grid grid-cols-1 items-center border-y border-zinc-800 py-5 md:grid-cols-[9rem_1fr_10rem_1fr_9rem]",
+            named ? "md:h-[560px]" : "md:h-[480px]"
+          )}
+        >
           <Devices ports={uplinks} />
           <Branches peak={peak} ports={uplinks} uplinks />
           <div className="mx-auto flex h-24 w-40 flex-col items-center justify-center gap-2 rounded-xl border border-zinc-600 bg-zinc-800 text-sm font-semibold text-white">
@@ -402,6 +427,7 @@ function MacTable({
   entries: NonNullable<ReturnType<typeof useMacTable>["data"]>["entries"];
 }) {
   const { t } = useTranslation();
+  const nodeNameOf = usePortNodeName();
   const [query, search] = useState("");
   const [filter, select] = useState("");
   const normalize = (s: string) => s.toLowerCase().replace(/[:.\s-]/g, "");
@@ -429,14 +455,14 @@ function MacTable({
         </label>
         <select
           aria-label={t("metrics.filter")}
-          className="h-10 rounded-lg border border-neutral-300 bg-white px-2 dark:border-neutral-600 dark:bg-neutral-900"
+          className="h-10 max-w-60 min-w-0 truncate rounded-lg border border-neutral-300 bg-white px-2 dark:border-neutral-600 dark:bg-neutral-900"
           value={filter}
           onChange={(e) => select(e.target.value)}
         >
           <option value="">{t("metrics.all")}</option>
           {ports.map((p) => (
             <option key={p} value={p}>
-              {name(p)}
+              {withNodeName(name(p), nodeNameOf(p))}
             </option>
           ))}
         </select>
@@ -461,7 +487,12 @@ function MacTable({
             key={e.port + e.mac + e.vlan}
             className={cn(cols, row, "text-xs sm:text-sm")}
           >
-            <b>{name(e.port)}</b>
+            <div className="min-w-0">
+              <b>{name(e.port)}</b>
+              {nodeNameOf(e.port) && (
+                <NodeName name={nodeNameOf(e.port)!} className="block" />
+              )}
+            </div>
             <span className="font-mono select-all">{e.mac}</span>
             <span className="text-right tabular-nums">{e.vlan ?? "—"}</span>
           </div>
@@ -603,7 +634,7 @@ export function SwitchMetrics({
                     "grid grid-cols-2 items-center gap-3 text-sm tabular-nums"
                   )}
                 >
-                  <div className="col-span-2 md:col-span-1">
+                  <div className="col-span-2 min-w-0 md:col-span-1">
                     <PortLabel port={port.name} links={links} />
                   </div>
                   {error ? (

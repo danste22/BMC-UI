@@ -25,3 +25,23 @@ export function nodeOwnName(
   if (raw.toLowerCase() === placeholder?.trim().toLowerCase()) return null;
   return raw;
 }
+
+/**
+ * `nodeOwnName` for a switch port: `node1`..`node4` are the four nodes, and no
+ * other port has a node's name.
+ */
+export function portNodeName(
+  info: readonly NodeInfoResponse[] | undefined,
+  port: string,
+  placeholder?: (nodeId: number) => string
+): string | null {
+  const match = /^node([1-4])$/.exec(port);
+  if (!match) return null;
+  const nodeId = Number(match[1]);
+  return nodeOwnName(info, nodeId - 1, placeholder?.(nodeId));
+}
+
+/** A port as one string, for a select box or a label read aloud. */
+export function withNodeName(label: string, name: string | null): string {
+  return name ? `${label} · ${name}` : label;
+}

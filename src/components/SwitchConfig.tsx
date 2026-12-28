@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import ConfirmationModal from "@/components/ConfirmationModal";
+import NodeName from "@/components/NodeName";
 import TextField from "@/components/TextField";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
@@ -43,12 +44,12 @@ import {
 } from "@/components/ui/table";
 import { useToast } from "@/hooks/use-toast";
 import { useDebounced } from "@/hooks/useDebounced";
+import { usePortNodeName } from "@/hooks/usePortNodeName";
 import { ValidationRefused } from "@/lib/api/get";
 import {
   epochMillis,
   type SwitchDocument,
   type SwitchPort,
-  useNodeInfoQuery,
   useSwitchPortsQuery,
   useSwitchPresetsQuery,
   useSwitchQuery,
@@ -82,7 +83,6 @@ import {
   withoutLag,
 } from "@/lib/api/switchDraft";
 import { bytesLabel } from "@/lib/format";
-import { nodeOwnName } from "@/lib/nodeNames";
 import { cn } from "@/lib/utils";
 
 /**
@@ -164,18 +164,10 @@ function PortName({
   backup: boolean;
 }) {
   const { t } = useTranslation();
-  const { data: nodeInfo } = useNodeInfoQuery();
   // node1..node4 carry the node's own name (Power Control, Edit) when it has
   // one, the way bmc carries "this board": the ports are what a person wires
   // VLANs to, and they know their nodes by name.
-  const nodeMatch = /^node([1-4])$/.exec(name);
-  const nodeName = nodeMatch
-    ? nodeOwnName(
-        nodeInfo,
-        Number(nodeMatch[1]) - 1,
-        t("nodes.node", { nodeId: Number(nodeMatch[1]) })
-      )
-    : null;
+  const nodeName = usePortNodeName()(name);
   const note =
     name === BMC_PORT
       ? t("switchConfig.thisBoard")
@@ -194,13 +186,7 @@ function PortName({
         </span>
       )}
       {!note && nodeName && (
-        <span
-          data-slot="node-name"
-          title={nodeName}
-          className="ml-2 inline-block max-w-40 truncate align-bottom text-xs text-muted-foreground"
-        >
-          {nodeName}
-        </span>
+        <NodeName name={nodeName} className="ml-2 inline-block align-bottom" />
       )}
     </>
   );

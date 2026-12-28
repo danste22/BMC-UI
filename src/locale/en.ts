@@ -399,22 +399,23 @@ const translations = {
   },
   rebootNodes: {
     modalKeep:
-      "The BMC restarts. The compute modules keep running throughout — only this interface, the API and the consoles go away, for about half a minute.",
+      "The BMC restarts. The nodes keep running, but they lose their network for about half a minute. This page, the API and the consoles are away for the same time.",
     modal24:
-      "The BMC restarts. On a Turing Pi 2 v2.4 a BMC reboot also power-cycles all four nodes; shut them down first. This interface, the API and the consoles go away for about half a minute.",
+      "The BMC restarts. The nodes lose their network for about half a minute, and this page, the API and the consoles are away for the same time. With firmware v2.65.0 or newer the nodes normally keep their power, but this is not certain on a Turing Pi 2 v2.4. Shut them down first if a power loss would do harm.",
     modalUnknown:
-      "The BMC restarts. On a Turing Pi 2 v2.5 the compute modules keep running throughout, but on a v2.4 a BMC reboot also power-cycles all four nodes, so shut them down first. This interface, the API and the consoles go away for about half a minute.",
-    noteKeep: "Compute modules keep running during a BMC reboot.",
+      "The BMC restarts. The nodes lose their network for about half a minute, and this page, the API and the consoles are away for the same time. On a Turing Pi 2 v2.5 the nodes keep their power. On a v2.4 this is not certain, so shut them down first if a power loss would do harm.",
+    noteKeep:
+      "The nodes keep running during a BMC restart, but they lose their network for about half a minute.",
     note24:
-      "On a Turing Pi 2 v2.4 a BMC reboot also power-cycles all four nodes; shut them down first.",
+      "A BMC restart takes the nodes off the network for about half a minute. With firmware v2.65.0 or newer they normally keep their power, but this is not certain on a Turing Pi 2 v2.4; shut them down first if a power loss would do harm.",
     noteUnknown:
-      "A BMC reboot leaves the compute modules running on a Turing Pi 2 v2.5, but power-cycles all four nodes on a v2.4.",
+      "A BMC restart takes the nodes off the network for about half a minute. They keep their power on a Turing Pi 2 v2.5; on a v2.4 this is not certain, so shut them down first if a power loss would do harm.",
     upgradeKeep:
-      "The BMC restarts and boots the staged image. The compute modules keep running throughout. If the new image does not come up healthy the board reboots back onto the one it has now.",
+      "The BMC restarts and boots the staged image. The nodes keep running, but they lose their network for about half a minute. If the new image does not come up healthy the board reboots back onto the one it has now.",
     upgrade24:
-      "The BMC restarts and boots the staged image. On a Turing Pi 2 v2.4 a BMC reboot also power-cycles all four nodes; shut them down first. If the new image does not come up healthy the board reboots back onto the one it has now.",
+      "The BMC restarts and boots the staged image. The nodes lose their network for about half a minute. With firmware v2.65.0 or newer they normally keep their power, but this is not certain on a Turing Pi 2 v2.4. Shut them down first if a power loss would do harm. If the new image does not come up healthy the board reboots back onto the one it has now.",
     upgradeUnknown:
-      "The BMC restarts and boots the staged image. On a Turing Pi 2 v2.5 the compute modules keep running, but on a v2.4 a BMC reboot also power-cycles all four nodes, so shut them down first. If the new image does not come up healthy the board reboots back onto the one it has now.",
+      "The BMC restarts and boots the staged image. The nodes lose their network for about half a minute. On a Turing Pi 2 v2.5 they keep their power. On a v2.4 this is not certain, so shut them down first if a power loss would do harm. If the new image does not come up healthy the board reboots back onto the one it has now.",
   },
   storage: {
     unmounted:
@@ -434,10 +435,6 @@ const translations = {
       "The settings saved on that volume — network configuration, certificates, node names and app data — are permanently erased and cannot be recovered. They are not loading now, but they are still there until you do this.",
     repairTryReboot:
       "The mount may have failed only this once, so try a plain reboot first. Repair only if the banner comes back.",
-    repairNodes:
-      "On a Turing Pi 2 v2.4 the BMC reboot also power-cycles all four nodes, so shut them down first.",
-    repairNodesUnknown:
-      "On a Turing Pi 2 v2.4 the BMC reboot also power-cycles all four nodes, so shut them down first; on a v2.5 the nodes keep running.",
     repairStarted:
       "The settings volume is being removed and the board is rebooting.",
     repairFailed: "Could not repair settings storage",
