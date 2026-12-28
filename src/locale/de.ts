@@ -228,10 +228,6 @@ const translations = {
       "Die auf diesem Volume gespeicherten Einstellungen – Netzwerkkonfiguration, Zertifikate, Knotennamen und Anwendungsdaten – werden unwiderruflich gelöscht und lassen sich nicht wiederherstellen. Sie werden jetzt nicht geladen, sind aber noch vorhanden, bis Sie das tun.",
     repairTryReboot:
       "Das Einbinden ist vielleicht nur dieses eine Mal fehlgeschlagen; versuchen Sie daher zuerst einen einfachen Neustart. Reparieren Sie nur, wenn die Meldung wiederkommt.",
-    repairNodes:
-      "Bei einem Turing Pi 2 v2.4 schaltet der BMC-Neustart auch alle vier Knoten aus und wieder ein; fahren Sie sie daher vorher herunter.",
-    repairNodesUnknown:
-      "Bei einem Turing Pi 2 v2.4 schaltet der BMC-Neustart auch alle vier Knoten aus und wieder ein; fahren Sie sie daher vorher herunter. Bei einem v2.5 laufen die Knoten weiter.",
     repairStarted:
       "Das Einstellungsvolume wird entfernt, und das Board startet neu.",
     repairFailed: "Der Einstellungsspeicher konnte nicht repariert werden",

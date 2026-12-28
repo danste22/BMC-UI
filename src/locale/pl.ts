@@ -229,10 +229,6 @@ const translations = {
       "Ustawienia zapisane na tym woluminie – konfiguracja sieci, certyfikaty, nazwy węzłów i dane aplikacji – zostaną trwale usunięte i nie będzie można ich odzyskać. Teraz się nie wczytują, ale wciąż tam są, dopóki tego nie zrobisz.",
     repairTryReboot:
       "Montowanie mogło zawieść tylko ten jeden raz, więc najpierw spróbuj zwykłego restartu. Naprawiaj tylko wtedy, gdy komunikat wróci.",
-    repairNodes:
-      "W Turing Pi 2 v2.4 restart BMC wyłącza i włącza też wszystkie cztery węzły, więc najpierw je wyłącz.",
-    repairNodesUnknown:
-      "W Turing Pi 2 v2.4 restart BMC wyłącza i włącza też wszystkie cztery węzły, więc najpierw je wyłącz; w v2.5 węzły działają dalej.",
     repairStarted: "Wolumin ustawień jest usuwany, a płyta się restartuje.",
     repairFailed: "Nie udało się naprawić pamięci ustawień",
   },

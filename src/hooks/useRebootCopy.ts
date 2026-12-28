@@ -25,7 +25,7 @@ export function useRebootCopy() {
         : nodes === "may_power_cycle"
           ? t("rebootNodes.modal24")
           : t("rebootNodes.modalUnknown"),
-    /** The line under the Reboot button. */
+    /** The line under the Reboot button, and in the storage repair dialog. */
     note:
       nodes === "keep_running"
         ? t("rebootNodes.noteKeep")
@@ -39,12 +39,5 @@ export function useRebootCopy() {
         : nodes === "may_power_cycle"
           ? t("rebootNodes.upgrade24")
           : t("rebootNodes.upgradeUnknown"),
-    /** The repair dialog's warning: nothing to say on a v2.5. */
-    repair:
-      nodes === "keep_running"
-        ? null
-        : nodes === "may_power_cycle"
-          ? t("storage.repairNodes")
-          : t("storage.repairNodesUnknown"),
   };
 }

@@ -220,10 +220,6 @@ const translations = {
       "De instellingen die op dat volume zijn opgeslagen – netwerkconfiguratie, certificaten, nodenamen en appgegevens – worden definitief gewist en kunnen niet worden hersteld. Ze worden nu niet geladen, maar ze staan er nog tot u dit doet.",
     repairTryReboot:
       "Het koppelen is misschien maar één keer mislukt, dus probeer eerst een gewone herstart. Herstel alleen als de melding terugkomt.",
-    repairNodes:
-      "Op een Turing Pi 2 v2.4 zet de BMC-herstart ook alle vier de nodes uit en weer aan, dus sluit ze eerst af.",
-    repairNodesUnknown:
-      "Op een Turing Pi 2 v2.4 zet de BMC-herstart ook alle vier de nodes uit en weer aan, dus sluit ze eerst af; op een v2.5 blijven de nodes draaien.",
     repairStarted:
       "Het instellingenvolume wordt verwijderd en het board herstart.",
     repairFailed: "De opslag voor instellingen kon niet worden hersteld",

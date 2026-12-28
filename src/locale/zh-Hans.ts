@@ -225,10 +225,6 @@ const translations = {
       "保存在该卷上的设置——网络配置、证书、节点名称和应用数据——将被永久删除，且无法恢复。它们现在没有被加载，但在您执行此操作之前仍然存在。",
     repairTryReboot:
       "挂载可能只是这一次失败，所以请先尝试普通重启。只有提示再次出现时才进行修复。",
-    repairNodes:
-      "在 Turing Pi 2 v2.4 上，BMC 重启还会让全部四个节点断电再上电，请先将它们关机。",
-    repairNodesUnknown:
-      "在 Turing Pi 2 v2.4 上，BMC 重启还会让全部四个节点断电再上电，请先将它们关机；在 v2.5 上节点保持运行。",
     repairStarted: "正在删除设置卷，主板正在重启。",
     repairFailed: "无法修复设置存储",
   },

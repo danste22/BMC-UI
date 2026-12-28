@@ -435,10 +435,6 @@ const translations = {
       "The settings saved on that volume — network configuration, certificates, node names and app data — are permanently erased and cannot be recovered. They are not loading now, but they are still there until you do this.",
     repairTryReboot:
       "The mount may have failed only this once, so try a plain reboot first. Repair only if the banner comes back.",
-    repairNodes:
-      "On a Turing Pi 2 v2.4 the BMC reboot also power-cycles all four nodes, so shut them down first.",
-    repairNodesUnknown:
-      "On a Turing Pi 2 v2.4 the BMC reboot also power-cycles all four nodes, so shut them down first; on a v2.5 the nodes keep running.",
     repairStarted:
       "The settings volume is being removed and the board is rebooting.",
     repairFailed: "Could not repair settings storage",

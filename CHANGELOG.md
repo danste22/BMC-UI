@@ -18,12 +18,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   priority. Thank you to maximede, who reported it on Discord.
 - The dialogs that restart the BMC said that only the web page, the API and the
   consoles go away. On every board the nodes also lose their network for about
-  half a minute, and the text says so now. On a Turing Pi 2 v2.4 with firmware
-  v2.65.0 or newer the nodes normally keep their power, but this is not certain:
-  shut them down first if a power loss would do harm.
+  half a minute, and the text says so now, also in the dialog that repairs the
+  settings storage. On a Turing Pi 2 v2.4 with firmware v2.65.0 or newer the
+  nodes normally keep their power, but this is not certain: shut them down first
+  if a power loss would do harm. Thank you to maximede, who reported this too.
 - A dialog could keep the text for an unknown board revision until the page was
   loaded again, after the board gave no revision once. It asks again now.
-- Thank you to maximede, who reported it on Discord.
 
 ## [v4.16.0] — 2026-12-28
 

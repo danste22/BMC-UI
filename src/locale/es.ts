@@ -231,10 +231,6 @@ const translations = {
       "Los ajustes guardados en ese volumen —configuración de red, certificados, nombres de nodos y datos de aplicaciones— se borran de forma permanente y no se pueden recuperar. Ahora no se cargan, pero siguen ahí hasta que haga esto.",
     repairTryReboot:
       "Puede que el montaje fallara solo esta vez, así que pruebe primero un reinicio simple. Repare solo si el aviso vuelve.",
-    repairNodes:
-      "En una Turing Pi 2 v2.4, el reinicio del BMC también apaga y enciende los cuatro nodos, así que apáguelos antes.",
-    repairNodesUnknown:
-      "En una Turing Pi 2 v2.4, el reinicio del BMC también apaga y enciende los cuatro nodos, así que apáguelos antes; en una v2.5 los nodos siguen funcionando.",
     repairStarted:
       "Se está eliminando el volumen de ajustes y la placa se está reiniciando.",
     repairFailed: "No se pudo reparar el almacenamiento de ajustes",

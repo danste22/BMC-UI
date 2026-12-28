@@ -154,7 +154,7 @@ export default function StorageBanner() {
             <p>{t("storage.repairErases")}</p>
             <p>{t("storage.repairRemoves")}</p>
             <p>{t("storage.repairTryReboot")}</p>
-            {copy.repair && <p>{copy.repair}</p>}
+            <p>{copy.note}</p>
           </>
         }
       />
