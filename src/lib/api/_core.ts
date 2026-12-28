@@ -5,6 +5,7 @@ import { useApiBase } from "@/hooks/useApiBase";
 import { useAuth } from "@/hooks/useAuth";
 
 import { limitFor, READ_TIMEOUT_MS } from "./requestTimeout.ts";
+import { sessionEndedBy } from "./unauthorized.ts";
 
 /**
  * The one place a request learns where to go and what a 401 means.
@@ -54,7 +55,17 @@ export function useAxiosWithAuth() {
         // or the password was changed, which drops every session -- so the
         // session is cleared and the login page shown, without a logout
         // request the board would refuse anyway.
-        if (error.response?.status === 401 && unauthorized === "logout") {
+        // The login call is exempt: a refused sign-in is 403 on a current
+        // bmcd and 401 or 400 on a later one, and none of those is a dead
+        // session. Clearing it would reload the login page and hide
+        // "Invalid username or password".
+        if (
+          sessionEndedBy(
+            error.response?.status,
+            error.config?.url,
+            unauthorized
+          )
+        ) {
           clearSession();
         }
         return Promise.reject(error);
