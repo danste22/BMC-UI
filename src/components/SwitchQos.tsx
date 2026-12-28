@@ -3,7 +3,9 @@ import { isAxiosError } from "axios";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
+import NodeName from "@/components/NodeName";
 import { Button } from "@/components/ui/button";
+import { usePortNodeName } from "@/hooks/usePortNodeName";
 import { useAxiosWithAuth } from "@/lib/api/_core";
 import { bmcdMessage } from "@/lib/api/bmcdMessage";
 import { type QosState, useQos } from "@/lib/api/metrics";
@@ -16,6 +18,7 @@ import {
   samePolicy,
 } from "@/lib/api/qosPolicy";
 import { isUnanswered } from "@/lib/api/requestTimeout";
+import { withNodeName } from "@/lib/nodeNames";
 import { cn } from "@/lib/utils";
 
 function display(p: QosPort): QosDraft {
@@ -35,6 +38,9 @@ const valid = (v: string) => {
 };
 export function SwitchQos() {
   const { t } = useTranslation();
+  const nodeNameOf = usePortNodeName();
+  // What a screen reader calls a port's boxes.
+  const spoken = (port: string) => withNodeName(name(port), nodeNameOf(port));
   const query = useQos(true);
   const api = useAxiosWithAuth();
   const client = useQueryClient();
@@ -164,8 +170,14 @@ export function SwitchQos() {
             key={r.name}
             className="grid grid-cols-3 items-end gap-3 border-t border-neutral-200 px-4 py-3 md:grid-cols-[1fr_1fr_1fr_0.7fr] md:items-center dark:border-neutral-700"
           >
-            <span className="col-span-3 font-semibold md:col-span-1">
+            <span className="col-span-3 min-w-0 font-semibold md:col-span-1">
               {name(r.name)}
+              {nodeNameOf(r.name) && (
+                <NodeName
+                  name={nodeNameOf(r.name)!}
+                  className="ml-2 inline-block align-bottom md:ml-0 md:block"
+                />
+              )}
             </span>
             {qosDirections.map(({ field: direction, label: key }) => {
               const label = t(key);
@@ -174,7 +186,7 @@ export function SwitchQos() {
                 <label key={direction} className="flex min-w-0 flex-col gap-1">
                   <span className="text-xs break-words md:hidden">{label}</span>
                   <input
-                    aria-label={name(r.name) + " " + label}
+                    aria-label={spoken(r.name) + " " + label}
                     aria-invalid={!valid(value)}
                     className={cn(
                       field,
@@ -197,7 +209,7 @@ export function SwitchQos() {
                 {t("metrics.priority")}
               </span>
               <select
-                aria-label={name(r.name) + " " + t("metrics.priority")}
+                aria-label={spoken(r.name) + " " + t("metrics.priority")}
                 className={field}
                 disabled={!data.supported || busy || data.pending || stale}
                 value={r.priority}

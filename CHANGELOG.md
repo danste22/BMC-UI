@@ -12,6 +12,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- The newer tabs of the Switch page now show each node's own name (set under
+  Power Control) beside its port, as the Ports tab does: traffic and its data
+  flow, errors and drops, MAC addresses and their port filter, and limits and
+  priority. Thank you to maximede, who reported it on Discord.
 - The dialogs that restart the BMC said that only the web page, the API and the
   consoles go away. On every board the nodes also lose their network for about
   half a minute, and the text says so now. On a Turing Pi 2 v2.4 with firmware
