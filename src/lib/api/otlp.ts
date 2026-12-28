@@ -19,6 +19,9 @@ export const OTLP_MAX_HEADERS = 8;
 /** While records are exported, the counters move. */
 export const OTLP_POLL_MS = 5_000;
 
+/** While off, only the settings can move: another client may change them. */
+export const OTLP_IDLE_POLL_MS = 15_000;
+
 export interface OtlpStatus {
   queued: number;
   sent: number;
@@ -134,6 +137,57 @@ export function willDropHeaders(form: ServerFields, stored: Otlp): boolean {
   return (
     server(stored.endpoint ?? "") !== server(form.endpoint) ||
     (ca !== undefined && ca !== stored.ca_certificate)
+  );
+}
+
+const headerList = (names: string[]) =>
+  JSON.stringify(names.map((name) => name.toLowerCase()).sort());
+
+/**
+ * Whether the board still has the same settings. The counters are not
+ * settings, and a header value cannot be compared: the board never returns it.
+ */
+export function sameSettings(a: Otlp, b: Otlp): boolean {
+  return (
+    a.enabled === b.enabled &&
+    a.endpoint === b.endpoint &&
+    a.ca_certificate === b.ca_certificate &&
+    a.include_kernel === b.include_kernel &&
+    headerList(a.header_names) === headerList(b.header_names)
+  );
+}
+
+/**
+ * Whether the board has what a request asked for. After a save that got no
+ * answer, such a change is this form's own and not somebody else's.
+ */
+export function holdsRequest(state: Otlp, sent: OtlpSettings): boolean {
+  return (
+    state.enabled === sent.enabled &&
+    (state.endpoint ?? "") === sent.endpoint &&
+    state.include_kernel === sent.include_kernel &&
+    (sent.ca_certificate === undefined ||
+      state.ca_certificate === sent.ca_certificate) &&
+    (sent.headers === undefined ||
+      headerList(state.header_names) === headerList(Object.keys(sent.headers)))
+  );
+}
+
+/**
+ * A stored CA stays when the address moves to another host, and the board then
+ * trusts no other: a server with a certificate from elsewhere is refused.
+ */
+export function keepsCaForAnotherHost(
+  form: Pick<OtlpForm, "endpoint" | "caText" | "caRemoved">,
+  stored: Otlp
+): boolean {
+  if (stored.ca_certificate === null || caToSend(form, stored) !== undefined) {
+    return false;
+  }
+  const url = parsedUrl(form.endpoint);
+  const old = parsedUrl(stored.endpoint ?? "");
+  return (
+    url?.protocol === "https:" && old !== null && old.hostname !== url.hostname
   );
 }
 

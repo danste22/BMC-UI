@@ -203,6 +203,12 @@ const translations = {
     readFailed: "The board did not give the state.",
     saved: "Log export settings saved.",
     saveFailed: "The settings were not saved",
+    changedMeanwhile:
+      "The settings changed meanwhile, so nothing was saved. Loading the new settings replaces what you entered here.",
+    loadNew: "Load the new settings",
+    saveAnyway: "Save anyway",
+    caOtherHost:
+      "The stored CA certificate stays, and the board then trusts no other. If the new server does not use it, choose “Remove certificate”.",
     problems: {
       url: "Enter a full address that starts with http:// or https://.",
       userInfo:

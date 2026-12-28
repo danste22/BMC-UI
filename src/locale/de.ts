@@ -777,6 +777,12 @@ const translations = {
     readFailed: "Das Board hat den Zustand nicht geliefert.",
     saved: "Einstellungen für den Log-Export gespeichert.",
     saveFailed: "Die Einstellungen wurden nicht gespeichert",
+    changedMeanwhile:
+      "Die Einstellungen wurden inzwischen geändert, deshalb wurde nichts gespeichert. Wenn Sie die neuen Einstellungen laden, gehen Ihre Eingaben hier verloren.",
+    loadNew: "Neue Einstellungen laden",
+    saveAnyway: "Trotzdem speichern",
+    caOtherHost:
+      "Das gespeicherte CA-Zertifikat bleibt, und das Board vertraut dann keinem anderen. Wenn der neue Server es nicht verwendet, wählen Sie „Zertifikat entfernen“.",
     problems: {
       url: "Geben Sie eine vollständige Adresse ein, die mit http:// oder https:// beginnt.",
       userInfo:

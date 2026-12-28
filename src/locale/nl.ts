@@ -761,6 +761,12 @@ const translations = {
     readFailed: "Het board gaf de status niet.",
     saved: "Instellingen voor logexport opgeslagen.",
     saveFailed: "De instellingen zijn niet opgeslagen",
+    changedMeanwhile:
+      "De instellingen zijn intussen veranderd, dus er is niets opgeslagen. Als u de nieuwe instellingen laadt, verdwijnt wat u hier hebt ingevuld.",
+    loadNew: "Nieuwe instellingen laden",
+    saveAnyway: "Toch opslaan",
+    caOtherHost:
+      "Het opgeslagen CA-certificaat blijft, en het board vertrouwt dan geen ander. Gebruikt de nieuwe server het niet, kies dan “Certificaat verwijderen”.",
     problems: {
       url: "Vul een volledig adres in dat met http:// of https:// begint.",
       userInfo:

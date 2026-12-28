@@ -771,6 +771,12 @@ const translations = {
     readFailed: "Płytka nie podała stanu.",
     saved: "Zapisano ustawienia eksportu logów.",
     saveFailed: "Ustawienia nie zostały zapisane",
+    changedMeanwhile:
+      "Ustawienia zmieniły się w międzyczasie, więc nic nie zapisano. Wczytanie nowych ustawień zastąpi to, co tu wpisano.",
+    loadNew: "Wczytaj nowe ustawienia",
+    saveAnyway: "Zapisz mimo to",
+    caOtherHost:
+      "Zapisany certyfikat CA zostaje, a płytka nie ufa wtedy żadnemu innemu. Jeśli nowy serwer go nie używa, wybierz „Usuń certyfikat”.",
     problems: {
       url: "Wpisz pełny adres zaczynający się od http:// lub https://.",
       userInfo: "Usuń nazwę użytkownika i hasło z adresu. Wpisz je w nagłówku.",

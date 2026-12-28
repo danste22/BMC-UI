@@ -4,9 +4,12 @@ import { test } from "node:test";
 
 import {
   headerInPlainText,
+  holdsRequest,
+  keepsCaForAnotherHost,
   otlpRequest,
   otlpState,
   otlpTest,
+  sameSettings,
   willDropHeaders,
 } from "./otlp.ts";
 
@@ -197,6 +200,49 @@ test("a header over http:// is warned about", () => {
   );
   // Kept headers that will be dropped are not sent at all.
   assert.equal(plain({ endpoint: "http://other.example.com/" }, stored), false);
+});
+
+test("a change of settings is seen, the counters are not one", () => {
+  const moved = { ...STORED, status: { ...STORED.status, sent: 9, queued: 2 } };
+  assert.equal(sameSettings(STORED, moved), true);
+  for (const change of [
+    { enabled: false },
+    { endpoint: "https://other.example.com/v1/logs" },
+    { ca_certificate: null },
+    { header_names: [] },
+    { include_kernel: false },
+  ]) {
+    assert.equal(sameSettings(STORED, { ...STORED, ...change }), false);
+  }
+});
+
+test("a save that got no answer and applied is not somebody else's", () => {
+  const sent = {
+    enabled: true,
+    endpoint: URL_A,
+    headers: { Authorization: "" },
+    include_kernel: true,
+  };
+  assert.equal(holdsRequest(STORED, sent), true);
+  assert.equal(holdsRequest({ ...STORED, include_kernel: false }, sent), false);
+  assert.equal(holdsRequest({ ...STORED, header_names: ["x"] }, sent), false);
+  assert.equal(holdsRequest(STORED, { ...sent, ca_certificate: null }), false);
+});
+
+test("a CA that stays for another host is pointed out", () => {
+  const kept = (endpoint, form = {}, stored = STORED) =>
+    keepsCaForAnotherHost(
+      { endpoint, caText: "", caRemoved: false, ...form },
+      stored
+    );
+  const other = "https://other.example.com/v1/logs";
+  assert.equal(kept(other), true);
+  assert.equal(kept("https://logs.example.com:4318/x"), false);
+  // Over http no certificate is looked at, and half an address has no host.
+  assert.equal(kept("http://other.example.com/v1/logs"), false);
+  assert.equal(kept("other"), false);
+  assert.equal(kept(other, { caRemoved: true }), false);
+  assert.equal(kept(other, {}, { ...STORED, ca_certificate: null }), false);
 });
 
 // Header values are secrets. The source is read, because a test of the page

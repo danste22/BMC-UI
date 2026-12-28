@@ -735,6 +735,12 @@ const translations = {
     readFailed: "开发板未返回状态。",
     saved: "日志导出设置已保存。",
     saveFailed: "设置未保存",
+    changedMeanwhile:
+      "设置在此期间已被更改，因此未保存任何内容。加载新设置会替换您在此处填写的内容。",
+    loadNew: "加载新设置",
+    saveAnyway: "仍然保存",
+    caOtherHost:
+      "已保存的 CA 证书会保留，开发板将只信任它。如果新服务器不使用该证书，请选择“删除证书”。",
     problems: {
       url: "请输入以 http:// 或 https:// 开头的完整地址。",
       userInfo: "请从地址中去掉用户名和密码，改放在请求头中。",

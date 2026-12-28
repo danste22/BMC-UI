@@ -777,6 +777,12 @@ const translations = {
     readFailed: "La placa no dio el estado.",
     saved: "Ajustes de exportación guardados.",
     saveFailed: "No se guardaron los ajustes",
+    changedMeanwhile:
+      "Los ajustes cambiaron mientras tanto, así que no se guardó nada. Si carga los nuevos ajustes, se pierde lo que escribió aquí.",
+    loadNew: "Cargar los nuevos ajustes",
+    saveAnyway: "Guardar de todos modos",
+    caOtherHost:
+      "El certificado de CA guardado se queda, y la placa no confiará en ningún otro. Si el nuevo servidor no lo usa, elija «Quitar el certificado».",
     problems: {
       url: "Escriba una dirección completa que empiece por http:// o https://.",
       userInfo:

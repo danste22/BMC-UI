@@ -648,7 +648,11 @@ export function useSetOtlpMutation() {
       const state = otlpState(data);
       if (state) queryClient.setQueryData(["otlp"], state);
     },
-    onSettled: () => queryClient.invalidateQueries({ queryKey: ["otlp"] }),
+    // Read back, also after no answer. Not waited for: the button is usable as
+    // soon as the outcome is shown.
+    onSettled: () => {
+      void queryClient.invalidateQueries({ queryKey: ["otlp"] });
+    },
   });
 }
 
@@ -669,7 +673,9 @@ export function useTestOtlpMutation() {
       if (!outcome) throw new Error("unexpected answer");
       return outcome;
     },
-    onSettled: () => queryClient.invalidateQueries({ queryKey: ["otlp"] }),
+    onSettled: () => {
+      void queryClient.invalidateQueries({ queryKey: ["otlp"] });
+    },
   });
 }
 

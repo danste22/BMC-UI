@@ -1,5 +1,12 @@
 import { FileUp, Plus, X } from "lucide-react";
-import { type ChangeEvent, type FormEvent, useRef, useState } from "react";
+import {
+  type ChangeEvent,
+  type FormEvent,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+import { flushSync } from "react-dom";
 import { useTranslation } from "react-i18next";
 
 import LoadingButton from "@/components/LoadingButton";
@@ -16,13 +23,18 @@ import {
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { bmcdMessage } from "@/lib/api/bmcdMessage";
+import { useReadOtlp } from "@/lib/api/get";
 import {
   type HeaderChoice,
   headerInPlainText,
+  holdsRequest,
+  keepsCaForAnotherHost,
   type Otlp,
   OTLP_MAX_HEADERS,
   type OtlpProblem,
   otlpRequest,
+  type OtlpSettings,
+  sameSettings,
   willDropHeaders,
 } from "@/lib/api/otlp";
 import { isUnanswered } from "@/lib/api/requestTimeout";
@@ -82,9 +94,22 @@ export default function OtlpSheet({
 }) {
   const { t } = useTranslation();
   const save = useSetOtlpMutation();
+  const read = useReadOtlp();
   const file = useRef<HTMLInputElement>(null);
   /** The value boxes, by row. */
   const values = useRef(new Map<number, HTMLInputElement>());
+
+  // The settings the form was filled from. The board's may move meanwhile, and
+  // the form does not shift under the hands of who fills it.
+  const [base, setBase] = useState(state);
+  /** What the board has instead, when Save found it changed. */
+  const [conflict, setConflict] = useState<Otlp | null>(null);
+  const loadButton = useRef<HTMLButtonElement>(null);
+  /** Save is reading the settings, or storing them. */
+  const [busy, setBusy] = useState(false);
+  const [readError, setReadError] = useState<Error | null>(null);
+  /** The last request that got no answer, without the header values. */
+  const unanswered = useRef<OtlpSettings | null>(null);
 
   const [enabled, setEnabled] = useState(
     state.endpoint === null ? true : state.enabled
@@ -100,9 +125,11 @@ export default function OtlpSheet({
     null
   );
 
-  const stored = state.header_names;
+  const stored = base.header_names;
   const newHeaders = stored.length === 0 || choice === "replace";
-  const caStored = state.ca_certificate !== null && !caRemoved;
+  const caStored = base.ca_certificate !== null && !caRemoved;
+  // What a save would now act on.
+  const current = conflict ?? base;
 
   const server = {
     endpoint,
@@ -110,11 +137,16 @@ export default function OtlpSheet({
     caRemoved,
     headerChoice: choice,
   };
-  const dropped = willDropHeaders(server, state);
+  const dropped = willDropHeaders(server, current);
   const plainText = headerInPlainText(
     { ...server, headerNames: rows.map((row) => row.name) },
-    state
+    current
   );
+  // A CA typed or removed here is what will be sent, so nothing stays.
+  const caStays =
+    !caRemoved &&
+    (base.ca_certificate !== null || caText.trim() === "") &&
+    keepsCaForAnotherHost({ endpoint, caText: "", caRemoved: false }, current);
 
   // What the board refused. No answer at all is not a refusal: that one is a
   // toast, which says that the change may have applied.
@@ -122,7 +154,31 @@ export default function OtlpSheet({
 
   const changed = () => {
     setProblem(null);
+    setReadError(null);
     if (save.isError) save.reset();
+  };
+
+  useEffect(() => {
+    if (conflict) loadButton.current?.focus();
+  }, [conflict]);
+
+  // Start again from what the board has, dropping what was typed.
+  const load = (next: Otlp) => {
+    flushSync(() => {
+      changed();
+      setConflict(null);
+      setBase(next);
+      setEnabled(next.endpoint === null ? true : next.enabled);
+      setEndpoint(next.endpoint ?? "");
+      setCaText("");
+      setCaRemoved(false);
+      setChoice("keep");
+      // A new row, so its boxes are new and empty.
+      setRows([{ id: nextRow.current++, name: "" }]);
+      setIncludeKernel(next.include_kernel);
+    });
+    unanswered.current = null;
+    document.getElementById("otlp-endpoint")?.focus();
   };
 
   // A private key leaves the box the moment it arrives.
@@ -146,9 +202,9 @@ export default function OtlpSheet({
     input.value = "";
   };
 
-  const submit = (event: FormEvent) => {
-    event.preventDefault();
-    if (save.isPending) return;
+  // Save, unless the board no longer has `expected`.
+  const store = async (expected: Otlp) => {
+    if (busy) return;
     const made = otlpRequest(
       {
         enabled,
@@ -162,7 +218,7 @@ export default function OtlpSheet({
         })),
         includeKernel,
       },
-      state
+      base
     );
     if ("problem" in made) {
       const field = fieldOf(made.problem, rows[made.row ?? 0]?.id ?? 0);
@@ -170,7 +226,25 @@ export default function OtlpSheet({
       document.getElementById(field)?.focus();
       return;
     }
-    setProblem(null);
+    changed();
+    setBusy(true);
+    let now: Otlp;
+    try {
+      now = await read();
+    } catch (error) {
+      setReadError(error as Error);
+      setBusy(false);
+      return;
+    }
+    const own =
+      unanswered.current !== null && holdsRequest(now, unanswered.current);
+    if (!own && !sameSettings(expected, now)) {
+      setConflict(now);
+      setBusy(false);
+      return;
+    }
+    setConflict(null);
+    const { headers, ...rest } = made.request;
     save.mutate(made.request, {
       onSuccess: () => {
         // The request held the header values.
@@ -178,7 +252,25 @@ export default function OtlpSheet({
         onOpenChange(false);
         onSaved();
       },
+      onError: (error) => {
+        if (!isUnanswered(error)) return;
+        unanswered.current = {
+          ...rest,
+          // The names only.
+          ...(headers && {
+            headers: Object.fromEntries(
+              Object.keys(headers).map((name) => [name, ""])
+            ),
+          }),
+        };
+      },
+      onSettled: () => setBusy(false),
     });
+  };
+
+  const submit = (event: FormEvent) => {
+    event.preventDefault();
+    void store(base);
   };
 
   const invalid = (id: string) => ({
@@ -191,7 +283,7 @@ export default function OtlpSheet({
       open={open}
       onOpenChange={(next) => {
         // Open until the board has answered, or a refusal would be lost.
-        if (!next && save.isPending) return;
+        if (!next && busy) return;
         if (!next) save.reset();
         onOpenChange(next);
       }}
@@ -276,10 +368,15 @@ export default function OtlpSheet({
                       variant="outline"
                       size="sm"
                       className="w-fit!"
+                      id="otlp-ca-remove"
                       data-testid="otlp-ca-remove"
                       onClick={() => {
-                        changed();
-                        setCaRemoved(true);
+                        // This button goes away: on to what takes its place.
+                        flushSync(() => {
+                          changed();
+                          setCaRemoved(true);
+                        });
+                        document.getElementById("otlp-ca")?.focus();
                       }}
                     >
                       {t("otlp.caRemove")}
@@ -321,9 +418,12 @@ export default function OtlpSheet({
                         size="sm"
                         className="w-fit!"
                         onClick={() => {
-                          changed();
-                          setCaText("");
-                          setCaRemoved(false);
+                          flushSync(() => {
+                            changed();
+                            setCaText("");
+                            setCaRemoved(false);
+                          });
+                          document.getElementById("otlp-ca-remove")?.focus();
                         }}
                       >
                         {t("otlp.caKeep")}
@@ -338,6 +438,11 @@ export default function OtlpSheet({
                     onChange={(e) => void chooseFile(e)}
                   />
                 </>
+              )}
+              {caStays && (
+                <p role="status" className="text-sm font-medium text-warning">
+                  {t("otlp.caOtherHost")}
+                </p>
               )}
             </Field>
 
@@ -498,6 +603,53 @@ export default function OtlpSheet({
                 {t(PROBLEMS[problem.is])}
               </p>
             )}
+            {conflict && (
+              <div
+                role="alert"
+                className="flex flex-col gap-2 text-sm"
+                data-testid="otlp-conflict"
+              >
+                <p className="font-medium text-warning">
+                  {t("otlp.changedMeanwhile")}
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  <Button
+                    ref={loadButton}
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    className="w-fit!"
+                    disabled={busy}
+                    data-testid="otlp-load"
+                    onClick={() => load(conflict)}
+                  >
+                    {t("otlp.loadNew")}
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    className="w-fit!"
+                    disabled={busy}
+                    data-testid="otlp-save-anyway"
+                    onClick={() => void store(conflict)}
+                  >
+                    {t("otlp.saveAnyway")}
+                  </Button>
+                </div>
+              </div>
+            )}
+            {!problem && readError && (
+              <div
+                role="alert"
+                className="flex flex-col gap-1 text-sm text-destructive"
+              >
+                <p className="font-medium">{t("otlp.saveFailed")}</p>
+                <p className="break-words">
+                  {t("otlp.readFailed")} {bmcdMessage(readError)}
+                </p>
+              </div>
+            )}
             {!problem && refusal && (
               <div
                 role="alert"
@@ -512,7 +664,7 @@ export default function OtlpSheet({
           <SheetFooter className="flex-row">
             <LoadingButton
               type="submit"
-              isLoading={save.isPending}
+              isLoading={busy}
               data-testid="otlp-save"
             >
               {t("ui.save")}
