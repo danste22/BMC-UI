@@ -1,19 +1,11 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import TextField from "@/components/TextField";
+import PasswordFields, { NO_PASSWORDS } from "@/components/PasswordFields";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
+import { passwordRules } from "@/lib/api/passwordChange";
 import { useSetPasswordMutation } from "@/lib/api/set";
-
-/**
- * The daemon's own rule, restated so the button is disabled rather than
- * pressed and refused.
- *
- * Twelve CHARACTERS: a passphrase is not shorter for being written in an
- * alphabet with wider codepoints, so count the way the daemon counts.
- */
-const MIN_LENGTH = 12;
 
 /**
  * Changing the local account's password.
@@ -40,26 +32,24 @@ export default function PasswordForm({
   const { toast } = useToast();
   const setPassword = useSetPasswordMutation();
 
-  const [current, setCurrent] = useState("");
-  const [next, setNext] = useState("");
-  const [again, setAgain] = useState("");
+  const [passwords, setPasswords] = useState(NO_PASSWORDS);
 
-  const longEnough = [...next].length >= MIN_LENGTH;
-  const matches = next !== "" && next === again;
-  const canChange = current !== "" && longEnough && matches && next !== current;
+  const { canChange } = passwordRules(
+    passwords.current,
+    passwords.next,
+    passwords.again
+  );
 
   const apply = () => {
     setPassword.mutate(
       {
         username: account,
-        current_password: current,
-        new_password: next,
+        current_password: passwords.current,
+        new_password: passwords.next,
       },
       {
         onSuccess: () => {
-          setCurrent("");
-          setNext("");
-          setAgain("");
+          setPasswords(NO_PASSWORDS);
           toast({ title: t("access.passwordChanged") });
           onChanged?.();
         },
@@ -69,43 +59,7 @@ export default function PasswordForm({
 
   return (
     <div className="flex max-w-md flex-col gap-2">
-      <TextField
-        name="current-password"
-        label={t("access.currentPassword")}
-        type="password"
-        autoComplete="current-password"
-        value={current}
-        onChange={(e) => setCurrent(e.target.value)}
-      />
-      <TextField
-        name="new-password"
-        label={t("access.newPassword")}
-        type="password"
-        autoComplete="new-password"
-        value={next}
-        onChange={(e) => setNext(e.target.value)}
-      />
-      <TextField
-        name="repeat-password"
-        label={t("access.repeatPassword")}
-        type="password"
-        autoComplete="new-password"
-        value={again}
-        onChange={(e) => setAgain(e.target.value)}
-      />
-      {/* One message at a time, and only once there is something to say
-          about: a rule shown before the first keystroke reads as an error the
-          operator has already made. */}
-      {next !== "" && !longEnough && (
-        <div className="text-sm text-muted-foreground">
-          {t("access.tooShort")}
-        </div>
-      )}
-      {again !== "" && !matches && (
-        <div className="text-sm text-muted-foreground">
-          {t("access.noMatch")}
-        </div>
-      )}
+      <PasswordFields value={passwords} onChange={setPasswords} />
       <div>
         <Button
           type="button"

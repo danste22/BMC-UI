@@ -1,9 +1,10 @@
-import { FileUp, Plus } from "lucide-react";
-import { type ChangeEvent, type FormEvent, useRef, useState } from "react";
+import { Plus } from "lucide-react";
+import { type FormEvent, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import ConfirmationModal from "@/components/ConfirmationModal";
 import CopyButton from "@/components/CopyButton";
+import KeyTextInput from "@/components/KeyTextInput";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -13,7 +14,6 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Field, FieldLabel } from "@/components/ui/field";
 import {
   Sheet,
   SheetContent,
@@ -21,27 +21,13 @@ import {
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet";
-import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
+import { useKeyText } from "@/hooks/useKeyText";
 import { bmcdMessage } from "@/lib/api/bmcdMessage";
 import { useSshKeysQuery } from "@/lib/api/get";
 import { isUnanswered } from "@/lib/api/requestTimeout";
 import { useAddSshKeyMutation, useRemoveSshKeyMutation } from "@/lib/api/set";
-import {
-  isLastKey,
-  type KeyTextProblem,
-  keyTextProblem,
-  type SshKey,
-} from "@/lib/api/sshKeys";
-
-/** A file past this is far past the daemon's limit, and is refused there. */
-const MAX_FILE_BYTES = 32 * 1024;
-
-const PROBLEMS = {
-  empty: "sshKeys.emptyInput",
-  multiline: "sshKeys.multiline",
-  private: "sshKeys.privateKey",
-} as const;
+import { isLastKey, type SshKey } from "@/lib/api/sshKeys";
 
 /**
  * The public keys that may log in as `root` over SSH.
@@ -249,12 +235,7 @@ function AddKeySheet({
   const { t } = useTranslation();
   const { toast } = useToast();
   const add = useAddSshKeyMutation();
-  const file = useRef<HTMLInputElement>(null);
-
-  const [text, setText] = useState("");
-  const [problem, setProblem] = useState<
-    KeyTextProblem | "unreadableFile" | null
-  >(null);
+  const key = useKeyText();
 
   // What the board refused. No answer at all is not a refusal: that one is a
   // toast, which says that the key may have been added.
@@ -262,42 +243,15 @@ function AddKeySheet({
 
   const close = () => {
     if (!add.isPending) add.reset();
-    setText("");
-    setProblem(null);
+    key.clear();
     onOpenChange(false);
-  };
-
-  // A private key leaves the field the moment it arrives, not at the press of
-  // the button: it has no business staying on the screen.
-  const take = (value: string) => {
-    const secret = keyTextProblem(value) === "private";
-    setText(secret ? "" : value);
-    setProblem(secret ? "private" : null);
-    if (add.isError) add.reset();
-  };
-
-  const chooseFile = async (event: ChangeEvent<HTMLInputElement>) => {
-    const input = event.currentTarget;
-    const chosen = input.files?.[0];
-    if (!chosen) return;
-    try {
-      take((await chosen.slice(0, MAX_FILE_BYTES).text()).trim());
-    } catch {
-      setProblem("unreadableFile");
-    }
-    // So that choosing the same file again is a change.
-    input.value = "";
   };
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
-    const found = keyTextProblem(text);
-    if (found) {
-      if (found === "private") setText("");
-      setProblem(found);
-      return;
-    }
-    add.mutate(text.trim(), {
+    const line = key.checked();
+    if (line === null) return;
+    add.mutate(line, {
       onSuccess: ({ added }) => {
         close();
         toast({ title: t(added ? "sshKeys.added" : "sshKeys.already") });
@@ -319,65 +273,19 @@ function AddKeySheet({
             <p className="text-sm text-muted-foreground">
               {t("sshKeys.intro")}
             </p>
-            <Field>
-              <FieldLabel htmlFor="ssh-public-key">
-                {t("sshKeys.field")}
-              </FieldLabel>
-              <Textarea
-                id="ssh-public-key"
-                name="ssh-public-key"
-                className="min-h-24 font-mono text-xs break-all"
-                placeholder="ssh-ed25519 AAAA… user@host"
-                spellCheck={false}
-                autoCapitalize="none"
-                autoCorrect="off"
-                value={text}
-                aria-invalid={problem !== null || refusal !== null}
-                aria-describedby={
-                  problem || refusal ? "ssh-key-problem" : undefined
-                }
-                onChange={(e) => take(e.target.value)}
-              />
-            </Field>
-            {problem && (
-              <p
-                id="ssh-key-problem"
-                role="alert"
-                className="text-sm text-destructive"
-              >
-                {t(
-                  problem === "unreadableFile"
-                    ? "sshKeys.fileFailed"
-                    : PROBLEMS[problem]
-                )}
-              </p>
-            )}
-            {!problem && refusal && (
-              <div
-                id="ssh-key-problem"
-                role="alert"
-                className="flex flex-col gap-1 text-sm text-destructive"
-              >
-                <p className="font-medium">{t("sshKeys.addFailed")}</p>
-                <p className="break-words">{bmcdMessage(refusal)}</p>
-              </div>
-            )}
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              className="self-start"
-              onClick={() => file.current?.click()}
-            >
-              <FileUp data-icon="inline-start" />
-              {t("sshKeys.chooseFile")}
-            </Button>
-            <input
-              ref={file}
-              type="file"
-              accept=".pub"
-              className="hidden"
-              onChange={(e) => void chooseFile(e)}
+            <KeyTextInput
+              value={key}
+              onTake={() => {
+                if (add.isError) add.reset();
+              }}
+              refusal={
+                refusal && (
+                  <>
+                    <p className="font-medium">{t("sshKeys.addFailed")}</p>
+                    <p className="break-words">{bmcdMessage(refusal)}</p>
+                  </>
+                )
+              }
             />
           </div>
           <SheetFooter className="flex-row">
