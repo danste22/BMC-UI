@@ -322,7 +322,7 @@ const translations = {
     perspective:
       "RX = descarga, TX = subida. Perspectiva del nodo para los nodos y del switch para los puertos GE.",
     counters:
-      "Desde el switch · Contadores totales por puerto. Los errores CRC están incluidos en los errores RX. Las pérdidas se cuentan por separado.",
+      "Desde el switch · Contadores totales por puerto. Los errores CRC están incluidos en los errores RX. Las pérdidas se cuentan por separado. Si tu propio switch envía paquetes LLDP, las pérdidas RX de GE0 y GE1 suben en uno cada 30 segundos aproximadamente. No es un problema.",
     learned:
       "Direcciones unicast aprendidas. Las entradas pueden desaparecer tras un periodo de inactividad.",
     bond: "Uplink",

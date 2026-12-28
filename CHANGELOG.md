@@ -18,6 +18,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   Idea by KellenRenshaw ([@KellenRenshaw](https://github.com/KellenRenshaw),
   [#46](https://github.com/excavador-turing/BMC-Firmware/discussions/46)).
   Thank you.
+- The tab "Errors & drops" of the Switch page says why the RX drops of GE0 and
+  GE1 can go up slowly: about one every 30 seconds is harmless when your own
+  switch sends LLDP packets. Measured and suggested by logic
+  ([@logic](https://github.com/logic),
+  [discussion 283](https://github.com/excavador-turing/BMC-Firmware/discussions/283)).
+  Thank you.
 
 ## [v4.15.0] — 2026-12-27
 

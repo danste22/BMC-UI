@@ -310,7 +310,7 @@ const translations = {
     perspective:
       "RX = download, TX = upload. Vanuit de node voor nodes en vanuit de switch voor GE-poorten.",
     counters:
-      "Vanuit de switch · Totale tellers per poort. CRC-fouten zijn opgenomen in RX-fouten. Drops worden apart geteld.",
+      "Vanuit de switch · Totale tellers per poort. CRC-fouten zijn opgenomen in RX-fouten. Drops worden apart geteld. Als je eigen switch LLDP-pakketten stuurt, lopen de RX-drops van GE0 en GE1 ongeveer elke 30 seconden met één op. Dat is onschuldig.",
     learned:
       "Geleerde unicast-adressen. Vermeldingen kunnen na inactiviteit verdwijnen.",
     bond: "Uplink",

@@ -319,7 +319,7 @@ const translations = {
     perspective:
       "RX = Download, TX = Upload. Nodes aus Node-Sicht, GE-Ports aus Switch-Sicht.",
     counters:
-      "Aus Switch-Sicht · Gesamtzähler pro Port. CRC-Fehler sind in den RX-Fehlern enthalten. Drops werden separat gezählt.",
+      "Aus Switch-Sicht · Gesamtzähler pro Port. CRC-Fehler sind in den RX-Fehlern enthalten. Drops werden separat gezählt. Wenn dein eigener Switch LLDP-Pakete sendet, steigen die RX-Drops von GE0 und GE1 etwa alle 30 Sekunden um eins. Das ist harmlos.",
     learned:
       "Gelernte Unicast-Adressen. Einträge können nach Inaktivität verschwinden.",
     bond: "Uplink",

@@ -530,7 +530,7 @@ const translations = {
     perspective:
       "RX = download, TX = upload. Nodes use the node perspective, GE ports the switch perspective.",
     counters:
-      "Switch perspective · Total counters per port. CRC errors are included in RX errors. Drops are counted separately.",
+      "Switch perspective · Total counters per port. CRC errors are included in RX errors. Drops are counted separately. If your own switch sends LLDP packets, the RX drops of GE0 and GE1 go up by about one every 30 seconds. That is harmless.",
     learned:
       "Learned unicast addresses. Entries may disappear after inactivity.",
     bond: "Uplink",
