@@ -10,6 +10,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [v4.17.0] — 2026-12-29
+
 ### Added
 
 - A "Log export (OpenTelemetry)" card on Maintenance. It sends the board's logs
