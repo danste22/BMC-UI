@@ -140,6 +140,16 @@ function storageFixtureName(): string {
 }
 
 /**
+ * Log export is off and not set up, so that the demo offers the form.
+ * `?otlp=on` shows a board that exports, with a stored CA and header. Both are
+ * written fixtures, not captures, with example names only.
+ */
+function otlpFixtureName(): string {
+  const otlp = new URLSearchParams(window.location.search).get("otlp");
+  return otlp === "on" ? "otlp_on" : "otlp";
+}
+
+/**
  * The captured board is a v2.5, whose nodes keep their power through a BMC
  * reboot. `?board=v2.4` reports a v2.4 revision instead, to show the reboot
  * dialogs that warn a node may lose power, and `?board=unknown` an empty one,
@@ -399,6 +409,8 @@ export const demoAdapter: AxiosAdapter = (config) => {
     "/bmc/tls/certificate": "tls_certificate",
     // Off, so that the demo offers the form.
     "/bmc/tls/acme": "tls_acme",
+    // Written, not captured; see `otlpFixtureName`.
+    "/bmc/otlp": otlpFixtureName(),
     "/bmc/access": "access",
     // Written, not captured: a real board's keys name its owners.
     "/bmc/access/ssh-keys": "ssh_keys",

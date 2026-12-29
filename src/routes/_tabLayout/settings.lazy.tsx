@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 
 import ConfigBackup from "@/components/ConfigBackup";
 import LoadingButton from "@/components/LoadingButton";
+import OtlpCard from "@/components/OtlpCard";
 import RebootModal from "@/components/RebootModal";
 import InfoSkeleton from "@/components/skeletons/info";
 import TabView from "@/components/TabView";
@@ -137,7 +138,10 @@ export function Settings() {
         </Card>
         <ConfigBackup />
       </div>
-      <TimeCard />
+      <div className="flex flex-col gap-6">
+        <TimeCard />
+        <OtlpCard />
+      </div>
 
       <RebootModal
         isOpen={rebootModalOpened}

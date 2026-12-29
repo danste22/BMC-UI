@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "endpoint": "http://logs.example.com:9428/insert/opentelemetry/v1/logs",
+  "ca_certificate": "-----BEGIN CERTIFICATE-----\nZGVtbw==\n-----END CERTIFICATE-----\n",
+  "header_names": ["authorization"],
+  "include_kernel": true,
+  "status": {
+    "queued": 3,
+    "sent": 12480,
+    "dropped": 0,
+    "last_success": "2026-01-15T09:30:00Z",
+    "last_error": null
+  }
+}

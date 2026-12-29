@@ -10,6 +10,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- A "Log export (OpenTelemetry)" card on Maintenance. It sends the board's logs
+  to an OpenTelemetry collector or to VictoriaLogs over OTLP/HTTP. The export is
+  off until you turn it on. You set the address, a CA certificate and headers,
+  and can send a test line. The card shows what was sent and the last error.
+  Header values are never shown again. On a board without this feature the card
+  is hidden. For the idea
+  [#22](https://github.com/excavador-turing/BMC-Firmware/discussions/22).
+
 ## [v4.16.1] — 2026-12-28
 
 ### Fixed
